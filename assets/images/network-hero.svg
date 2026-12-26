@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <defs>
+    <radialGradient id="netGlow" cx="0.5" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#34d399" stop-opacity=".3"/>
+      <stop offset=".55" stop-color="#0d9488" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#041713" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="netDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#6ee7b7" opacity=".18"/></pattern>
+    <linearGradient id="netHub" x1="235" y1="175" x2="330" y2="265" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a7f3d0"/><stop offset=".5" stop-color="#34d399"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+  </defs>
+  <rect width="560" height="400" fill="url(#netGlow)"/>
+  <rect x="22" y="22" width="516" height="356" rx="30" fill="url(#netDots)"/>
+  <ellipse cx="280" cy="240" rx="235" ry="100" stroke="#34d399" stroke-opacity=".24" stroke-width="1.6" stroke-dasharray="5 10"/>
+  <ellipse cx="280" cy="366" rx="190" ry="20" fill="#020617" opacity=".55"/>
+  <g stroke="#34d399" stroke-opacity=".65" stroke-width="5" stroke-linecap="round">
+    <path d="M280 220 150 135M280 220 415 135M280 220 145 290M280 220 420 290M280 220 280 105"/>
+  </g>
+  <g fill="#0f172a" stroke="#6ee7b7" stroke-width="4">
+    <circle cx="150" cy="135" r="30"/>
+    <circle cx="415" cy="135" r="30"/>
+    <circle cx="145" cy="290" r="30"/>
+    <circle cx="420" cy="290" r="30"/>
+    <circle cx="280" cy="105" r="26"/>
+  </g>
+  <g fill="#a7f3d0">
+    <circle cx="150" cy="135" r="9"/>
+    <circle cx="415" cy="135" r="9"/>
+    <circle cx="145" cy="290" r="9"/>
+    <circle cx="420" cy="290" r="9"/>
+    <circle cx="280" cy="105" r="8"/>
+  </g>
+  <circle cx="280" cy="220" r="52" fill="url(#netHub)"/>
+  <circle cx="280" cy="220" r="52" fill="none" stroke="#ecfdf5" stroke-opacity=".7" stroke-width="3"/>
+  <circle cx="280" cy="220" r="17" fill="#ecfdf5"/>
+  <circle cx="264" cy="220" r="6" fill="#065f46"/>
+  <circle cx="280" cy="220" r="6" fill="#065f46"/>
+  <circle cx="296" cy="220" r="6" fill="#065f46"/>
+</svg>

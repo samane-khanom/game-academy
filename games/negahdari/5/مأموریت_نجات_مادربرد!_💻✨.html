@@ -1,0 +1,3300 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="sticker">
+<title>مأموریت نجات مادربرد! 💻✨</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+<style>
+:root {
+  color-scheme: light;
+
+  /* Sticker Style Core Tokens */
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+
+  /* Ink */
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+
+  /* Rules */
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+
+  /* Accents */
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f080c0;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --on-secondary: #ffffff;
+  --tertiary: #0096cc;
+  --on-tertiary: #ffffff;
+  --error: #c53030;
+  --on-error: #ffffff;
+
+  /* Data & Semantic */
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+
+  --positive: #0f8a5f;
+  --positive-bg: #d7f9ea;
+  --warning: #b35900;
+  --warning-bg: #fff5c2;
+  --error-bg: #ffe2e6;
+  --focus: #c2207f;
+
+  /* Pastel Sticker Fills (under deep plum text) */
+  --pastel-pink: #ffd6ee;
+  --pastel-lavender: #ede2ff;
+  --pastel-mint: #d7f9ea;
+  --pastel-sky: #d6f3ff;
+  --pastel-peach: #ffe5d4;
+  --pastel-lemon: #fff5c2;
+
+  /* Realistic Hardware SVG Tokens */
+  --pcb-dark: #1f2430;
+  --pcb-mid: #2b3242;
+  --pcb-light: #394256;
+  --pcb-trace: #48546e;
+  --pcb-silk: #d8e2f0;
+  --metal-light: #d7dee8;
+  --metal-mid: #9aa6b8;
+  --metal-dark: #5e687a;
+  --gold-pin: #e5b73b;
+  --gold-dark: #b68416;
+  --copper-pad: #d97a41;
+  --usb-blue: #1a75d2;
+  --audio-green: #2ca86d;
+  --audio-pink: #e25c8f;
+  --ps2-purple: #8448b5;
+  --slot-teal: #1d9ba8;
+  --slot-cream: #e8e2d5;
+  --case-shell: #353b4a;
+  --case-inner: #222631;
+  --case-glass: #eef6ff;
+  --cheek-pink: #ff85b3;
+  --white: #ffffff;
+  --dark-ink: #1a1018;
+
+  /* Fonts */
+  --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+  --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+  --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Type Scale (Tool / Dashboard) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.78rem;
+
+  /* Shape */
+  --rounded: 1.25rem;
+  --rounded-lg: 2rem;
+  --rounded-full: 9999px;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Style Effects (Tinted Shadows & Motion) */
+  --shadow-pink: 0 6px 20px rgb(194 32 127 / 0.16);
+  --shadow-pink-deep: 0 10px 28px rgb(194 32 127 / 0.28);
+  --shadow-grape: 0 6px 20px rgb(124 82 170 / 0.16);
+  --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.26);
+  --shadow-sky: 0 6px 20px rgb(0 150 204 / 0.16);
+  --shadow-mint: 0 6px 20px rgb(15 138 95 / 0.16);
+  --pop-scale: scale(1.03);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 12% 14%, var(--pastel-pink) 0%, transparent 28%),
+    radial-gradient(circle at 88% 10%, var(--pastel-sky) 0%, transparent 26%),
+    radial-gradient(circle at 82% 85%, var(--pastel-lavender) 0%, transparent 32%),
+    radial-gradient(circle at 14% 78%, var(--pastel-lemon) 0%, transparent 24%);
+  background-attachment: fixed;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+.page-shell {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-shell * { min-width: 0; }
+
+/* Focus Ring */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography */
+.display {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+.display em {
+  font-style: normal;
+  color: var(--primary);
+}
+h2.section-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  margin: 0;
+  color: var(--on-surface);
+}
+h3.card-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  margin: 0;
+  color: var(--on-surface);
+}
+.mono-tag {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.82rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.subtitle {
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0;
+}
+
+/* Floating Sticker Cards */
+.card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.card-grape { box-shadow: var(--shadow-grape); }
+.card-sky { box-shadow: var(--shadow-sky); }
+.card-mint { box-shadow: var(--shadow-mint); }
+
+.hero-panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* Buttons & Pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  background: var(--surface-container);
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) { transform: var(--pop-scale); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.52; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--shadow-grape);
+}
+.btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+.btn-soft-pink { background: var(--pastel-pink); color: var(--on-surface); box-shadow: var(--shadow-pink); }
+.btn-soft-sky { background: var(--pastel-sky); color: var(--on-surface); box-shadow: var(--shadow-sky); }
+.btn-soft-mint { background: var(--pastel-mint); color: var(--on-surface); box-shadow: var(--shadow-mint); }
+.btn-soft-lemon { background: var(--pastel-lemon); color: var(--on-surface); box-shadow: var(--shadow-pink); }
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  box-shadow: none;
+}
+.btn-ghost:hover:not(:disabled) { background: var(--surface-container); }
+
+.btn-sm {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.875rem;
+}
+
+.badge, .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--rounded-full);
+  padding: 0.3rem 0.85rem;
+  font-weight: 700;
+  font-size: var(--label-size);
+  line-height: 1.3;
+}
+.badge-pink { background: var(--pastel-pink); color: var(--on-surface); }
+.badge-lavender { background: var(--pastel-lavender); color: var(--on-surface); }
+.badge-mint { background: var(--pastel-mint); color: var(--on-surface); }
+.badge-sky { background: var(--pastel-sky); color: var(--on-surface); }
+.badge-lemon { background: var(--pastel-lemon); color: var(--on-surface); }
+.badge-peach { background: var(--pastel-peach); color: var(--on-surface); }
+.badge-grape-outline {
+  background: var(--surface-container-low);
+  color: var(--secondary);
+  box-shadow: inset 0 0 0 2px var(--secondary);
+}
+
+/* Inputs */
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.pill-input {
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  border: 2px solid var(--outline-variant);
+  padding: 0.55rem 1rem;
+  color: var(--on-surface);
+  font-weight: 600;
+  font-size: var(--body-size);
+  min-height: 44px;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.pill-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Dashboard Top Layout */
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.mascot-bubble {
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: var(--rounded-lg);
+  background: var(--pastel-lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-grape);
+}
+.player-card {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--surface-container-low);
+  border: none;
+  border-radius: var(--rounded-full);
+  padding: 0.35rem 0.9rem 0.35rem 0.5rem;
+  cursor: pointer;
+  min-height: 44px;
+  box-shadow: var(--shadow-grape);
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+.avatar-btn:hover { transform: var(--pop-scale); }
+
+/* Stats Strip */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.stat-tile {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.stat-num {
+  font-weight: 900;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.stat-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+/* Progress Bar (Lollipop pill) */
+.progress-track {
+  width: 100%;
+  height: 16px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-high);
+  overflow: hidden;
+  padding: 3px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary);
+  transition: width var(--dur-long) var(--ease-bounce);
+}
+
+/* Navigation Tabs (Segmented Pills) */
+.nav-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.nav-pills {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  background: var(--surface-container-low);
+  padding: var(--space-xs);
+  border-radius: var(--rounded-full);
+  box-shadow: var(--shadow-grape);
+}
+.nav-pill {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.nav-pill:hover { transform: var(--pop-scale); color: var(--on-surface); }
+.nav-pill.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+
+.utility-pills {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* Mission Map Grid */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.mission-card {
+  position: relative;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-pink);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: space-between;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.mission-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+.mission-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+.mission-card.unlocked:hover {
+  transform: var(--lift);
+}
+.mission-card.locked {
+  opacity: 0.72;
+  background: var(--surface-container);
+}
+.mission-card.boss-card {
+  background: var(--pastel-lemon);
+  box-shadow: var(--shadow-pink-deep);
+}
+.mission-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 1.15rem;
+}
+
+/* Active Level Arena */
+.arena-shell {
+  display: grid;
+  gap: var(--space-lg);
+}
+.arena-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-grape);
+}
+.split-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Interactive SVG Boards */
+.board-stage {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sky);
+  display: grid;
+  gap: var(--space-md);
+}
+.svg-frame {
+  width: 100%;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  background: var(--surface-container);
+  padding: var(--space-sm);
+}
+.svg-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.hotspot-zone {
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
+}
+.hotspot-zone:hover {
+  filter: brightness(1.18);
+}
+.hotspot-pulse {
+  stroke: var(--primary-container);
+  stroke-width: 3;
+  fill: none;
+}
+.hotspot-found {
+  stroke: var(--positive);
+  stroke-width: 3.5;
+  fill: transparent;
+}
+
+/* Drag & Drop Zones & Draggables */
+.parts-tray {
+  display: grid;
+  gap: var(--space-sm);
+}
+.part-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border: 2px dashed var(--outline);
+  cursor: grab;
+  min-height: 54px;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.part-chip:hover {
+  transform: var(--pop-scale);
+  border-color: var(--primary);
+  background: var(--pastel-pink);
+}
+.part-chip.selected-part {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--pastel-pink);
+  box-shadow: var(--shadow-pink);
+}
+.part-chip.placed-part {
+  border-style: solid;
+  border-color: var(--positive);
+  background: var(--pastel-mint);
+  opacity: 0.72;
+  cursor: default;
+}
+
+.drop-target-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border: 2px dashed var(--secondary);
+  min-height: 56px;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+}
+.drop-target-pill.drag-over {
+  background: var(--pastel-sky);
+  transform: var(--pop-scale);
+  border-color: var(--tertiary);
+}
+.drop-target-pill.filled {
+  border-style: solid;
+  border-color: var(--positive);
+  background: var(--pastel-mint);
+}
+
+/* Feedback Banner */
+.feedback-banner {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  font-weight: 600;
+}
+.feedback-info { background: var(--pastel-sky); color: var(--on-surface); }
+.feedback-success { background: var(--positive-bg); color: var(--on-surface); }
+.feedback-warning { background: var(--warning-bg); color: var(--on-surface); }
+.feedback-error { background: var(--error-bg); color: var(--on-surface); }
+
+/* Choice Cards & Quiz Options */
+.choice-grid {
+  display: grid;
+  gap: var(--space-sm);
+}
+.choice-btn {
+  width: 100%;
+  text-align: right;
+  justify-content: flex-start;
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border: 2px solid transparent;
+  color: var(--on-surface);
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+}
+.choice-btn:hover:not(:disabled) {
+  transform: var(--pop-scale);
+  background: var(--pastel-lavender);
+}
+.choice-btn.selected {
+  background: var(--pastel-pink);
+  border-color: var(--primary);
+}
+.choice-btn.correct {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+}
+.choice-btn.wrong {
+  background: var(--error-bg);
+  border-color: var(--error);
+}
+
+/* Matching & Memory Cards */
+.match-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.mem-card {
+  min-height: 112px;
+  border-radius: var(--rounded);
+  border: none;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-weight: 800;
+  padding: var(--space-sm);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  box-shadow: var(--shadow-grape);
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+}
+.mem-card:hover:not(:disabled) { transform: var(--pop-scale); }
+.mem-card.revealed {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-pink);
+}
+.mem-card.matched {
+  background: var(--pastel-mint);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-mint);
+  cursor: default;
+}
+
+/* Spec Table */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  font-size: 0.92rem;
+}
+.spec-table th {
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  text-align: right;
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+}
+.spec-table td {
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 600;
+}
+.spec-table tr:nth-child(even) td {
+  background: var(--surface-container);
+}
+
+/* Avatar Picker Panel */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.avatar-choice {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: center;
+  text-align: center;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+}
+.avatar-choice:hover:not(:disabled) { transform: var(--pop-scale); }
+.avatar-choice.active {
+  background: var(--pastel-pink);
+  border-color: var(--primary);
+}
+.avatar-choice:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Stickers & Guide Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+/* Bouncy Entry Animation */
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-in {
+  animation: popIn var(--dur-long) var(--ease-bounce) both;
+}
+
+/* Container Queries */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 420px) {
+  .match-columns { grid-template-columns: 1fr; }
+}
+
+/* Mobile Responsive */
+@media (max-width: 820px) {
+  .hero-top, .split-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-sm);
+    gap: var(--space-md);
+  }
+  .hero-panel, .card {
+    padding: var(--space-md);
+  }
+  .match-columns {
+    grid-template-columns: 1fr;
+  }
+  .hero-brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- HERO & PLAYER DASHBOARD -->
+  <header class="hero-panel">
+    <div class="hero-top">
+      <div>
+        <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-sm);">
+          <span class="badge badge-pink">پودمان پنجم رایانه</span>
+          <span class="badge badge-lavender">بازی آموزشی تعاملی</span>
+          <span class="badge badge-mint" id="rank-badge">کارآموز سخت‌افزار 🌱</span>
+        </div>
+        <div class="hero-brand">
+          <div class="mascot-bubble" id="hero-mascot-slot" aria-hidden="true"></div>
+          <div>
+            <h1 class="display">مأموریت نجات <em>مادربرد</em>! 💻✨</h1>
+            <p class="subtitle">سفر جادویی مهندسی سخت‌افزار: قطعات برد اصلی را بشناس، اسمبل کن، خطاها را شکار کن و سیستم رؤیایی بساز!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <div class="player-row">
+          <button type="button" class="avatar-btn" onclick="toggleAvatarDrawer()">
+            <span id="current-avatar-mini" style="width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;"></span>
+            <span id="player-name-display" style="font-weight:800;">مهندس کوچک</span>
+            <span class="badge badge-sky" style="font-size:0.72rem;">تغییر آواتار</span>
+          </button>
+          <div style="display:flex; gap:var(--space-xs);">
+            <button type="button" class="btn btn-sm btn-soft-lemon" id="sound-toggle-btn" onclick="toggleSound()" aria-label="تغییر وضعیت صدا">
+              <span id="sound-label">🔊 صدا روشن</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-ghost" id="reset-btn" onclick="handleResetProgress(this)">
+              شروع مجدد
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-tile">
+            <div>
+              <div class="stat-label">امتیاز تجربه</div>
+              <div class="stat-num" id="xp-display"><bdi dir="ltr">0 XP</bdi></div>
+            </div>
+            <span class="badge badge-pink">⚡</span>
+          </div>
+          <div class="stat-tile">
+            <div>
+              <div class="stat-label">ستاره‌های کوایی</div>
+              <div class="stat-num" id="stars-display"><bdi dir="ltr">0 / 24</bdi></div>
+            </div>
+            <span class="badge badge-lemon">⭐</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; color:var(--on-surface-variant); margin-bottom:4px;">
+            <span>پیشرفت کل مأموریت‌ها</span>
+            <span id="progress-pct-label"><bdi dir="ltr">0%</bdi></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+            <div class="progress-fill" id="overall-progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Avatar & Name Customizer -->
+    <div id="avatar-drawer" style="display:none; border-top:2px dashed var(--outline-variant); padding-top:var(--space-md);">
+      <div style="display:flex; align-items:end; justify-content:space-between; gap:var(--space-md); flex-wrap:wrap; margin-bottom:var(--space-md);">
+        <div class="field-group" style="flex:1; min-width:220px;">
+          <label for="player-name-input" class="field-label">نام مهندس</label>
+          <input type="text" id="player-name-input" class="pill-input" maxlength="24" oninput="updatePlayerName(this.value)">
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="toggleAvatarDrawer()">تأیید و بستن</button>
+      </div>
+      <div class="avatar-grid" id="avatar-picker-grid"></div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION PILLS & CONTROLS -->
+  <nav class="nav-strip" aria-label="بخش‌های اصلی بازی">
+    <div class="nav-pills">
+      <button type="button" class="nav-pill active" id="tab-map" onclick="switchView('map')">🗺️ نقشه مأموریت‌ها</button>
+      <button type="button" class="nav-pill" id="tab-daily" onclick="switchView('daily')">⚡ چالش روزانه</button>
+      <button type="button" class="nav-pill" id="tab-rewards" onclick="switchView('rewards')">🏆 کلکسیون و نشان‌ها</button>
+      <button type="button" class="nav-pill" id="tab-guide" onclick="switchView('guide')">📖 خلاصه درسنامه</button>
+    </div>
+
+    <div class="utility-pills">
+      <button type="button" class="btn btn-sm btn-soft-sky" id="free-explore-btn" onclick="toggleFreeExplore()">
+        🔓 حالت تمرین آزاد: خاموش
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN DYNAMIC STAGE -->
+  <main id="main-stage"></main>
+
+</div>
+
+<api-shim></api-shim>
+
+<script>
+// ============================================================================
+// AUDIO SYNTHESIS (Web Audio API - Zero external files)
+// ============================================================================
+let audioCtx = null;
+function playTone(freq, dur, type, delaySec) {
+  if (gameState.muted) return;
+  try {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime + (delaySec || 0);
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.08, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur);
+  } catch (e) { /* Ignore audio block */ }
+}
+
+function sfxPop() { playTone(520, 0.08, 'sine', 0); }
+function sfxSuccess() {
+  playTone(523.25, 0.12, 'triangle', 0);
+  playTone(659.25, 0.12, 'triangle', 0.09);
+  playTone(783.99, 0.22, 'triangle', 0.18);
+}
+function sfxError() {
+  playTone(260, 0.14, 'sawtooth', 0);
+  playTone(210, 0.18, 'sawtooth', 0.11);
+}
+function sfxVictory() {
+  playTone(523.25, 0.12, 'triangle', 0);
+  playTone(659.25, 0.12, 'triangle', 0.1);
+  playTone(783.99, 0.12, 'triangle', 0.2);
+  playTone(1046.5, 0.35, 'triangle', 0.3);
+}
+
+// ============================================================================
+// KAWAII MASCOT SVG GENERATOR (Pure CSS Variable Colors)
+// ============================================================================
+function getMascotSVG(id, size) {
+  const s = size || 72;
+  if (id === 'mobo') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 96 96" aria-hidden="true">
+      <rect x="12" y="14" width="72" height="68" rx="14" fill="var(--pcb-mid)" stroke="var(--primary)" stroke-width="3"/>
+      <rect x="22" y="24" width="22" height="22" rx="5" fill="var(--metal-light)"/>
+      <rect x="52" y="24" width="8" height="28" rx="3" fill="var(--pastel-pink)"/>
+      <rect x="64" y="24" width="8" height="28" rx="3" fill="var(--pastel-sky)"/>
+      <circle cx="38" cy="60" r="3.5" fill="var(--white)"/>
+      <circle cx="58" cy="60" r="3.5" fill="var(--white)"/>
+      <circle cx="38" cy="60" r="1.5" fill="var(--dark-ink)"/>
+      <circle cx="58" cy="60" r="1.5" fill="var(--dark-ink)"/>
+      <ellipse cx="30" cy="65" rx="4.5" ry="2.5" fill="var(--cheek-pink)"/>
+      <ellipse cx="66" cy="65" rx="4.5" ry="2.5" fill="var(--cheek-pink)"/>
+      <path d="M42 64 Q48 70 54 64" fill="none" stroke="var(--white)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="78" cy="18" r="5" fill="var(--pastel-lemon)"/>
+    </svg>`;
+  }
+  if (id === 'cpu') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 96 96" aria-hidden="true">
+      <rect x="20" y="20" width="56" height="56" rx="12" fill="var(--pastel-sky)" stroke="var(--tertiary)" stroke-width="3"/>
+      <rect x="28" y="28" width="40" height="40" rx="8" fill="var(--metal-light)"/>
+      <rect x="14" y="34" width="6" height="6" rx="2" fill="var(--gold-pin)"/>
+      <rect x="14" y="45" width="6" height="6" rx="2" fill="var(--gold-pin)"/>
+      <rect x="14" y="56" width="6" height="6" rx="2" fill="var(--gold-pin)"/>
+      <rect x="76" y="34" width="6" height="6" rx="2" fill="var(--gold-pin)"/>
+      <rect x="76" y="45" width="6" height="6" rx="2" fill="var(--gold-pin)"/>
+      <rect x="76" y="56" width="6" height="6" rx="2" fill="var(--gold-pin)"/>
+      <circle cx="40" cy="46" r="3.5" fill="var(--dark-ink)"/>
+      <circle cx="56" cy="46" r="3.5" fill="var(--dark-ink)"/>
+      <circle cx="39" cy="44.8" r="1.2" fill="var(--white)"/>
+      <circle cx="55" cy="44.8" r="1.2" fill="var(--white)"/>
+      <ellipse cx="34" cy="52" rx="4" ry="2.2" fill="var(--cheek-pink)"/>
+      <ellipse cx="62" cy="52" rx="4" ry="2.2" fill="var(--cheek-pink)"/>
+      <path d="M43 53 Q48 58 53 53" fill="none" stroke="var(--dark-ink)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (id === 'ram') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 96 96" aria-hidden="true">
+      <rect x="18" y="24" width="24" height="52" rx="7" fill="var(--pastel-mint)" stroke="var(--positive)" stroke-width="3"/>
+      <rect x="54" y="24" width="24" height="52" rx="7" fill="var(--pastel-pink)" stroke="var(--primary)" stroke-width="3"/>
+      <rect x="22" y="72" width="16" height="6" rx="2" fill="var(--gold-pin)"/>
+      <rect x="58" y="72" width="16" height="6" rx="2" fill="var(--gold-pin)"/>
+      <circle cx="26" cy="44" r="2.5" fill="var(--dark-ink)"/>
+      <circle cx="34" cy="44" r="2.5" fill="var(--dark-ink)"/>
+      <path d="M27 50 Q30 53 33 50" fill="none" stroke="var(--dark-ink)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="62" cy="44" r="2.5" fill="var(--dark-ink)"/>
+      <circle cx="70" cy="44" r="2.5" fill="var(--dark-ink)"/>
+      <path d="M63 50 Q66 53 69 50" fill="none" stroke="var(--dark-ink)" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="24" cy="48" rx="2.8" ry="1.6" fill="var(--cheek-pink)"/>
+      <ellipse cx="72" cy="48" rx="2.8" ry="1.6" fill="var(--cheek-pink)"/>
+    </svg>`;
+  }
+  if (id === 'chipset') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 96 96" aria-hidden="true">
+      <rect x="22" y="22" width="52" height="52" rx="12" fill="var(--pastel-lavender)" stroke="var(--secondary)" stroke-width="3"/>
+      <line x1="30" y1="16" x2="30" y2="22" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="48" y1="16" x2="48" y2="22" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="66" y1="16" x2="66" y2="22" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="39" cy="45" r="3.5" fill="var(--dark-ink)"/>
+      <circle cx="57" cy="45" r="3.5" fill="var(--dark-ink)"/>
+      <path d="M35 37 Q39 34 43 37" fill="none" stroke="var(--dark-ink)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M53 38 Q57 40 61 38" fill="none" stroke="var(--dark-ink)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M44 57 Q48 54 52 57" fill="none" stroke="var(--dark-ink)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="67" cy="30" r="6" fill="var(--pastel-sky)"/>
+    </svg>`;
+  }
+  if (id === 'usb') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 96 96" aria-hidden="true">
+      <rect x="28" y="14" width="40" height="22" rx="4" fill="var(--metal-light)" stroke="var(--metal-dark)" stroke-width="2.5"/>
+      <rect x="34" y="20" width="9" height="8" rx="1.5" fill="var(--pcb-dark)"/>
+      <rect x="53" y="20" width="9" height="8" rx="1.5" fill="var(--pcb-dark)"/>
+      <rect x="22" y="34" width="52" height="46" rx="14" fill="var(--pastel-peach)" stroke="var(--data-4)" stroke-width="3"/>
+      <circle cx="39" cy="54" r="3.5" fill="var(--dark-ink)"/>
+      <circle cx="57" cy="54" r="3.5" fill="var(--dark-ink)"/>
+      <ellipse cx="32" cy="60" rx="4" ry="2.2" fill="var(--cheek-pink)"/>
+      <ellipse cx="64" cy="60" rx="4" ry="2.2" fill="var(--cheek-pink)"/>
+      <path d="M42 60 Q48 68 54 60 Z" fill="var(--primary)"/>
+    </svg>`;
+  }
+  // Golden Master Engineer
+  return `<svg width="${s}" height="${s}" viewBox="0 0 96 96" aria-hidden="true">
+    <rect x="18" y="24" width="60" height="54" rx="16" fill="var(--pastel-lemon)" stroke="var(--gold-dark)" stroke-width="3"/>
+    <path d="M30 24 L36 10 L48 18 L60 10 L66 24 Z" fill="var(--gold-pin)" stroke="var(--gold-dark)" stroke-width="2"/>
+    <circle cx="38" cy="48" r="4" fill="var(--dark-ink)"/>
+    <circle cx="58" cy="48" r="4" fill="var(--dark-ink)"/>
+    <circle cx="37" cy="46.5" r="1.4" fill="var(--white)"/>
+    <circle cx="57" cy="46.5" r="1.4" fill="var(--white)"/>
+    <ellipse cx="31" cy="55" rx="4.5" ry="2.5" fill="var(--cheek-pink)"/>
+    <ellipse cx="65" cy="55" rx="4.5" ry="2.5" fill="var(--cheek-pink)"/>
+    <path d="M41 56 Q48 63 55 56" fill="none" stroke="var(--dark-ink)" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+}
+
+// ============================================================================
+// CORE DATA & CURRICULUM CONTENT (Grounded in Persian Textbook)
+// ============================================================================
+const AVATARS = [
+  { id: 'mobo', name: `مادربرد شاد`, unlockReq: `رایگان از ابتدا`, minStars: 0 },
+  { id: 'cpu', name: `پردازنده خندان`, unlockReq: `رایگان از ابتدا`, minStars: 0 },
+  { id: 'ram', name: `رم‌های دوقلو`, unlockReq: `۳ ستاره`, minStars: 3 },
+  { id: 'chipset', name: `چیپست کنجکاو`, unlockReq: `۶ ستاره`, minStars: 6 },
+  { id: 'usb', name: `پورت USB پرانرژی`, unlockReq: `۱۲ ستاره`, minStars: 12 },
+  { id: 'master', name: `مادربرد طلایی`, unlockReq: `شکست غول آخر`, minStars: 99, bossRequired: true }
+];
+
+const BADGES = [
+  { id: 'detective', title: `کارآگاه مادربرد`, desc: `شناسایی تمام اجزای اصلی در مرحله ۱`, icon: `🔍` },
+  { id: 'builder', title: `استاد اسمبل`, desc: `نصب دقیق قطعات روی مادربرد در مرحله ۲`, icon: `🧩` },
+  { id: 'hunter', title: `شکارچی تله‌ها`, desc: `کشف تمام اشتباهات ناسازگاری در مرحله ۳`, icon: `🕵️` },
+  { id: 'architect', title: `معمار سیستم`, desc: `ساخت سیستم کاملاً سازگار در مرحله ۴`, icon: `🏭` },
+  { id: 'chipset_pro', title: `نگهبان چیپست`, desc: `تکمیل مأموریت چیپست و بازی حافظه`, icon: `🧠` },
+  { id: 'port_master', title: `قهرمان پورت‌ها`, desc: `اتصال درست همه درگاه‌های پشتی`, icon: `🔌` },
+  { id: 'form_expert', title: `متخصص فرم‌فاکتور`, desc: `انتخاب کیس سازگار برای هر سایز مادربرد`, icon: `📐` },
+  { id: 'no_hint', title: `مهندس بدون راهنما`, desc: `تکمیل یک مرحله بدون استفاده از راهنما`, icon: `✨` },
+  { id: 'boss_slayer', title: `تعمیرکار افسانه‌ای`, desc: `نجات سیستم مشتری در مأموریت نهایی`, icon: `🏆` }
+];
+
+const MISSIONS = [
+  { id: 1, title: `شناخت مادربرد`, sub: `کارآگاه سخت‌افزار 🔍`, desc: `قطعات اصلی روی تصویر واقعی مادربرد را کشف کن.`, badge: `detective`, color: `badge-pink` },
+  { id: 2, title: `پازل اتصال قطعات`, sub: `مادربردت را بساز 🧩`, desc: `پردازنده، رم، گرافیک، کابل SATA و SSD را سر جایشان بگذار.`, badge: `builder`, color: `badge-sky` },
+  { id: 3, title: `شکارچی اشتباهات`, sub: `تله سخت‌افزاری را بگیر!`, desc: `ناسازگاری‌های رم، سوکت، اسلات و کیس را تشخیص بده.`, badge: `hunter`, color: `badge-lavender` },
+  { id: 4, title: `کارخانه مادربرد`, sub: `شبیه‌ساز ساخت سیستم 🏭`, desc: `قطعات سازگار را بر اساس فرم‌فاکتور، سوکت و چیپست انتخاب کن.`, badge: `architect`, color: `badge-mint` },
+  { id: 5, title: `مأموریت چیپست`, sub: `تطبیق و چالش حافظه 🧠`, desc: `مفاهیم چیپست، پل شمالی/جنوبی، DIMM و PCIe را تطبیق بده.`, badge: `chipset_pro`, color: `badge-peach` },
+  { id: 6, title: `درگاه‌های مرموز`, sub: `اتصال به پورت درست 🔌`, desc: `هر دستگاه جانبی را به درگاه درست پنل پشتی متصل کن.`, badge: `port_master`, color: `badge-sky` },
+  { id: 7, title: `فرم فاکتور`, sub: `پازل سازگاری با کیس 📐`, desc: `اندازه‌های ATX، Micro-ATX و Mini-ITX را با کیس‌ها جفت کن.`, badge: `form_expert`, color: `badge-lavender` },
+  { id: 8, title: `تعمیرکار حرفه‌ای! 🏆`, sub: `غول آخر عیب‌یابی`, desc: `دفترچه راهنما را بخوان، خطاهای مشتری را بیاب و سیستم را تعمیر کن!`, badge: `boss_slayer`, color: `badge-lemon`, isBoss: true }
+];
+
+// Level 1 Hotspots
+const L1_PARTS = [
+  {
+    id: `cpu_socket`,
+    name: `سوکت پردازنده (CPU Socket)`,
+    mascot: `cpu`,
+    method: `اتصال از طریق سوکت`,
+    desc: `جایگاه نصب پردازنده روی مادربرد است. بسیاری از سوکت‌ها با طراحی ZIF (نیروی وارد کردن تقریباً صفر) و یک اهرم ساخته می‌شوند. مثلاً عدد ۱۲۰۰ در LGA1200 نشان‌دهنده ۱۲۰۰ نقطه اتصال است.`
+  },
+  {
+    id: `ram_slots`,
+    name: `بانک حافظه (DIMM Slots)`,
+    mascot: `ram`,
+    method: `نصب ماژول حافظه اصلی`,
+    desc: `محل نصب ماژول‌های حافظه RAM (از نوع DIMM) است. باید سه ویژگی را بررسی کنیم: تعداد اسلات‌ها، نسل حافظه (DDR3/DDR4/DDR5) و حداکثر ظرفیت قابل پشتیبانی.`
+  },
+  {
+    id: `chipset`,
+    name: `چیپست اصلی (Chipset)`,
+    mascot: `chipset`,
+    method: `مدیریت و کنترل ارتباطات`,
+    desc: `مجموعه تراشه‌ای که ارتباط میان اجزای داخلی را مدیریت می‌کند و امکانات توسعه و درگاه‌ها را تعیین می‌نماید. نام آن در ردیف Chipset دفترچه راهنما نوشته می‌شود (چیپست همان پردازنده یا BIOS نیست!).`
+  },
+  {
+    id: `pcie_slots`,
+    name: `اسلات‌های توسعه (PCI Express)`,
+    mascot: `mobo`,
+    method: `گسترش قابلیت‌های رایانه`,
+    desc: `برای نصب کارت‌های توسعه مثل کارت گرافیک مجزا (معمولاً در اسلات PCIe x16)، کارت صدا و کارت شبکه بی‌سیم به کار می‌روند. PCIe ارتباط سریال پرسرعت و جدیدتر از PCI قدیمی دارد.`
+  },
+  {
+    id: `sata_ports`,
+    name: `کانکتورهای SATA`,
+    mascot: `usb`,
+    method: `اتصال از طریق کابل و درگاه`,
+    desc: `درگاه‌های Lشکل روی حاشیه مادربرد برای اتصال هارددیسک‌ها و درایوهای SSD از طریق کابل داده SATA هستند.`
+  },
+  {
+    id: `rear_io`,
+    name: `درگاه‌های ورودی و خروجی (Rear I/O)`,
+    mascot: `usb`,
+    method: `تبادل اطلاعات با دستگاه‌های خارجی`,
+    desc: `در پنل پشتی کیس قرار دارند و شامل پورت‌های USB، درگاه شبکه کابلی LAN (RJ-45)، خروجی‌های تصویر HDMI/DisplayPort، جک‌های صدا و درگاه قدیمی PS/2 هستند.`
+  }
+];
+
+// Level 2 Parts
+const L2_PARTS = [
+  { id: `cpu`, name: `پردازنده مرکزی (CPU)`, slotId: `cpu_socket`, mascot: `cpu`, method: `سوکت (Socket)`, hint: `پردازنده باید داخل سوکت مربعی ZIF در بخش بالایی مرکز برد قرار بگیرد!` },
+  { id: `ram`, name: `ماژول حافظه DDR5 (DIMM)`, slotId: `ram_slots`, mascot: `ram`, method: `بانک حافظه (DIMM)`, hint: `رم‌های دوقلو فقط در شیارهای عمودی کنار پردازنده (بانک حافظه DIMM) جا می‌گیرند.` },
+  { id: `gpu`, name: `کارت گرافیک مجزا`, slotId: `pcie_x16`, mascot: `mobo`, method: `اسلات توسعه PCIe x16`, hint: `کارت گرافیک مجزا به پهن‌ترین اسلات توسعه یعنی PCI Express x16 نیاز دارد.` },
+  { id: `sata`, name: `کابل داده SATA`, slotId: `sata_ports`, mascot: `usb`, method: `کابل و درگاه`, hint: `کابل SATA به کانکتورهای لبه سمت راست/پایین مادربرد متصل می‌شود.` },
+  { id: `m2`, name: `حافظه M.2 NVMe SSD`, slotId: `m2_slot`, mascot: `chipset`, method: `اسلات M.2 روی برد`, hint: `حافظه باریک M.2 به صورت افقی در جایگاه مخصوص بین سوکت پردازنده و PCIe پیچ می‌شود.` }
+];
+
+// Level 3 Scenarios
+const L3_SCENARIOS = [
+  {
+    id: 1,
+    title: `سناریوی ۱: ارتقای حافظه رم`,
+    story: `دانش‌آموزی برای کامپیوتر خود یک ماژول <bdi dir="ltr">RAM DDR5</bdi> خریده است، اما وقتی می‌خواهد آن را روی مادربردی با مشخصات <bdi dir="ltr">Memory: 4 × DDR4</bdi> نصب کند، ماژول داخل اسلات جا نمی‌رود!`,
+    boardLabel: `مادربرد: پشتیبانی از DDR4 | قطعه خریداری‌شده: RAM DDR5`,
+    highlightType: `ram`,
+    question: `علت اصلی مشکل چیست؟`,
+    options: [
+      `نسل‌های مختلف RAM (مثل DDR4 و DDR5) جایگاه شیار و ساختار اتصال متفاوتی دارند و قابل جایگزینی نیستند.`,
+      `تعداد اسلات‌های مادربرد کم است و باید از کابل SATA استفاده شود.`,
+      `مادربرد پردازنده ندارد به همین دلیل رم جا نمی‌رود.`
+    ],
+    correctIdx: 0,
+    explain: `آفرین! هر نسل RAM (DDR3، DDR4، DDR5) محل شیار کلیدی متفاوتی دارد و فقط با مادربرد هم‌نسل خود سازگار است.`
+  },
+  {
+    id: 2,
+    title: `سناریوی ۲: تعویض پردازنده`,
+    story: `تکنسینی یک پردازنده جدید با سوکت <bdi dir="ltr">LGA1700</bdi> تهیه کرده تا روی مادربردی با سوکت <bdi dir="ltr">LGA1200</bdi> نصب کند، اما اهرم سوکت بسته نمی‌شود!`,
+    boardLabel: `مادربرد: CPU Socket LGA1200 | پردازنده: LGA1700`,
+    highlightType: `cpu`,
+    question: `چه اشتباهی رخ داده است؟`,
+    options: [
+      `فقط چیپست متفاوت است و با فشار دست حل می‌شود.`,
+      `نوع سوکت پردازنده و مادربرد یکسان نیست؛ تعداد نقاط اتصال LGA1700 با LGA1200 فرق دارد.`,
+      `باید به جای سوکت، پردازنده را در اسلات PCIe قرار داد.`
+    ],
+    correctIdx: 1,
+    explain: `دقیقاً! هرگز نباید به سوکت ZIF فشار آورد. سوکت پردازنده و مادربرد باید کاملاً هم‌نوع باشند (LGA1700 با LGA1200 ناسازگار است).`
+  },
+  {
+    id: 3,
+    title: `سناریوی ۳: نصب کارت گرافیک`,
+    story: `کاربری می‌خواهد یک کارت گرافیک حرفه‌ای روی مادربردش نصب کند و می‌پرسد آیا می‌تواند از اسلات کوتاه <bdi dir="ltr">PCIe x1</bdi> یا <bdi dir="ltr">PCI</bdi> قدیمی استفاده کند؟`,
+    boardLabel: `کارت گرافیک مجزا | اسلات‌های موجود: PCIe x16 ،PCIe x1`,
+    highlightType: `pcie`,
+    question: `کدام پاسخ درست و علمی است؟`,
+    options: [
+      `بله، تمام اسلات‌های توسعه یکسان‌اند.`,
+      `خیر، کارت گرافیک مجزا معمولاً از اسلات پرسرعت PCI Express x16 با ۱۶ مسیر ارتباطی استفاده می‌کند.`,
+      `بله، کارت گرافیک در بانک حافظه DIMM نصب می‌شود.`
+    ],
+    correctIdx: 1,
+    explain: `درسته! PCI Express x16 پهنای باند و اندازه مناسب برای کارت گرافیک مجزا را فراهم می‌کند.`
+  },
+  {
+    id: 4,
+    title: `سناریوی ۴: کیس جمع‌وجور و مادربرد بزرگ`,
+    story: `فروشنده به کاربری که یک کیس بسیار کوچک <bdi dir="ltr">Mini-ITX</bdi> دارد، یک مادربرد استاندارد <bdi dir="ltr">ATX (305×244 mm)</bdi> پیشنهاد داده است.`,
+    boardLabel: `کیس: Mini-ITX (تا 170×170mm) | مادربرد: ATX (305×244mm)`,
+    highlightType: `form`,
+    question: `قبل از خرید چه تله‌ای را باید کشف کنیم؟`,
+    options: [
+      `فرم فاکتور ATX برای این کیس بزرگ است؛ فرم فاکتور باید با ابعاد و محل پیچ‌های کیس سازگار باشد.`,
+      `هر مادربرد ATX در هر کیسی بدون مشکل جا می‌گیرد.`,
+      `فرم فاکتور فقط قدرت پردازش گرافیکی را نشان می‌دهد.`
+    ],
+    correctIdx: 0,
+    explain: `عالی! فرم فاکتور استاندارد ابعاد فیزیکی مادربرد است و حتماً باید پیش از خرید با پشتیبانی کیس بررسی شود.`
+  },
+  {
+    id: 5,
+    title: `سناریوی ۵: تله امتحانی سوکت مشترک!`,
+    story: `دو پردازنده هر دو دارای سوکت یکسان <bdi dir="ltr">LGA1200</bdi> هستند. دانش‌آموز مطمئن است بدون بررسی هیچ چیز دیگری، هر دو حتماً روی مادربرد اجرا می‌شوند!`,
+    boardLabel: `سوکت یکسان LGA1200 | چیپست و BIOS بررسی نشده است!`,
+    highlightType: `bios`,
+    question: `آیا یکسان بودن سوکت به‌تنهایی سازگاری قطعی را تضمین می‌کند؟`,
+    options: [
+      `بله، اگر سوکت یکی باشد صددرصد کار می‌کند.`,
+      `خیر! علاوه بر سوکت، چیپست مادربرد، نسل پردازنده، نسخه BIOS و فهرست پشتیبانی سازنده باید بررسی شود.`,
+      `فقط اگر رنگ مادربرد با کیس یکی باشد کار می‌کند.`
+    ],
+    correctIdx: 1,
+    explain: `شکار عالی! این یکی از مهم‌ترین نکات امتحانی است: یکسان بودن سوکت شرط لازم است اما کافی نیست.`
+  }
+];
+
+// Level 4 PC Builder Catalog
+const L4_PARTS = {
+  mobos: [
+    { id: `m_b760m`, name: `ASUS B760M Pro`, form: `Micro-ATX`, chipset: `Intel B760`, socket: `LGA1700`, ramGen: `DDR5`, slots: 4, maxRam: 128, hasPcie16: true },
+    { id: `m_b560`, name: `MSI B560 Gaming`, form: `ATX`, chipset: `Intel B560`, socket: `LGA1200`, ramGen: `DDR4`, slots: 4, maxRam: 128, hasPcie16: true },
+    { id: `m_itx`, name: `ASUS H610I Mini`, form: `Mini-ITX`, chipset: `Intel H610`, socket: `LGA1700`, ramGen: `DDR4`, slots: 2, maxRam: 64, hasPcie16: true }
+  ],
+  cpus: [
+    { id: `c_1700`, name: `Intel Core i5 (نسل ۱۳)`, socket: `LGA1700` },
+    { id: `c_1200`, name: `Intel Core i5 (نسل ۱۰)`, socket: `LGA1200` },
+    { id: `c_am5`, name: `AMD Ryzen 5 (سری ۷۰۰۰)`, socket: `AM5` }
+  ],
+  rams: [
+    { id: `r_ddr5_32`, name: `۲ ماژول ۱۶ گیگابایت DDR5 (جمع ۳۲GB)`, gen: `DDR5`, sticks: 2, total: 32 },
+    { id: `r_ddr4_32`, name: `۲ ماژول ۱۶ گیگابایت DDR4 (جمع ۳۲GB)`, gen: `DDR4`, sticks: 2, total: 32 },
+    { id: `r_ddr4_128`, name: `۴ ماژول ۳۲ گیگابایت DDR4 (جمع ۱۲۸GB)`, gen: `DDR4`, sticks: 4, total: 128 }
+  ],
+  cases: [
+    { id: `case_atx`, name: `کیس ATX Tower`, supports: [`ATX`, `Micro-ATX`, `Mini-ITX`] },
+    { id: `case_matx`, name: `کیس متوسط Micro-ATX`, supports: [`Micro-ATX`, `Mini-ITX`] },
+    { id: `case_itx`, name: `کیس کوچک Mini-ITX`, supports: [`Mini-ITX`] }
+  ],
+  gpus: [
+    { id: `g_pcie16`, name: `کارت گرافیک مجزا (PCIe x16)`, slot: `PCIe x16` },
+    { id: `g_wifi`, name: `کارت شبکه بی‌سیم (PCIe x1)`, slot: `PCIe x1` }
+  ]
+};
+
+// Level 5 Matching Terms & Memory Pairs
+const L5_MATCHES = [
+  { id: `chipset`, term: `Chipset (چیپست)`, def: `مدیریت و کنترل ارتباطات میان اجزای داخلی و تعیین امکانات مادربرد` },
+  { id: `north`, term: `Northbridge (پل شمالی)`, def: `مدیریت ارتباطات پرسرعت در معماری قدیمی (پردازنده با حافظه و گرافیک)` },
+  { id: `south`, term: `Southbridge (پل جنوبی)`, def: `مدیریت ارتباطات ورودی و خروجی در معماری قدیمی (مانند USB و SATA)` },
+  { id: `socket`, term: `CPU Socket (سوکت ZIF)`, def: `جایگاه نصب پردازنده با اهرم و فشار وارد کردن تقریباً صفر` },
+  { id: `dimm`, term: `DIMM`, def: `ماژول و بانک حافظه اصلی RAM در رایانه‌های رومیزی` },
+  { id: `pcie`, term: `PCI Express`, def: `اسلات توسعه سریال پرسرعت با مسیرهای ارتباطی Lane (مثل x16)` }
+];
+
+const L5_MEMORY_PAIRS = [
+  { key: `atx`, label: `ATX`, sub: `305×244 mm` },
+  { key: `dimm`, label: `DIMM`, sub: `حافظه RAM` },
+  { key: `zif`, label: `ZIF`, sub: `سوکت بدون فشار` },
+  { key: `lan`, label: `LAN RJ-45`, sub: `شبکه کابلی` },
+  { key: `pcie`, label: `PCIe x16`, sub: `کارت گرافیک` },
+  { key: `sata`, label: `SATA`, sub: `کابل هارد/SSD` }
+];
+
+// Level 6 Ports & Devices
+const L6_PORTS = [
+  { id: `usb`, name: `درگاه USB 3.2 (آبی)`, desc: `اتصال فلش، ماوس، صفحه‌کلید و چاپگر (سرعت‌ها در نسل‌های مختلف متفاوت است)` },
+  { id: `lan`, name: `درگاه LAN (RJ-45)`, desc: `اتصال کابلی رایانه به شبکه اترنت (متفاوت با Wi-Fi بی‌سیم)` },
+  { id: `ps2`, name: `درگاه PS/2`, desc: `اتصال صفحه‌کلید یا ماوس کلاسیک` },
+  { id: `audio`, name: `جک‌های Audio`, desc: `اتصال هدفون، بلندگو و میکروفون` },
+  { id: `hdmi`, name: `درگاه HDMI / DisplayPort`, desc: `انتقال تصویر و صدا به نمایشگر` }
+];
+
+const L6_DEVICES = [
+  { id: `d_flash`, name: `فلش مموری USB`, targetPort: `usb`, icon: `💾` },
+  { id: `d_eth`, name: `کابل شبکه اترنت`, targetPort: `lan`, icon: `🌐` },
+  { id: `d_kb`, name: `صفحه‌کلید کلاسیک PS/2`, targetPort: `ps2`, icon: `⌨️` },
+  { id: `d_mouse`, name: `ماوس با رابط USB`, targetPort: `usb`, icon: `🖱️` },
+  { id: `d_head`, name: `هدفون سیمی`, targetPort: `audio`, icon: `🎧` },
+  { id: `d_mon`, name: `مانیتور (نمایشگر)`, targetPort: `hdmi`, icon: `🖥️` }
+];
+
+// Daily Challenge Question Pool
+const DAILY_POOL = [
+  { q: `آیا اتصال بی‌سیم (Bluetooth و Wi-Fi) چهارمین روش در تقسیم‌بندی سه‌گانه اتصال قطعات روی مادربرد است؟`, opts: [`بله، روش چهارم است`, `خیر، روشی برای ارتباط تجهیزات جانبی با رایانه است`], ans: 1, exp: `دام امتحانی! کتاب سه روش اصلی (سوکت، کابل/درگاه و لحیم‌شده یکپارچه) را برای اتصال به مادربرد بیان می‌کند.` },
+  { q: `کدام قطعه عملیات اصلی محاسبات را انجام می‌دهد و کدام قطعه مرکز ارتباطات است؟`, opts: [`مادربرد پردازش می‌کند و CPU ارتباط می‌دهد`, `پردازنده (CPU) محاسبات را انجام می‌دهد و مادربرد بستر ارتباط است`], ans: 1, exp: `مادربرد به تنهایی محاسبات را انجام نمی‌دهد؛ بلکه بستر هماهنگی میان قطعات است.` },
+  { q: `برای بررسی حداکثر ظرفیت RAM قابل پشتیبانی، آیا شمارش تعداد اسلات‌ها کافی است؟`, opts: [`خیر، باید ردیف Maximum Memory و محدودیت هر اسلات بررسی شود`, `بله، هر اسلات همیشه تا ۶۴ گیگابایت پشتیبانی می‌کند`], ans: 0, exp: `تعداد اسلات‌ها به‌تنهایی حداکثر ظرفیت کل را تعیین نمی‌کند.` },
+  { q: `تفاوت اصلی درگاه LAN و Wi-Fi در چیست؟`, opts: [`LAN درگاه اتصال کابلی (RJ-45) به شبکه است ولی Wi-Fi بی‌سیم است`, `هر دو دقیقاً یک درگاه فیزیکی هستند`], ans: 0, exp: `درگاه LAN در پنل پشتی مادربرد برای اتصال کابلی Ethernet به کار می‌رود.` },
+  { q: `در سوکت ZIF، حرف Z و عبارت Zero Insertion Force به چه معناست؟`, opts: [`یک نسل جدید پردازنده اینتل`, `طراحی سوکت با اهرم برای قرارگیری پردازنده با فشار تقریباً صفر`], ans: 1, exp: `ZIF نام یک شیوه طراحی مکانیکی سوکت است، نه نام نسل پردازنده.` },
+  { q: `برای اطلاع از چیپست یک مادربرد، به کدام بخش دفترچه راهنما مراجعه می‌کنیم؟`, opts: [`ردیف Chipset در جدول مشخصات فنی`, `ردیف Rear Panel Ports`], ans: 0, exp: `در جدول Specification دفترچه، نوع چیپست دقیقاً در ردیف Chipset نوشته می‌شود.` }
+];
+
+// ============================================================================
+// PERSISTENT STATE MANAGEMENT (notebookAppApi)
+// ============================================================================
+const DEFAULT_STATE = {
+  playerName: `مهندس کوچک`,
+  avatar: `mobo`,
+  xp: 0,
+  stars: {},
+  badges: [],
+  muted: false,
+  freeExplore: false,
+  dailyDoneDate: ``,
+  currentView: `map`,
+  activeLevel: null
+};
+
+let gameState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+let runtimeState = {
+  avatarDrawerOpen: false,
+  // Level 1
+  l1Found: [],
+  l1TargetIdx: 0,
+  l1Mistakes: 0,
+  l1SelectedInfo: null,
+  // Level 2
+  l2Placed: [],
+  l2SelectedPart: null,
+  l2Mistakes: 0,
+  l2Feedback: null,
+  // Level 3
+  l3Index: 0,
+  l3Mistakes: 0,
+  l3Solved: false,
+  l3Feedback: null,
+  // Level 4
+  l4Build: { mobo: `m_b760m`, cpu: `c_1700`, ram: `r_ddr4_32`, caseId: `case_itx`, gpu: `g_pcie16` },
+  l4Booted: false,
+  l4HintsUsed: 0,
+  // Level 5
+  l5Phase: `match`,
+  l5SelectedTerm: null,
+  l5Matched: [],
+  l5Mistakes: 0,
+  l5TimerSec: 90,
+  l5TimerHandle: null,
+  l5HintMsg: ``,
+  l5Cards: [],
+  l5Flipped: [],
+  l5MemMatched: [],
+  l5MemLock: false,
+  // Level 6
+  l6Connected: {},
+  l6SelectedDev: null,
+  l6Mistakes: 0,
+  l6Feedback: null,
+  l6WirelessDone: false,
+  // Level 7
+  l7Assigned: {},
+  l7SelectedBoard: null,
+  l7Mistakes: 0,
+  l7Feedback: null,
+  l7QuizDone: false,
+  // Boss
+  bossPhase: 1,
+  bossSpecScore: 0,
+  bossSpecAnswered: {},
+  bossErrorsSelected: [],
+  bossErrorsSolved: false,
+  bossRepair: { caseId: `case_itx`, cpu: `c_1200`, ram: `r_ddr4`, gpuSlot: `PCIe x1`, netPort: `USB` },
+  bossFeedback: null,
+  bossWon: false,
+  // Daily
+  dailyQuestions: [],
+  dailyIdx: 0,
+  dailyScore: 0,
+  dailyFeedback: null
+};
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState({
+        playerName: gameState.playerName,
+        avatar: gameState.avatar,
+        xp: gameState.xp,
+        stars: gameState.stars,
+        badges: gameState.badges,
+        muted: gameState.muted,
+        freeExplore: gameState.freeExplore,
+        dailyDoneDate: gameState.dailyDoneDate
+      });
+    }
+  } catch (e) { /* Ignore preview errors */ }
+}
+
+function getTotalStars() {
+  let sum = 0;
+  for (const k in gameState.stars) {
+    if (Object.prototype.hasOwnProperty.call(gameState.stars, k)) {
+      sum += Number(gameState.stars[k]) || 0;
+    }
+  }
+  return sum;
+}
+
+function isLevelUnlocked(lvlId) {
+  if (gameState.freeExplore) return true;
+  if (lvlId === 1) return true;
+  return (gameState.stars[String(lvlId - 1)] || 0) > 0;
+}
+
+function getRankTitle(xp) {
+  if (xp >= 700) return `استاد افسانه‌ای مادربرد 🏆`;
+  if (xp >= 450) return `مهندس ارشد سخت‌افزار 🚀`;
+  if (xp >= 220) return `تکنسین حرفه‌ای سیستم 🔧`;
+  if (xp >= 80) return `کارآگاه سخت‌افزار 🔍`;
+  return `کارآموز سخت‌افزار 🌱`;
+}
+
+function awardMission(lvlId, starsEarned, bonusXP, badgeId, noHints) {
+  const prevStars = gameState.stars[String(lvlId)] || 0;
+  if (starsEarned > prevStars) {
+    gameState.stars[String(lvlId)] = starsEarned;
+  }
+  let xpGain = 60 + starsEarned * 15 + (bonusXP || 0);
+  if (noHints) {
+    xpGain += 25;
+    if (!gameState.badges.includes(`no_hint`)) gameState.badges.push(`no_hint`);
+  }
+  gameState.xp += xpGain;
+  if (badgeId && !gameState.badges.includes(badgeId)) {
+    gameState.badges.push(badgeId);
+  }
+  if (lvlId === 8 && !gameState.badges.includes(`boss_slayer`)) {
+    gameState.badges.push(`boss_slayer`);
+  }
+  sfxVictory();
+  updateDashboardHeader();
+  persistState();
+  return xpGain;
+}
+
+function addXP(amount) {
+  gameState.xp += amount;
+  updateDashboardHeader();
+  persistState();
+}
+
+// ============================================================================
+// HEADER & NAVIGATION UPDATES
+// ============================================================================
+function updateDashboardHeader() {
+  const heroSlot = document.getElementById('hero-mascot-slot');
+  if (heroSlot) heroSlot.innerHTML = getMascotSVG(gameState.avatar, 78);
+
+  const miniAv = document.getElementById('current-avatar-mini');
+  if (miniAv) miniAv.innerHTML = getMascotSVG(gameState.avatar, 34);
+
+  const nameDisp = document.getElementById('player-name-display');
+  if (nameDisp) nameDisp.textContent = gameState.playerName || `مهندس کوچک`;
+
+  const nameInput = document.getElementById('player-name-input');
+  if (nameInput && nameInput.value !== gameState.playerName) nameInput.value = gameState.playerName;
+
+  const xpDisp = document.getElementById('xp-display');
+  if (xpDisp) xpDisp.innerHTML = `<bdi dir="ltr">${gameState.xp} XP</bdi>`;
+
+  const totalStars = getTotalStars();
+  const starsDisp = document.getElementById('stars-display');
+  if (starsDisp) starsDisp.innerHTML = `<bdi dir="ltr">${totalStars} / 24</bdi>`;
+
+  const completedCount = Object.keys(gameState.stars).filter(k => gameState.stars[k] > 0).length;
+  const pct = Math.round((completedCount / 8) * 100);
+  const pctLabel = document.getElementById('progress-pct-label');
+  if (pctLabel) pctLabel.innerHTML = `<bdi dir="ltr">${pct}%</bdi>`;
+
+  const bar = document.getElementById('overall-progress-bar');
+  if (bar) bar.setAttribute('aria-valuenow', String(pct));
+  const fill = document.getElementById('overall-progress-fill');
+  if (fill) fill.style.width = `${pct}%`;
+
+  const rankBadge = document.getElementById('rank-badge');
+  if (rankBadge) rankBadge.textContent = getRankTitle(gameState.xp);
+
+  const soundLbl = document.getElementById('sound-label');
+  if (soundLbl) soundLbl.textContent = gameState.muted ? `🔇 صدا خاموش` : `🔊 صدا روشن`;
+
+  const freeBtn = document.getElementById('free-explore-btn');
+  if (freeBtn) {
+    freeBtn.textContent = gameState.freeExplore ? `🔓 حالت تمرین آزاد: روشن` : `🔓 حالت تمرین آزاد: خاموش`;
+    freeBtn.className = gameState.freeExplore ? `btn btn-sm btn-soft-mint` : `btn btn-sm btn-soft-sky`;
+  }
+
+  renderAvatarPicker();
+}
+
+function renderAvatarPicker() {
+  const grid = document.getElementById('avatar-picker-grid');
+  if (!grid) return;
+  const totalStars = getTotalStars();
+  const bossDone = (gameState.stars['8'] || 0) > 0;
+  grid.innerHTML = AVATARS.map(av => {
+    const unlocked = av.bossRequired ? bossDone : (totalStars >= av.minStars);
+    const active = gameState.avatar === av.id;
+    return `<button type="button" class="avatar-choice ${active ? 'active' : ''}" ${unlocked ? '' : 'disabled'} onclick="selectAvatar('${av.id}')">
+      ${getMascotSVG(av.id, 56)}
+      <strong style="font-size:0.9rem;">${av.name}</strong>
+      <span class="badge ${unlocked ? 'badge-mint' : 'badge-lavender'}" style="font-size:0.72rem;">
+        ${unlocked ? (active ? 'انتخاب‌شده ✓' : 'آزاد شده') : `قفل (${av.unlockReq})`}
+      </span>
+    </button>`;
+  }).join('');
+}
+
+function toggleAvatarDrawer() {
+  sfxPop();
+  runtimeState.avatarDrawerOpen = !runtimeState.avatarDrawerOpen;
+  const dr = document.getElementById('avatar-drawer');
+  if (dr) dr.style.display = runtimeState.avatarDrawerOpen ? 'block' : 'none';
+}
+
+function selectAvatar(id) {
+  sfxPop();
+  gameState.avatar = id;
+  updateDashboardHeader();
+  persistState();
+}
+
+function updatePlayerName(val) {
+  const cleaned = val.trim();
+  gameState.playerName = cleaned || `مهندس کوچک`;
+  const disp = document.getElementById('player-name-display');
+  if (disp) disp.textContent = gameState.playerName;
+  persistState();
+}
+
+function toggleSound() {
+  gameState.muted = !gameState.muted;
+  if (!gameState.muted) sfxPop();
+  updateDashboardHeader();
+  persistState();
+}
+
+function toggleFreeExplore() {
+  sfxPop();
+  gameState.freeExplore = !gameState.freeExplore;
+  updateDashboardHeader();
+  persistState();
+  if (gameState.currentView === 'map') renderStage();
+}
+
+function handleResetProgress(btn) {
+  if (btn.dataset.armed !== 'true') {
+    sfxPop();
+    btn.dataset.armed = 'true';
+    btn.textContent = `مطمئنی؟ دوباره کلیک کن!`;
+    btn.className = `btn btn-sm btn-soft-pink`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `شروع مجدد`;
+  btn.className = `btn btn-sm btn-ghost`;
+  clearLevelTimers();
+  gameState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  updateDashboardHeader();
+  persistState();
+  switchView('map');
+}
+
+function clearLevelTimers() {
+  if (runtimeState.l5TimerHandle) {
+    clearInterval(runtimeState.l5TimerHandle);
+    runtimeState.l5TimerHandle = null;
+  }
+}
+
+function switchView(viewName) {
+  sfxPop();
+  clearLevelTimers();
+  gameState.currentView = viewName;
+  gameState.activeLevel = null;
+
+  ['map', 'daily', 'rewards', 'guide'].forEach(t => {
+    const pill = document.getElementById(`tab-${t}`);
+    if (pill) pill.classList.toggle('active', t === viewName);
+  });
+
+  if (viewName === 'daily') initDailyChallenge();
+  renderStage();
+}
+
+function startMission(lvlId) {
+  if (!isLevelUnlocked(lvlId)) {
+    sfxError();
+    return;
+  }
+  sfxPop();
+  clearLevelTimers();
+  gameState.currentView = 'level';
+  gameState.activeLevel = lvlId;
+
+  // Initialize fresh level runtime state
+  if (lvlId === 1) {
+    runtimeState.l1Found = [];
+    runtimeState.l1TargetIdx = 0;
+    runtimeState.l1Mistakes = 0;
+    runtimeState.l1SelectedInfo = null;
+  } else if (lvlId === 2) {
+    runtimeState.l2Placed = [];
+    runtimeState.l2SelectedPart = null;
+    runtimeState.l2Mistakes = 0;
+    runtimeState.l2Feedback = { type: `info`, text: `هر قطعه را بکش و روی جایگاه درست مادربرد رها کن (یا روی قطعه و سپس جایگاه کلیک کن).` };
+  } else if (lvlId === 3) {
+    runtimeState.l3Index = 0;
+    runtimeState.l3Mistakes = 0;
+    runtimeState.l3Solved = false;
+    runtimeState.l3Feedback = null;
+  } else if (lvlId === 4) {
+    runtimeState.l4Booted = false;
+    runtimeState.l4HintsUsed = 0;
+    runtimeState.l4Build = { mobo: `m_b760m`, cpu: `c_1700`, ram: `r_ddr4_32`, caseId: `case_itx`, gpu: `g_pcie16` };
+  } else if (lvlId === 5) {
+    initLevel5();
+  } else if (lvlId === 6) {
+    runtimeState.l6Connected = {};
+    runtimeState.l6SelectedDev = null;
+    runtimeState.l6Mistakes = 0;
+    runtimeState.l6Feedback = { type: `info`, text: `یک وسیله جانبی را انتخاب کن و به پورت درست در پنل پشتی متصل کن.` };
+    runtimeState.l6WirelessDone = false;
+  } else if (lvlId === 7) {
+    runtimeState.l7Assigned = {};
+    runtimeState.l7SelectedBoard = null;
+    runtimeState.l7Mistakes = 0;
+    runtimeState.l7Feedback = { type: `info`, text: `هر مادربرد را به کیسی که اندازه‌اش با آن سازگار است وصل کن.` };
+    runtimeState.l7QuizDone = false;
+  } else if (lvlId === 8) {
+    runtimeState.bossPhase = 1;
+    runtimeState.bossSpecScore = 0;
+    runtimeState.bossSpecAnswered = {};
+    runtimeState.bossErrorsSelected = [];
+    runtimeState.bossErrorsSolved = false;
+    runtimeState.bossRepair = { caseId: `case_itx`, cpu: `c_1200`, ram: `r_ddr4`, gpuSlot: `PCIe x1`, netPort: `USB` };
+    runtimeState.bossFeedback = null;
+    runtimeState.bossWon = false;
+  }
+
+  renderStage();
+}
+
+function renderStage() {
+  const stage = document.getElementById('main-stage');
+  if (!stage) return;
+
+  if (gameState.currentView === 'map') {
+    stage.innerHTML = renderMissionMap();
+  } else if (gameState.currentView === 'daily') {
+    stage.innerHTML = renderDailyChallenge();
+  } else if (gameState.currentView === 'rewards') {
+    stage.innerHTML = renderRewardsView();
+  } else if (gameState.currentView === 'guide') {
+    stage.innerHTML = renderGuideView();
+  } else if (gameState.currentView === 'level') {
+    const id = gameState.activeLevel;
+    if (id === 1) stage.innerHTML = renderLevel1();
+    else if (id === 2) stage.innerHTML = renderLevel2();
+    else if (id === 3) stage.innerHTML = renderLevel3();
+    else if (id === 4) stage.innerHTML = renderLevel4();
+    else if (id === 5) stage.innerHTML = renderLevel5();
+    else if (id === 6) stage.innerHTML = renderLevel6();
+    else if (id === 7) stage.innerHTML = renderLevel7();
+    else if (id === 8) stage.innerHTML = renderLevel8();
+  }
+
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
+// ============================================================================
+// VIEW 1: MISSION MAP
+// ============================================================================
+function renderMissionMap() {
+  const cards = MISSIONS.map((m, idx) => {
+    const unlocked = isLevelUnlocked(m.id);
+    const stars = gameState.stars[String(m.id)] || 0;
+    const starIcons = [1, 2, 3].map(n => n <= stars ? `⭐` : `☆`).join('');
+    const cardClasses = [
+      `mission-card animate-in`,
+      unlocked ? `unlocked` : `locked`,
+      m.isBoss ? `boss-card` : ``
+    ].join(' ');
+
+    return `<article class="${cardClasses}" style="animation-delay:${idx * 40}ms">
+      <div>
+        <div class="mission-head">
+          <span class="badge ${m.color}">${m.isBoss ? `غول آخر` : `مرحله ${m.id}`}</span>
+          <span class="stars-row" aria-label="${stars} از ۳ ستاره">${starIcons}</span>
+        </div>
+        <h3 class="card-title" style="margin-top:var(--space-sm);">${m.title}</h3>
+        <div style="font-size:0.86rem; font-weight:700; color:var(--secondary); margin-top:2px;">${m.sub}</div>
+        <p style="margin:var(--space-sm) 0 0; color:var(--on-surface-variant); font-size:0.92rem;">${m.desc}</p>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-top:var(--space-md);">
+        ${unlocked
+          ? `<button type="button" class="btn ${m.isBoss ? 'btn-secondary' : 'btn-primary'} btn-sm" style="width:100%;" onclick="startMission(${m.id})">
+              ${stars > 0 ? `بازی دوباره 🔁` : `شروع مأموریت 🚀`}
+            </button>`
+          : `<span class="badge badge-lavender" style="width:100%; justify-content:center;">🔒 مرحله ${m.id - 1} را کامل کن</span>`
+        }
+      </div>
+    </article>`;
+  }).join('');
+
+  return `<section class="animate-in">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-md); flex-wrap:wrap; margin-bottom:var(--space-md);">
+      <div>
+        <h2 class="section-title">نقشه مأموریت‌های مهندسی 🗺️</h2>
+        <p class="subtitle">مراحل را یکی‌یکی فتح کن، ستاره بگیر و نشان‌های کلکسیونی را آزاد کن!</p>
+      </div>
+      <button type="button" class="btn btn-soft-lemon btn-sm" onclick="switchView('daily')">⚡ چالش روزانه (+۵۰ XP)</button>
+    </div>
+    <div class="mission-grid">${cards}</div>
+  </section>`;
+}
+
+// ============================================================================
+// REALISTIC MOTHERBOARD SVG RENDERER (Used in Level 1 & Level 2)
+// ============================================================================
+function renderRealisticMotherboardSVG(mode) {
+  // mode: 'l1' (clickable hotspots) or 'l2' (drop targets)
+  const isL1 = mode === 'l1';
+  const l1Found = runtimeState.l1Found;
+  const l2Placed = runtimeState.l2Placed;
+
+  const zoneAttr = (id) => {
+    if (isL1) {
+      return `class="hotspot-zone" role="button" tabindex="0" onclick="handleL1Click('${id}')"`;
+    }
+    return `class="hotspot-zone" onclick="handleL2SlotClick('${id}')" ondragover="handleDragOver(event)" ondrop="handleL2Drop(event, '${id}')"`;
+  };
+
+  return `<svg viewBox="0 0 760 560" role="img" aria-label="نمای واقعی مادربرد رایانه">
+    <!-- PCB Base -->
+    <rect x="20" y="16" width="720" height="528" rx="20" fill="var(--pcb-dark)" stroke="var(--metal-mid)" stroke-width="4"/>
+    <!-- PCB Copper Traces -->
+    <g stroke="var(--pcb-trace)" stroke-width="2" fill="none" opacity="0.75">
+      <path d="M295 190 L420 190 L420 130"/>
+      <path d="M295 205 L435 205 L435 130"/>
+      <path d="M295 220 L450 220 L450 130"/>
+      <path d="M225 270 L225 360 L150 360"/>
+      <path d="M240 270 L240 345 L510 345"/>
+      <path d="M560 400 L640 400"/>
+      <path d="M560 418 L640 418"/>
+      <path d="M560 436 L640 436"/>
+    </g>
+
+    <!-- Mounting Screw Holes -->
+    <g fill="var(--metal-light)" stroke="var(--gold-pin)" stroke-width="2.5">
+      <circle cx="44" cy="40" r="7"/><circle cx="380" cy="40" r="7"/><circle cx="716" cy="40" r="7"/>
+      <circle cx="44" cy="280" r="7"/><circle cx="380" cy="280" r="7"/><circle cx="716" cy="280" r="7"/>
+      <circle cx="44" cy="520" r="7"/><circle cx="380" cy="520" r="7"/><circle cx="716" cy="520" r="7"/>
+    </g>
+
+    <!-- VRM Heatsinks (Decorative realism) -->
+    <rect x="135" y="42" width="175" height="38" rx="6" fill="var(--metal-mid)" stroke="var(--metal-light)" stroke-width="2"/>
+    <rect x="120" y="92" width="38" height="150" rx="6" fill="var(--metal-mid)" stroke="var(--metal-light)" stroke-width="2"/>
+    <text x="222" y="66" text-anchor="middle" fill="var(--dark-ink)" font-size="13" font-weight="800">VRM HEATSINK</text>
+
+    <!-- 24-pin ATX Power (Realistic detail) -->
+    <rect x="664" y="105" width="30" height="145" rx="4" fill="var(--pcb-light)" stroke="var(--metal-mid)" stroke-width="2"/>
+    <text x="679" y="96" text-anchor="middle" fill="var(--pcb-silk)" font-size="10" font-weight="700">ATX_24P</text>
+
+    <!-- CMOS Battery -->
+    <circle cx="370" cy="365" r="22" fill="var(--metal-light)" stroke="var(--pcb-light)" stroke-width="4"/>
+    <text x="370" y="369" text-anchor="middle" fill="var(--dark-ink)" font-size="10" font-weight="800">CR2032</text>
+
+    <!-- ZONE: REAR I/O PORTS (Top-Left) -->
+    <g ${zoneAttr('rear_io')}>
+      <rect x="34" y="54" width="66" height="230" rx="8" fill="var(--metal-light)" stroke="${l1Found.includes('rear_io') ? 'var(--positive)' : 'var(--metal-dark)'}" stroke-width="3.5"/>
+      <rect x="44" y="68" width="44" height="28" rx="3" fill="var(--ps2-purple)"/>
+      <rect x="44" y="106" width="44" height="26" rx="3" fill="var(--usb-blue)"/>
+      <rect x="44" y="140" width="44" height="26" rx="3" fill="var(--usb-blue)"/>
+      <rect x="44" y="176" width="44" height="32" rx="4" fill="var(--pcb-dark)" stroke="var(--gold-pin)" stroke-width="2"/>
+      <circle cx="56" cy="228" r="9" fill="var(--audio-green)"/>
+      <circle cx="76" cy="228" r="9" fill="var(--audio-pink)"/>
+      <rect x="44" y="248" width="44" height="20" rx="3" fill="var(--metal-dark)"/>
+      <text x="67" y="302" text-anchor="middle" fill="var(--pcb-silk)" font-size="12" font-weight="700">Rear I/O</text>
+      ${isL1 && l1Found.includes('rear_io') ? `<circle cx="88" cy="64" r="11" fill="var(--positive)"/><text x="88" y="68" text-anchor="middle" fill="var(--white)" font-size="13" font-weight="900">✓</text>` : ``}
+    </g>
+
+    <!-- ZONE: CPU SOCKET (Center-Top) -->
+    <g ${zoneAttr('cpu_socket')}>
+      <rect x="178" y="102" width="136" height="136" rx="12" fill="var(--metal-light)" stroke="${l1Found.includes('cpu_socket') || l2Placed.includes('cpu') ? 'var(--positive)' : 'var(--gold-pin)'}" stroke-width="4"/>
+      <rect x="194" y="118" width="104" height="104" rx="6" fill="var(--gold-pin)" opacity="0.88"/>
+      <rect x="210" y="134" width="72" height="72" rx="4" fill="var(--pcb-mid)"/>
+      <!-- ZIF Retention Lever -->
+      <path d="M322 108 L322 238 L312 246" fill="none" stroke="var(--metal-light)" stroke-width="5" stroke-linecap="round"/>
+      <text x="246" y="174" text-anchor="middle" fill="var(--pcb-silk)" font-size="13" font-weight="800">${l2Placed.includes('cpu') ? 'CPU نصب شد ✓' : 'CPU SOCKET'}</text>
+      <text x="246" y="256" text-anchor="middle" fill="var(--pcb-silk)" font-size="11" font-weight="700">LGA / ZIF</text>
+      ${l2Placed.includes('cpu') ? `<rect x="196" y="120" width="100" height="100" rx="8" fill="var(--pastel-sky)" stroke="var(--tertiary)" stroke-width="3"/><text x="246" y="175" text-anchor="middle" fill="var(--dark-ink)" font-size="15" font-weight="900">CPU ✓</text>` : ``}
+      ${isL1 && l1Found.includes('cpu_socket') ? `<circle cx="304" cy="112" r="11" fill="var(--positive)"/><text x="304" y="116" text-anchor="middle" fill="var(--white)" font-size="13" font-weight="900">✓</text>` : ``}
+    </g>
+
+    <!-- ZONE: RAM / DIMM SLOTS (Top-Right) -->
+    <g ${zoneAttr('ram_slots')}>
+      <rect x="396" y="64" width="144" height="206" rx="10" fill="var(--pcb-mid)" stroke="${l1Found.includes('ram_slots') || l2Placed.includes('ram') ? 'var(--positive)' : 'var(--outline-variant)'}" stroke-width="3"/>
+      <rect x="414" y="78" width="16" height="178" rx="4" fill="${l2Placed.includes('ram') ? 'var(--pastel-mint)' : 'var(--slot-cream)'}" stroke="var(--metal-dark)" stroke-width="1.5"/>
+      <rect x="444" y="78" width="16" height="178" rx="4" fill="var(--pcb-light)" stroke="var(--metal-dark)" stroke-width="1.5"/>
+      <rect x="474" y="78" width="16" height="178" rx="4" fill="${l2Placed.includes('ram') ? 'var(--pastel-pink)' : 'var(--slot-cream)'}" stroke="var(--metal-dark)" stroke-width="1.5"/>
+      <rect x="504" y="78" width="16" height="178" rx="4" fill="var(--pcb-light)" stroke="var(--metal-dark)" stroke-width="1.5"/>
+      <text x="468" y="286" text-anchor="middle" fill="var(--pcb-silk)" font-size="12" font-weight="700">${l2Placed.includes('ram') ? 'RAM DDR5 ✓' : 'DIMM RAM (×4)'}</text>
+      ${isL1 && l1Found.includes('ram_slots') ? `<circle cx="530" cy="74" r="11" fill="var(--positive)"/><text x="530" y="78" text-anchor="middle" fill="var(--white)" font-size="13" font-weight="900">✓</text>` : ``}
+    </g>
+
+    <!-- ZONE: M.2 SLOT (Between CPU and PCIe) -->
+    <g ${!isL1 ? zoneAttr('m2_slot') : ''}>
+      <rect x="135" y="282" width="180" height="32" rx="6" fill="${l2Placed.includes('m2') ? 'var(--pastel-lavender)' : 'var(--pcb-light)'}" stroke="${l2Placed.includes('m2') ? 'var(--positive)' : 'var(--metal-mid)'}" stroke-width="2.5"/>
+      <rect x="142" y="289" width="16" height="18" rx="2" fill="var(--gold-pin)"/>
+      <text x="232" y="303" text-anchor="middle" fill="${l2Placed.includes('m2') ? 'var(--dark-ink)' : 'var(--pcb-silk)'}" font-size="11" font-weight="800">${l2Placed.includes('m2') ? 'M.2 NVMe SSD ✓' : 'M.2 SSD SLOT'}</text>
+    </g>
+
+    <!-- ZONE: PCIe EXPANSION SLOTS (Bottom-Left) -->
+    <g ${zoneAttr(isL1 ? 'pcie_slots' : 'pcie_x16')}>
+      <rect x="120" y="328" width="215" height="145" rx="10" fill="var(--pcb-mid)" stroke="${l1Found.includes('pcie_slots') || l2Placed.includes('gpu') ? 'var(--positive)' : 'var(--outline-variant)'}" stroke-width="3"/>
+      <!-- PCIe x16 Armored Slot -->
+      <rect x="134" y="344" width="186" height="26" rx="4" fill="${l2Placed.includes('gpu') ? 'var(--pastel-pink)' : 'var(--metal-light)'}" stroke="${l2Placed.includes('gpu') ? 'var(--primary)' : 'var(--metal-dark)'}" stroke-width="2.5"/>
+      <text x="227" y="361" text-anchor="middle" fill="var(--dark-ink)" font-size="11" font-weight="800">${l2Placed.includes('gpu') ? 'کارت گرافیک ✓' : 'PCIe x16'}</text>
+      <!-- PCIe x1 -->
+      <rect x="134" y="388" width="76" height="18" rx="3" fill="var(--pcb-dark)" stroke="var(--metal-mid)" stroke-width="1.5"/>
+      <text x="255" y="401" fill="var(--pcb-silk)" font-size="10" font-weight="700">PCIe x1</text>
+      <!-- Second PCIe x16 -->
+      <rect x="134" y="424" width="186" height="22" rx="4" fill="var(--pcb-dark)" stroke="var(--metal-mid)" stroke-width="1.5"/>
+      <text x="227" y="490" text-anchor="middle" fill="var(--pcb-silk)" font-size="12" font-weight="700">PCI Express Slots</text>
+      ${isL1 && l1Found.includes('pcie_slots') ? `<circle cx="325" cy="338" r="11" fill="var(--positive)"/><text x="325" y="342" text-anchor="middle" fill="var(--white)" font-size="13" font-weight="900">✓</text>` : ``}
+    </g>
+
+    <!-- ZONE: CHIPSET HEATSINK (Bottom-Right) -->
+    <g ${zoneAttr('chipset')}>
+      <rect x="444" y="344" width="126" height="126" rx="14" fill="var(--metal-mid)" stroke="${l1Found.includes('chipset') ? 'var(--positive)' : 'var(--primary-container)'}" stroke-width="3.5"/>
+      <rect x="462" y="362" width="90" height="90" rx="8" fill="var(--pcb-light)"/>
+      <text x="507" y="403" text-anchor="middle" fill="var(--white)" font-size="14" font-weight="900">CHIPSET</text>
+      <text x="507" y="422" text-anchor="middle" fill="var(--pastel-pink)" font-size="11" font-weight="700">B760 PCH</text>
+      ${isL1 && l1Found.includes('chipset') ? `<circle cx="560" cy="354" r="11" fill="var(--positive)"/><text x="560" y="358" text-anchor="middle" fill="var(--white)" font-size="13" font-weight="900">✓</text>` : ``}
+    </g>
+
+    <!-- ZONE: SATA CONNECTORS (Right Edge) -->
+    <g ${zoneAttr('sata_ports')}>
+      <rect x="614" y="370" width="94" height="106" rx="10" fill="var(--pcb-mid)" stroke="${l1Found.includes('sata_ports') || l2Placed.includes('sata') ? 'var(--positive)' : 'var(--copper-pad)'}" stroke-width="3"/>
+      <rect x="630" y="384" width="62" height="18" rx="3" fill="${l2Placed.includes('sata') ? 'var(--pastel-mint)' : 'var(--pcb-dark)'}" stroke="var(--metal-light)" stroke-width="1.5"/>
+      <rect x="630" y="412" width="62" height="18" rx="3" fill="${l2Placed.includes('sata') ? 'var(--pastel-mint)' : 'var(--pcb-dark)'}" stroke="var(--metal-light)" stroke-width="1.5"/>
+      <rect x="630" y="440" width="62" height="18" rx="3" fill="var(--pcb-dark)" stroke="var(--metal-light)" stroke-width="1.5"/>
+      <text x="661" y="494" text-anchor="middle" fill="var(--pcb-silk)" font-size="12" font-weight="700">${l2Placed.includes('sata') ? 'SATA متصل شد ✓' : 'SATA 6Gb/s'}</text>
+      ${isL1 && l1Found.includes('sata_ports') ? `<circle cx="698" cy="378" r="11" fill="var(--positive)"/><text x="698" y="382" text-anchor="middle" fill="var(--white)" font-size="13" font-weight="900">✓</text>` : ``}
+    </g>
+  </svg>`;
+}
+
+// ============================================================================
+// LEVEL 1: HARDWARE DETECTIVE 🔍
+// ============================================================================
+function renderLevelHeader(lvlNum, title, subtitle) {
+  return `<div class="arena-header">
+    <div>
+      <span class="badge badge-pink">مرحله ${lvlNum}</span>
+      <h2 class="section-title" style="margin-top:4px;">${title}</h2>
+      <p class="subtitle">${subtitle}</p>
+    </div>
+    <button type="button" class="btn btn-soft-pink btn-sm" onclick="switchView('map')">بازگشت به نقشه 🗺️</button>
+  </div>`;
+}
+
+function renderLevel1() {
+  const finished = runtimeState.l1Found.length >= L1_PARTS.length;
+  const target = L1_PARTS[runtimeState.l1TargetIdx] || L1_PARTS[0];
+  const info = runtimeState.l1SelectedInfo;
+
+  let sideContent = ``;
+  if (finished) {
+    const stars = runtimeState.l1Mistakes === 0 ? 3 : (runtimeState.l1Mistakes <= 2 ? 2 : 1);
+    sideContent = `<div class="card animate-in" style="background:var(--pastel-mint);">
+      <div style="display:flex; align-items:center; gap:var(--space-md);">
+        ${getMascotSVG('mobo', 74)}
+        <div>
+          <h3 class="card-title">آفرین کارآگاه! 🎉</h3>
+          <p style="margin:4px 0 0;">همه ۶ بخش اصلی مادربرد را پیدا کردی! (${'⭐'.repeat(stars)})</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-md); flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="startMission(2)">مرحله بعدی: اسمبل قطعات 🚀</button>
+        <button type="button" class="btn btn-soft-sky" onclick="startMission(1)">تمرین دوباره</button>
+      </div>
+    </div>`;
+  } else {
+    sideContent = `<div class="card">
+      <span class="badge badge-lemon">هدف فعلی (<bdi dir="ltr">${runtimeState.l1Found.length + 1} / ${L1_PARTS.length}</bdi>)</span>
+      <h3 class="card-title" style="margin-top:var(--space-sm);">روی مادربرد پیدایش کن:</h3>
+      <div style="font-size:1.15rem; font-weight:900; color:var(--primary); margin-top:4px;">${target.name}</div>
+      <p style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface-variant);">نحوه اتصال/نقش: ${target.method}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:var(--space-md);">
+        ${L1_PARTS.map((p, i) => `<span class="badge ${runtimeState.l1Found.includes(p.id) ? 'badge-mint' : (i === runtimeState.l1TargetIdx ? 'badge-pink' : 'badge-lavender')}">${runtimeState.l1Found.includes(p.id) ? '✓' : (i + 1)}</span>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  const infoCard = info ? `<div class="card card-grape animate-in" style="margin-top:var(--space-md);">
+    <div style="display:flex; align-items:center; gap:var(--space-md);">
+      ${getMascotSVG(info.mascot, 68)}
+      <div>
+        <span class="badge ${info.isCorrect ? 'badge-mint' : 'badge-peach'}">${info.isCorrect ? 'کشف درست! +۲۰ XP' : 'این قطعه چیز دیگری است!'}</span>
+        <h3 class="card-title" style="margin-top:4px;">${info.name}</h3>
+      </div>
+    </div>
+    <p style="margin:var(--space-sm) 0 0;">${info.desc}</p>
+  </div>` : `<div class="feedback-banner feedback-info" style="margin-top:var(--space-md);">
+    <span>💡 روی بخش‌های مختلف تصویر مادربرد کلیک کن تا کاراکتر کوایی توضیح آن را بگوید!</span>
+  </div>`;
+
+  return `<section class="arena-shell animate-in">
+    ${renderLevelHeader(1, `کارآگاه سخت‌افزار 🔍`, `قطعات اصلی روی تصویر واقعی مادربرد را شناسایی کن.`)}
+    <div class="split-workspace">
+      <div class="board-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="badge badge-sky">نمای فنی مادربرد</span>
+          <span class="badge badge-lavender">تعداد خطا: <bdi dir="ltr">${runtimeState.l1Mistakes}</bdi></span>
+        </div>
+        <div class="svg-frame">${renderRealisticMotherboardSVG('l1')}</div>
+      </div>
+      <div>
+        ${sideContent}
+        ${infoCard}
+      </div>
+    </div>
+  </section>`;
+}
+
+function handleL1Click(partId) {
+  const clicked = L1_PARTS.find(p => p.id === partId);
+  if (!clicked) return;
+
+  if (runtimeState.l1Found.length >= L1_PARTS.length) {
+    sfxPop();
+    runtimeState.l1SelectedInfo = { ...clicked, isCorrect: true };
+    renderStage();
+    return;
+  }
+
+  const target = L1_PARTS[runtimeState.l1TargetIdx];
+  if (partId === target.id) {
+    if (!runtimeState.l1Found.includes(partId)) {
+      runtimeState.l1Found.push(partId);
+      addXP(20);
+    }
+    runtimeState.l1SelectedInfo = { ...clicked, isCorrect: true };
+    if (runtimeState.l1Found.length >= L1_PARTS.length) {
+      const stars = runtimeState.l1Mistakes === 0 ? 3 : (runtimeState.l1Mistakes <= 2 ? 2 : 1);
+      awardMission(1, stars, 0, `detective`, runtimeState.l1Mistakes === 0);
+    } else {
+      sfxSuccess();
+      runtimeState.l1TargetIdx++;
+    }
+  } else {
+    sfxError();
+    runtimeState.l1Mistakes++;
+    runtimeState.l1SelectedInfo = {
+      ...clicked,
+      isCorrect: false,
+      desc: `این بخش «${clicked.name}» است! ${clicked.desc} — دوباره دنبال «${target.name}» بگرد.`
+    };
+  }
+  renderStage();
+}
+
+// ============================================================================
+// LEVEL 2: BUILD YOUR MOTHERBOARD (Drag & Drop + Click Fallback)
+// ============================================================================
+function renderLevel2() {
+  const finished = runtimeState.l2Placed.length >= L2_PARTS.length;
+  const fb = runtimeState.l2Feedback;
+
+  const tray = L2_PARTS.map(p => {
+    const placed = runtimeState.l2Placed.includes(p.id);
+    const selected = runtimeState.l2SelectedPart === p.id;
+    return `<div class="part-chip ${placed ? 'placed-part' : (selected ? 'selected-part' : '')}"
+      draggable="${!placed}"
+      ondragstart="handleL2DragStart(event, '${p.id}')"
+      onclick="selectL2Part('${p.id}')"
+      role="button" tabindex="0">
+      ${getMascotSVG(p.mascot, 46)}
+      <div style="flex:1;">
+        <div style="font-weight:800;">${p.name}</div>
+        <div style="font-size:0.8rem; color:var(--on-surface-variant);">روش اتصال: ${p.method}</div>
+      </div>
+      <span class="badge ${placed ? 'badge-mint' : 'badge-pink'}">${placed ? 'نصب شد ✓' : (selected ? 'انتخاب شد' : 'بکش / کلیک کن')}</span>
+    </div>`;
+  }).join('');
+
+  const slotTargets = [
+    { id: `cpu_socket`, label: `سوکت پردازنده (ZIF)`, partId: `cpu` },
+    { id: `ram_slots`, label: `بانک حافظه (DIMM)`, partId: `ram` },
+    { id: `pcie_x16`, label: `اسلات توسعه PCIe x16`, partId: `gpu` },
+    { id: `sata_ports`, label: `کانکتورهای SATA`, partId: `sata` },
+    { id: `m2_slot`, label: `جایگاه M.2 SSD`, partId: `m2` }
+  ].map(s => {
+    const filled = runtimeState.l2Placed.includes(s.partId);
+    return `<div class="drop-target-pill ${filled ? 'filled' : ''}"
+      ondragover="handleDragOver(event)"
+      ondrop="handleL2Drop(event, '${s.id}')"
+      onclick="handleL2SlotClick('${s.id}')">
+      <span style="font-weight:700;">${s.label}</span>
+      <span class="badge ${filled ? 'badge-mint' : 'badge-lavender'}">${filled ? '✓ نصب‌شده' : 'رها کردن قطعه'}</span>
+    </div>`;
+  }).join('');
+
+  return `<section class="arena-shell animate-in">
+    ${renderLevelHeader(2, `پازل اتصال قطعات 🧩`, `هر قطعه را بکش و در جایگاه درست مادربرد نصب کن.`)}
+    <div class="split-workspace">
+      <div class="board-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="badge badge-sky">برد اصلی آماده اسمبل (<bdi dir="ltr">${runtimeState.l2Placed.length} / ${L2_PARTS.length}</bdi>)</span>
+          <span class="badge badge-lavender">خطاها: <bdi dir="ltr">${runtimeState.l2Mistakes}</bdi></span>
+        </div>
+        <div class="svg-frame">${renderRealisticMotherboardSVG('l2')}</div>
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:var(--space-sm);">
+          ${slotTargets}
+        </div>
+      </div>
+
+      <div style="display:grid; gap:var(--space-md);">
+        ${fb ? `<div class="feedback-banner feedback-${fb.type}"><span>${fb.text}</span></div>` : ``}
+        ${finished
+          ? `<div class="card animate-in" style="background:var(--pastel-mint);">
+              <div style="display:flex; align-items:center; gap:var(--space-md);">
+                ${getMascotSVG('ram', 70)}
+                <div>
+                  <h3 class="card-title">مادربرد با موفقیت اسمبل شد! 🎉</h3>
+                  <p style="margin:4px 0 0;">همه قطعات بدون آسیب به پین‌ها نصب شدند.</p>
+                </div>
+              </div>
+              <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-md); flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="startMission(3)">مرحله ۳: شکارچی اشتباهات 🚀</button>
+                <button type="button" class="btn btn-soft-sky" onclick="startMission(2)">اسمبل مجدد</button>
+              </div>
+            </div>`
+          : `<div class="card">
+              <h3 class="card-title" style="margin-bottom:var(--space-sm);">سینی قطعات سخت‌افزاری</h3>
+              <div class="parts-tray">${tray}</div>
+            </div>`
+        }
+      </div>
+    </div>
+  </section>`;
+}
+
+function handleDragOver(ev) {
+  ev.preventDefault();
+}
+
+function handleL2DragStart(ev, partId) {
+  runtimeState.l2SelectedPart = partId;
+  if (ev.dataTransfer) {
+    ev.dataTransfer.setData('text/plain', partId);
+  }
+}
+
+function selectL2Part(partId) {
+  if (runtimeState.l2Placed.includes(partId)) return;
+  sfxPop();
+  runtimeState.l2SelectedPart = partId;
+  renderStage();
+}
+
+function handleL2Drop(ev, slotId) {
+  ev.preventDefault();
+  const partId = (ev.dataTransfer && ev.dataTransfer.getData('text/plain')) || runtimeState.l2SelectedPart;
+  if (partId) attemptL2Place(partId, slotId);
+}
+
+function handleL2SlotClick(slotId) {
+  if (!runtimeState.l2SelectedPart) {
+    sfxPop();
+    runtimeState.l2Feedback = { type: `info`, text: `ابتدا یکی از قطعات داخل سینی را انتخاب کن، سپس روی جایگاهش کلیک کن.` };
+    renderStage();
+    return;
+  }
+  attemptL2Place(runtimeState.l2SelectedPart, slotId);
+}
+
+function attemptL2Place(partId, slotId) {
+  if (runtimeState.l2Placed.includes(partId)) return;
+  const part = L2_PARTS.find(p => p.id === partId);
+  if (!part) return;
+
+  if (part.slotId === slotId) {
+    runtimeState.l2Placed.push(partId);
+    runtimeState.l2SelectedPart = null;
+    addXP(25);
+    runtimeState.l2Feedback = { type: `success`, text: `عالی! «${part.name}» با روش «${part.method}» به درستی متصل شد.` };
+    if (runtimeState.l2Placed.length >= L2_PARTS.length) {
+      const stars = runtimeState.l2Mistakes === 0 ? 3 : (runtimeState.l2Mistakes <= 2 ? 2 : 1);
+      awardMission(2, stars, 0, `builder`, runtimeState.l2Mistakes === 0);
+    } else {
+      sfxSuccess();
+    }
+  } else {
+    sfxError();
+    runtimeState.l2Mistakes++;
+    runtimeState.l2Feedback = { type: `warning`, text: `راهنمایی آموزشی: ${part.hint}` };
+  }
+  renderStage();
+}
+
+// ============================================================================
+// LEVEL 3: FIND THE HARDWARE MISTAKE 🕵️
+// ============================================================================
+function renderL3VisualCard(type) {
+  if (type === `ram`) {
+    return `<svg viewBox="0 0 360 150" aria-hidden="true">
+      <rect x="10" y="10" width="340" height="130" rx="14" fill="var(--pcb-dark)"/>
+      <rect x="30" y="34" width="300" height="24" rx="4" fill="var(--slot-cream)"/>
+      <rect x="172" y="34" width="12" height="24" fill="var(--pcb-dark)"/>
+      <text x="180" y="25" text-anchor="middle" fill="var(--pcb-silk)" font-size="11" font-weight="700">اسلات مادربرد: DDR4</text>
+      <rect x="30" y="88" width="300" height="32" rx="6" fill="var(--pastel-pink)" stroke="var(--primary)" stroke-width="2.5"/>
+      <rect x="210" y="104" width="12" height="16" fill="var(--pcb-dark)"/>
+      <text x="180" y="108" text-anchor="middle" fill="var(--dark-ink)" font-size="12" font-weight="800">ماژول رم خریداری‌شده: DDR5 (جای شیار متفاوت!)</text>
+    </svg>`;
+  }
+  if (type === `cpu`) {
+    return `<svg viewBox="0 0 360 150" aria-hidden="true">
+      <rect x="10" y="10" width="340" height="130" rx="14" fill="var(--pcb-dark)"/>
+      <rect x="38" y="30" width="90" height="90" rx="10" fill="var(--gold-pin)"/>
+      <text x="83" y="80" text-anchor="middle" fill="var(--dark-ink)" font-size="13" font-weight="900">LGA1200</text>
+      <text x="180" y="79" text-anchor="middle" fill="var(--primary-container)" font-size="22" font-weight="900">≠</text>
+      <rect x="232" y="30" width="90" height="90" rx="10" fill="var(--pastel-sky)" stroke="var(--tertiary)" stroke-width="3"/>
+      <text x="277" y="80" text-anchor="middle" fill="var(--dark-ink)" font-size="13" font-weight="900">LGA1700</text>
+    </svg>`;
+  }
+  if (type === `pcie`) {
+    return `<svg viewBox="0 0 360 150" aria-hidden="true">
+      <rect x="10" y="10" width="340" height="130" rx="14" fill="var(--pcb-dark)"/>
+      <rect x="30" y="32" width="220" height="24" rx="4" fill="var(--metal-light)"/>
+      <text x="264" y="48" fill="var(--pastel-mint)" font-size="11" font-weight="800">PCIe x16 ✓</text>
+      <rect x="30" y="82" width="70" height="20" rx="4" fill="var(--pcb-light)" stroke="var(--error)" stroke-width="2"/>
+      <text x="118" y="96" fill="var(--pastel-pink)" font-size="11" font-weight="800">PCIe x1 (کوچک برای گرافیک!)</text>
+    </svg>`;
+  }
+  if (type === `form`) {
+    return `<svg viewBox="0 0 360 150" aria-hidden="true">
+      <rect x="10" y="10" width="340" height="130" rx="14" fill="var(--surface-container)"/>
+      <rect x="35" y="28" width="95" height="95" rx="10" fill="var(--case-shell)"/>
+      <text x="82" y="78" text-anchor="middle" fill="var(--white)" font-size="11" font-weight="800">کیس Mini-ITX</text>
+      <rect x="170" y="20" width="160" height="112" rx="10" fill="var(--pcb-mid)" stroke="var(--error)" stroke-width="3"/>
+      <text x="250" y="74" text-anchor="middle" fill="var(--white)" font-size="12" font-weight="800">مادربرد ATX</text>
+      <text x="250" y="94" text-anchor="middle" fill="var(--pastel-pink)" font-size="11" font-weight="700">305 × 244 mm</text>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 360 150" aria-hidden="true">
+    <rect x="10" y="10" width="340" height="130" rx="14" fill="var(--pcb-dark)"/>
+    <rect x="35" y="34" width="120" height="82" rx="10" fill="var(--pastel-lemon)"/>
+    <text x="95" y="72" text-anchor="middle" fill="var(--dark-ink)" font-size="12" font-weight="900">سوکت یکسان</text>
+    <text x="95" y="92" text-anchor="middle" fill="var(--dark-ink)" font-size="11" font-weight="700">LGA1200</text>
+    <rect x="195" y="34" width="130" height="82" rx="10" fill="var(--pcb-mid)" stroke="var(--warning)" stroke-width="3"/>
+    <text x="260" y="68" text-anchor="middle" fill="var(--white)" font-size="12" font-weight="800">چیپست و BIOS؟</text>
+    <text x="260" y="88" text-anchor="middle" fill="var(--pastel-pink)" font-size="11" font-weight="700">بررسی نشده!</text>
+  </svg>`;
+}
+
+function renderLevel3() {
+  const sc = L3_SCENARIOS[runtimeState.l3Index];
+  const allDone = runtimeState.l3Index >= L3_SCENARIOS.length;
+
+  if (allDone) {
+    const stars = runtimeState.l3Mistakes === 0 ? 3 : (runtimeState.l3Mistakes <= 2 ? 2 : 1);
+    return `<section class="arena-shell animate-in">
+      ${renderLevelHeader(3, `شکارچی اشتباهات 🕵️`, `ماموریت کشف خطاهای سازگاری سخت‌افزار تکمیل شد!`)}
+      <div class="card" style="background:var(--pastel-mint);">
+        <div style="display:flex; align-items:center; gap:var(--space-md);">
+          ${getMascotSVG('chipset', 80)}
+          <div>
+            <h3 class="card-title">شکارچی فوق‌العاده! (${'⭐'.repeat(stars)})</h3>
+            <p style="margin:4px 0 0;">تمام ۵ تله رایج سخت‌افزاری را با موفقیت کشف کردی!</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-md); flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="startMission(4)">مرحله ۴: کارخانه مادربرد 🚀</button>
+          <button type="button" class="btn btn-soft-sky" onclick="startMission(3)">مرور دوباره پرونده‌ها</button>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  return `<section class="arena-shell animate-in">
+    ${renderLevelHeader(3, `شکارچی اشتباهات 🕵️`, `پرونده‌های خرابی و ناسازگاری را بررسی و مشکل را شکار کن.`)}
+    <div class="split-workspace">
+      <div class="board-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="badge badge-lavender">پرونده <bdi dir="ltr">${runtimeState.l3Index + 1} / ${L3_SCENARIOS.length}</bdi></span>
+          <span class="badge badge-peach">خطاها: <bdi dir="ltr">${runtimeState.l3Mistakes}</bdi></span>
+        </div>
+        <h3 class="card-title">${sc.title}</h3>
+        <p style="margin:0;">${sc.story}</p>
+        <div class="svg-frame">${renderL3VisualCard(sc.highlightType)}</div>
+        <div class="badge badge-sky" style="justify-content:center;">${sc.boardLabel}</div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:var(--space-md);">${sc.question}</h3>
+        <div class="choice-grid">
+          ${sc.options.map((opt, idx) => `<button type="button" class="choice-btn ${runtimeState.l3Solved && idx === sc.correctIdx ? 'correct' : ''}"
+            ${runtimeState.l3Solved ? 'disabled' : ''}
+            onclick="answerL3(${idx})">
+            <span class="badge badge-lavender">${idx + 1}</span>
+            <span>${opt}</span>
+          </button>`).join('')}
+        </div>
+        ${runtimeState.l3Feedback ? `<div class="feedback-banner feedback-${runtimeState.l3Feedback.type}" style="margin-top:var(--space-md);"><span>${runtimeState.l3Feedback.text}</span></div>` : ``}
+        ${runtimeState.l3Solved ? `<button type="button" class="btn btn-primary" style="margin-top:var(--space-md); width:100%;" onclick="nextL3()">
+          ${runtimeState.l3Index + 1 >= L3_SCENARIOS.length ? `ثبت نتیجه نهایی 🏆` : `پرونده بعدی ⬅️`}
+        </button>` : ``}
+      </div>
+    </div>
+  </section>`;
+}
+
+function answerL3(idx) {
+  const sc = L3_SCENARIOS[runtimeState.l3Index];
+  if (!sc || runtimeState.l3Solved) return;
+  if (idx === sc.correctIdx) {
+    sfxSuccess();
+    runtimeState.l3Solved = true;
+    addXP(25);
+    runtimeState.l3Feedback = { type: `success`, text: sc.explain };
+  } else {
+    sfxError();
+    runtimeState.l3Mistakes++;
+    runtimeState.l3Feedback = { type: `error`, text: `دوباره به تصویر و مشخصات فنی پرونده دقت کن و گزینه درست را بزن.` };
+  }
+  renderStage();
+}
+
+function nextL3() {
+  sfxPop();
+  runtimeState.l3Index++;
+  runtimeState.l3Solved = false;
+  runtimeState.l3Feedback = null;
+  if (runtimeState.l3Index >= L3_SCENARIOS.length) {
+    const stars = runtimeState.l3Mistakes === 0 ? 3 : (runtimeState.l3Mistakes <= 2 ? 2 : 1);
+    awardMission(3, stars, 0, `hunter`, runtimeState.l3Mistakes === 0);
+  }
+  renderStage();
+}
+
+// ============================================================================
+// LEVEL 4: PC FACTORY (Compatibility Simulator)
+// ============================================================================
+function evaluateL4Build() {
+  const b = runtimeState.l4Build;
+  const mobo = L4_PARTS.mobos.find(m => m.id === b.mobo);
+  const cpu = L4_PARTS.cpus.find(c => c.id === b.cpu);
+  const ram = L4_PARTS.rams.find(r => r.id === b.ram);
+  const pcCase = L4_PARTS.cases.find(k => k.id === b.caseId);
+  const gpu = L4_PARTS.gpus.find(g => g.id === b.gpu);
+
+  const checks = [];
+  const socketOk = mobo.socket === cpu.socket;
+  checks.push({
+    ok: socketOk,
+    title: `سوکت پردازنده (CPU Socket)`,
+    msg: socketOk
+      ? `سازگار! هر دو از سوکت ${mobo.socket} با چیپست ${mobo.chipset} پشتیبانی می‌کنند.`
+      : `ناسازگار! مادربرد سوکت ${mobo.socket} دارد ولی پردازنده ${cpu.socket} است.`
+  });
+
+  const ramGenOk = mobo.ramGen === ram.gen;
+  const ramCapOk = ram.sticks <= mobo.slots && ram.total <= mobo.maxRam;
+  checks.push({
+    ok: ramGenOk && ramCapOk,
+    title: `حافظه اصلی (RAM & Slots)`,
+    msg: !ramGenOk
+      ? `ناسازگار! مادربرد فقط از ${mobo.ramGen} پشتیبانی می‌کند نه ${ram.gen}.`
+      : (!ramCapOk
+          ? `ناسازگار! این مادربرد ${mobo.slots} اسلات و سقف ${mobo.maxRam}GB دارد، اما ${ram.sticks} ماژول (${ram.total}GB) انتخاب شده است.`
+          : `سازگار! ${ram.gen} با ${ram.sticks} اسلات از ${mobo.slots} اسلات و ظرفیت ${ram.total}GB درون سقف ${mobo.maxRam}GB.`)
+  });
+
+  const formOk = pcCase.supports.includes(mobo.form);
+  checks.push({
+    ok: formOk,
+    title: `فرم فاکتور و کیس (Form Factor)`,
+    msg: formOk
+      ? `سازگار! مادربرد ${mobo.form} به خوبی داخل «${pcCase.name}» نصب می‌شود.`
+      : `ناسازگار! مادربرد ${mobo.form} در «${pcCase.name}» جا نمی‌شود.`
+  });
+
+  checks.push({
+    ok: mobo.hasPcie16,
+    title: `اسلات توسعه (Expansion Slot)`,
+    msg: `سازگار! «${gpu.name}» روی اسلات ${gpu.slot} مادربرد نصب می‌شود.`
+  });
+
+  const allOk = checks.every(c => c.ok);
+  return { mobo, cpu, ram, pcCase, gpu, checks, allOk };
+}
+
+function renderLevel4() {
+  const res = evaluateL4Build();
+
+  const renderGroup = (label, key, items, renderSub) => `<div class="field-group">
+    <span class="field-label">${label}</span>
+    <div style="display:grid; gap:6px;">
+      ${items.map(it => `<button type="button" class="choice-btn ${runtimeState.l4Build[key] === it.id ? 'selected' : ''}" onclick="setL4Part('${key}', '${it.id}')">
+        <div style="flex:1;">
+          <div style="font-weight:800;">${it.name}</div>
+          <div style="font-size:0.78rem; color:var(--on-surface-variant);">${renderSub(it)}</div>
+        </div>
+      </button>`).join('')}
+    </div>
+  </div>`;
+
+  return `<section class="arena-shell animate-in">
+    ${renderLevelHeader(4, `کارخانه مادربرد 🏭`, `قطعات یک سیستم کاملاً سازگار را انتخاب کن و کامپیوتر رؤیایی را روشن کن!`)}
+    <div class="split-workspace">
+      <div class="card" style="display:grid; gap:var(--space-md);">
+        <h3 class="card-title">انتخاب قطعات سیستم</h3>
+        ${renderGroup(`۱. مادربرد (Motherboard)`, `mobo`, L4_PARTS.mobos, m => `${m.form} | ${m.chipset} | ${m.socket} | ${m.slots}×${m.ramGen} (Max ${m.maxRam}GB)`)}
+        ${renderGroup(`۲. پردازنده (CPU)`, `cpu`, L4_PARTS.cpus, c => `Socket: ${c.socket}`)}
+        ${renderGroup(`۳. حافظه RAM`, `ram`, L4_PARTS.rams, r => `${r.gen} | ${r.sticks} ماژول | مجموع ${r.total}GB`)}
+        ${renderGroup(`۴. کیس رایانه (Case)`, `caseId`, L4_PARTS.cases, k => `پشتیبانی: ${k.supports.join(' / ')}`)}
+        ${renderGroup(`۵. کارت توسعه`, `gpu`, L4_PARTS.gpus, g => `نیازمند اسلات ${g.slot}`)}
+      </div>
+
+      <div style="display:grid; gap:var(--space-md);">
+        <div class="card card-sky">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <h3 class="card-title">بررسی زنده سازگاری</h3>
+            <span class="badge ${res.allOk ? 'badge-mint' : 'badge-peach'}">${res.allOk ? 'آماده روشن شدن ✓' : 'نیاز به اصلاح ⚠️'}</span>
+          </div>
+          <div style="display:grid; gap:var(--space-sm); margin-top:var(--space-md);">
+            ${res.checks.map(c => `<div class="feedback-banner ${c.ok ? 'feedback-success' : 'feedback-error'}" style="padding:var(--space-sm) var(--space-md);">
+              <div>
+                <div style="font-weight:800;">${c.ok ? '✅' : '❌'} ${c.title}</div>
+                <div style="font-size:0.86rem; font-weight:500;">${c.msg}</div>
+              </div>
+            </div>`).join('')}
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; margin-top:var(--space-md);" onclick="bootL4PC()">
+            تست و روشن کردن سیستم! ⚡
+          </button>
+        </div>
+
+        ${runtimeState.l4Booted ? `<div class="card animate-in" style="background:var(--pastel-mint);">
+          <div style="display:flex; align-items:center; gap:var(--space-md);">
+            ${getMascotSVG('mobo', 74)}
+            <div>
+              <h3 class="card-title">سیستم بدون خطا روشن شد! 🖥️✨</h3>
+              <p style="margin:4px 0 0;">تمام استانداردهای فرم‌فاکتور، سوکت، چیپست، نسل رم و ظرفیت با هم هماهنگ بودند.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:var(--space-md);" onclick="startMission(5)">مرحله ۵: مأموریت چیپست 🚀</button>
+        </div>` : ``}
+      </div>
+    </div>
+  </section>`;
+}
+
+function setL4Part(key, val) {
+  sfxPop();
+  runtimeState.l4Build[key] = val;
+  runtimeState.l4Booted = false;
+  renderStage();
+}
+
+function bootL4PC() {
+  const res = evaluateL4Build();
+  if (res.allOk) {
+    runtimeState.l4Booted = true;
+    awardMission(4, 3, 0, `architect`, runtimeState.l4HintsUsed === 0);
+  } else {
+    sfxError();
+    runtimeState.l4HintsUsed++;
+  }
+  renderStage();
+}
+
+// ============================================================================
+// LEVEL 5: CHIPSET MATCHING & MEMORY CHALLENGE 🧠
+// ============================================================================
+function initLevel5() {
+  runtimeState.l5Phase = `match`;
+  runtimeState.l5SelectedTerm = null;
+  runtimeState.l5Matched = [];
+  runtimeState.l5Mistakes = 0;
+  runtimeState.l5TimerSec = 90;
+  runtimeState.l5HintMsg = ``;
+
+  const deck = [];
+  L5_MEMORY_PAIRS.forEach(p => {
+    deck.push({ uid: `${p.key}_a`, key: p.key, text: p.label, kind: `term` });
+    deck.push({ uid: `${p.key}_b`, key: p.key, text: p.sub, kind: `sub` });
+  });
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = deck[i];
+    deck[i] = deck[j];
+    deck[j] = tmp;
+  }
+  runtimeState.l5Cards = deck;
+  runtimeState.l5Flipped = [];
+  runtimeState.l5MemMatched = [];
+  runtimeState.l5MemLock = false;
+
+  clearLevelTimers();
+  runtimeState.l5TimerHandle = setInterval(() => {
+    if (gameState.activeLevel === 5 && runtimeState.l5Phase === 'match' && runtimeState.l5TimerSec > 0) {
+      runtimeState.l5TimerSec--;
+      const tEl = document.querySelector('[data-l5-timer="true"]');
+      if (tEl) tEl.innerHTML = `<bdi dir="ltr">${runtimeState.l5TimerSec}s</bdi>`;
+    }
+  }, 1000);
+}
+
+function renderLevel5() {
+  if (runtimeState.l5Phase === `match`) {
+    // Stable shuffled order for definitions using deterministic index shift
+    const defsOrder = [L5_MATCHES[2], L5_MATCHES[0], L5_MATCHES[4], L5_MATCHES[1], L5_MATCHES[5], L5_MATCHES[3]];
+    return `<section class="arena-shell animate-in">
+      ${renderLevelHeader(5, `مأموریت چیپست 🧠 (بخش ۱: تطبیق مفاهیم)`, `هر اصطلاح فنی را انتخاب و به وظیفه درستش وصل کن!`)}
+      <div class="card card-wrapper">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="badge badge-pink">تطبیق‌شده: <bdi dir="ltr">${runtimeState.l5Matched.length} / ${L5_MATCHES.length}</bdi></span>
+            <span class="badge badge-sky">⏱️ زمان باقی‌مانده: <span data-l5-timer="true"><bdi dir="ltr">${runtimeState.l5TimerSec}s</bdi></span></span>
+          </div>
+          <button type="button" class="btn btn-sm btn-soft-lemon" onclick="showL5Hint()">💡 راهنمایی</button>
+        </div>
+        ${runtimeState.l5HintMsg ? `<div class="feedback-banner feedback-warning" style="margin-bottom:var(--space-md);"><span>${runtimeState.l5HintMsg}</span></div>` : ``}
+
+        <div class="match-columns">
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="field-label">اصطلاح فنی</div>
+            ${L5_MATCHES.map(m => {
+              const done = runtimeState.l5Matched.includes(m.id);
+              const sel = runtimeState.l5SelectedTerm === m.id;
+              return `<button type="button" class="choice-btn ${done ? 'correct' : (sel ? 'selected' : '')}" ${done ? 'disabled' : ''} onclick="selectL5Term('${m.id}')">
+                <span class="mono-tag">${m.term}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="field-label">وظیفه و تعریف</div>
+            ${defsOrder.map(m => {
+              const done = runtimeState.l5Matched.includes(m.id);
+              return `<button type="button" class="choice-btn ${done ? 'correct' : ''}" ${done ? 'disabled' : ''} onclick="matchL5Def('${m.id}')">
+                <span>${m.def}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  const allMemDone = runtimeState.l5MemMatched.length >= L5_MEMORY_PAIRS.length;
+  return `<section class="arena-shell animate-in">
+    ${renderLevelHeader(5, `مأموریت چیپست 🧠 (بخش ۲: بازی حافظه کوایی)`, `کارت‌های جفتِ هر مفهوم سخت‌افزاری را پیدا کن!`)}
+    ${allMemDone
+      ? `<div class="card" style="background:var(--pastel-mint);">
+          <div style="display:flex; align-items:center; gap:var(--space-md);">
+            ${getMascotSVG('chipset', 76)}
+            <div>
+              <h3 class="card-title">حافظه و چیپست تکمیل شد! 🎉</h3>
+              <p style="margin:4px 0 0;">هم مفاهیم چیپست را تطبیق دادی و هم کارت‌های حافظه را حل کردی!</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="startMission(6)">مرحله ۶: درگاه‌های مرموز 🚀</button>
+            <button type="button" class="btn btn-soft-sky" onclick="startMission(5)">بازی دوباره</button>
+          </div>
+        </div>`
+      : `<div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-md); flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="badge badge-lavender">جفت‌های پیدا شده: <bdi dir="ltr">${runtimeState.l5MemMatched.length} / ${L5_MEMORY_PAIRS.length}</bdi></span>
+            <span class="badge badge-mint">روی دو کارت کلیک کن!</span>
+          </div>
+          <div class="memory-grid">
+            ${runtimeState.l5Cards.map((c, idx) => {
+              const isMatched = runtimeState.l5MemMatched.includes(c.key);
+              const isRev = isMatched || runtimeState.l5Flipped.includes(idx);
+              return `<button type="button" class="mem-card ${isMatched ? 'matched' : (isRev ? 'revealed' : '')}"
+                ${isMatched ? 'disabled' : ''}
+                onclick="flipL5Card(${idx})">
+                ${isRev ? `<span style="font-size:1rem;">${c.text}</span>` : `<span style="font-size:1.5rem;">✨</span><span style="font-size:0.75rem;">کارت حافظه</span>`}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`
+    }
+  </section>`;
+}
+
+function showL5Hint() {
+  sfxPop();
+  const remaining = L5_MATCHES.find(m => !runtimeState.l5Matched.includes(m.id));
+  if (remaining) {
+    runtimeState.l5HintMsg = `راهنمایی: «${remaining.term}» مربوط به «${remaining.def}» است.`;
+    runtimeState.l5Mistakes++;
+    renderStage();
+  }
+}
+
+function selectL5Term(id) {
+  sfxPop();
+  runtimeState.l5SelectedTerm = id;
+  renderStage();
+}
+
+function matchL5Def(defId) {
+  if (!runtimeState.l5SelectedTerm) return;
+  if (runtimeState.l5SelectedTerm === defId) {
+    sfxSuccess();
+    runtimeState.l5Matched.push(defId);
+    runtimeState.l5SelectedTerm = null;
+    runtimeState.l5HintMsg = ``;
+    addXP(15);
+    if (runtimeState.l5Matched.length >= L5_MATCHES.length) {
+      clearLevelTimers();
+      runtimeState.l5Phase = `memory`;
+    }
+  } else {
+    sfxError();
+    runtimeState.l5Mistakes++;
+    runtimeState.l5HintMsg = `این تعریف برای گزینه دیگری است! دوباره دقت کن.`;
+  }
+  renderStage();
+}
+
+function flipL5Card(idx) {
+  if (runtimeState.l5MemLock || runtimeState.l5Flipped.includes(idx)) return;
+  sfxPop();
+  runtimeState.l5Flipped.push(idx);
+  renderStage();
+
+  if (runtimeState.l5Flipped.length === 2) {
+    const [i1, i2] = runtimeState.l5Flipped;
+    const c1 = runtimeState.l5Cards[i1];
+    const c2 = runtimeState.l5Cards[i2];
+    if (c1.key === c2.key) {
+      sfxSuccess();
+      runtimeState.l5MemMatched.push(c1.key);
+      runtimeState.l5Flipped = [];
+      addXP(15);
+      if (runtimeState.l5MemMatched.length >= L5_MEMORY_PAIRS.length) {
+        const stars = runtimeState.l5Mistakes <= 1 ? 3 : (runtimeState.l5Mistakes <= 3 ? 2 : 1);
+        awardMission(5, stars, runtimeState.l5TimerSec > 30 ? 15 : 0, `chipset_pro`, runtimeState.l5Mistakes === 0);
+      }
+      renderStage();
+    } else {
+      runtimeState.l5MemLock = true;
+      setTimeout(() => {
+        runtimeState.l5Flipped = [];
+        runtimeState.l5MemLock = false;
+        renderStage();
+      }, 650);
+    }
+  }
+}
+
+// ============================================================================
+// LEVEL 6: MYSTERIOUS PORTS (Rear I/O Drag & Drop)
+// ============================================================================
+function renderRearIOPanelSVG() {
+  const c = runtimeState.l6Connected;
+  const hasUSB = c.d_flash || c.d_mouse;
+  return `<svg viewBox="0 0 640 220" role="img" aria-label="پنل درگاه‌های ورودی و خروجی مادربرد">
+    <rect x="12" y="14" width="616" height="192" rx="18" fill="var(--metal-light)" stroke="var(--metal-dark)" stroke-width="4"/>
+
+    <!-- PS/2 Port -->
+    <g class="hotspot-zone" onclick="connectL6Port('ps2')" ondragover="handleDragOver(event)" ondrop="dropL6Port(event, 'ps2')">
+      <circle cx="72" cy="86" r="28" fill="var(--ps2-purple)" stroke="${c.d_kb ? 'var(--positive)' : 'var(--white)'}" stroke-width="3.5"/>
+      <circle cx="72" cy="86" r="14" fill="var(--pcb-dark)"/>
+      <text x="72" y="140" text-anchor="middle" fill="var(--dark-ink)" font-size="13" font-weight="800">PS/2</text>
+      ${c.d_kb ? `<text x="72" y="162" text-anchor="middle" fill="var(--positive)" font-size="12" font-weight="900">⌨️ متصل ✓</text>` : ``}
+    </g>
+
+    <!-- USB 3.2 Ports -->
+    <g class="hotspot-zone" onclick="connectL6Port('usb')" ondragover="handleDragOver(event)" ondrop="dropL6Port(event, 'usb')">
+      <rect x="136" y="48" width="96" height="76" rx="8" fill="var(--pcb-dark)" stroke="${hasUSB ? 'var(--positive)' : 'var(--metal-dark)'}" stroke-width="3"/>
+      <rect x="148" y="60" width="72" height="20" rx="3" fill="var(--usb-blue)"/>
+      <rect x="148" y="92" width="72" height="20" rx="3" fill="var(--usb-blue)"/>
+      <text x="184" y="145" text-anchor="middle" fill="var(--dark-ink)" font-size="13" font-weight="800">USB 3.2</text>
+      <text x="184" y="164" text-anchor="middle" fill="var(--positive)" font-size="11" font-weight="800">${c.d_flash ? '💾✓ ' : ''}${c.d_mouse ? '🖱️✓' : ''}</text>
+    </g>
+
+    <!-- HDMI / DisplayPort -->
+    <g class="hotspot-zone" onclick="connectL6Port('hdmi')" ondragover="handleDragOver(event)" ondrop="dropL6Port(event, 'hdmi')">
+      <rect x="266" y="54" width="88" height="62" rx="8" fill="var(--pcb-mid)" stroke="${c.d_mon ? 'var(--positive)' : 'var(--metal-dark)'}" stroke-width="3"/>
+      <polygon points="282,76 338,76 332,96 288,96" fill="var(--gold-pin)"/>
+      <text x="310" y="140" text-anchor="middle" fill="var(--dark-ink)" font-size="13" font-weight="800">HDMI / DP</text>
+      ${c.d_mon ? `<text x="310" y="162" text-anchor="middle" fill="var(--positive)" font-size="12" font-weight="900">🖥️ متصل ✓</text>` : ``}
+    </g>
+
+    <!-- LAN RJ-45 -->
+    <g class="hotspot-zone" onclick="connectL6Port('lan')" ondragover="handleDragOver(event)" ondrop="dropL6Port(event, 'lan')">
+      <rect x="386" y="48" width="84" height="76" rx="8" fill="var(--pcb-dark)" stroke="${c.d_eth ? 'var(--positive)' : 'var(--gold-pin)'}" stroke-width="3"/>
+      <rect x="404" y="64" width="48" height="40" rx="4" fill="var(--pcb-light)"/>
+      <circle cx="398" cy="58" r="4" fill="var(--audio-green)"/>
+      <circle cx="458" cy="58" r="4" fill="var(--gold-pin)"/>
+      <text x="428" y="145" text-anchor="middle" fill="var(--dark-ink)" font-size="13" font-weight="800">LAN (RJ-45)</text>
+      ${c.d_eth ? `<text x="428" y="164" text-anchor="middle" fill="var(--positive)" font-size="12" font-weight="900">🌐 متصل ✓</text>` : ``}
+    </g>
+
+    <!-- Audio Jacks -->
+    <g class="hotspot-zone" onclick="connectL6Port('audio')" ondragover="handleDragOver(event)" ondrop="dropL6Port(event, 'audio')">
+      <rect x="498" y="48" width="108" height="76" rx="10" fill="var(--pcb-mid)" stroke="${c.d_head ? 'var(--positive)' : 'var(--metal-dark)'}" stroke-width="3"/>
+      <circle cx="526" cy="86" r="14" fill="var(--audio-green)" stroke="var(--white)" stroke-width="2"/>
+      <circle cx="576" cy="86" r="14" fill="var(--audio-pink)" stroke="var(--white)" stroke-width="2"/>
+      <text x="552" y="145" text-anchor="middle" fill="var(--dark-ink)" font-size="13" font-weight="800">Audio</text>
+      ${c.d_head ? `<text x="552" y="164" text-anchor="middle" fill="var(--positive)" font-size="12" font-weight="900">🎧 متصل ✓</text>` : ``}
+    </g>
+  </svg>`;
+}
+
+function renderLevel6() {
+  const connectedCount = Object.keys(runtimeState.l6Connected).length;
+  const devicesDone = connectedCount >= L6_DEVICES.length;
+  const allDone = devicesDone && runtimeState.l6WirelessDone;
+
+  return `<section class="arena-shell animate-in">
+    ${renderLevelHeader(6, `درگاه‌های مرموز 🔌`, `هر وسیله جانبی را به درگاه صحیح در پنل پشتی مادربرد وصل کن.`)}
+    <div class="split-workspace">
+      <div class="board-stage">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="badge badge-sky">پنل پشتی مادربرد (Rear I/O Panel)</span>
+          <span class="badge badge-lavender">اتصال: <bdi dir="ltr">${connectedCount} / ${L6_DEVICES.length}</bdi></span>
+        </div>
+        <div class="svg-frame">${renderRearIOPanelSVG()}</div>
+        ${runtimeState.l6Feedback ? `<div class="feedback-banner feedback-${runtimeState.l6Feedback.type}"><span>${runtimeState.l6Feedback.text}</span></div>` : ``}
+      </div>
+
+      <div style="display:grid; gap:var(--space-md);">
+        ${!devicesDone
+          ? `<div class="card">
+              <h3 class="card-title" style="margin-bottom:var(--space-sm);">دستگاه‌های جانبی (بکش یا کلیک کن)</h3>
+              <div class="parts-tray">
+                ${L6_DEVICES.map(d => {
+                  const done = Boolean(runtimeState.l6Connected[d.id]);
+                  const sel = runtimeState.l6SelectedDev === d.id;
+                  return `<div class="part-chip ${done ? 'placed-part' : (sel ? 'selected-part' : '')}"
+                    draggable="${!done}"
+                    ondragstart="dragL6Dev(event, '${d.id}')"
+                    onclick="selectL6Dev('${d.id}')">
+                    <span style="font-size:1.5rem;">${d.icon}</span>
+                    <strong style="flex:1;">${d.name}</strong>
+                    <span class="badge ${done ? 'badge-mint' : 'badge-pink'}">${done ? 'متصل ✓' : (sel ? 'انتخاب شد' : 'وصل کن')}</span>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`
+          : (!runtimeState.l6WirelessDone
+            ? `<div class="card animate-in">
+                <span class="badge badge-lemon">سوال تکمیلی درگاه‌ها</span>
+                <h3 class="card-title" style="margin-top:var(--space-sm);">تفاوت درگاه LAN و فناوری Wi-Fi در چیست؟</h3>
+                <div class="choice-grid" style="margin-top:var(--space-md);">
+                  <button type="button" class="choice-btn" onclick="answerL6Bonus(true)">درگاه LAN (با کانکتور RJ-45) برای اتصال کابلی به شبکه است، اما Wi-Fi ارتباط بی‌سیم برقرار می‌کند.</button>
+                  <button type="button" class="choice-btn" onclick="answerL6Bonus(false)">درگاه LAN فقط برای هدفون و Wi-Fi برای مانیتور است.</button>
+                </div>
+              </div>`
+            : `<div class="card animate-in" style="background:var(--pastel-mint);">
+                <div style="display:flex; align-items:center; gap:var(--space-md);">
+                  ${getMascotSVG('usb', 74)}
+                  <div>
+                    <h3 class="card-title">قهرمان درگاه‌ها! 🎉</h3>
+                    <p style="margin:4px 0 0;">همه دستگاه‌های USB، شبکه LAN، PS/2، صدا و تصویر درست متصل شدند.</p>
+                  </div>
+                </div>
+                <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-md); flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" onclick="startMission(7)">مرحله ۷: فرم فاکتور 🚀</button>
+                  <button type="button" class="btn btn-soft-sky" onclick="startMission(6)">تکرار مرحله</button>
+                </div>
+              </div>`
+          )
+        }
+      </div>
+    </div>
+  </section>`;
+}
+
+function dragL6Dev(ev, devId) {
+  runtimeState.l6SelectedDev = devId;
+  if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', devId);
+}
+
+function selectL6Dev(devId) {
+  if (runtimeState.l6Connected[devId]) return;
+  sfxPop();
+  runtimeState.l6SelectedDev = devId;
+  renderStage();
+}
+
+function dropL6Port(ev, portId) {
+  ev.preventDefault();
+  const devId = (ev.dataTransfer && ev.dataTransfer.getData('text/plain')) || runtimeState.l6SelectedDev;
+  if (devId) attemptL6Connect(devId, portId);
+}
+
+function connectL6Port(portId) {
+  if (!runtimeState.l6SelectedDev) {
+    sfxPop();
+    runtimeState.l6Feedback = { type: `info`, text: `اول یک وسیله جانبی را انتخاب کن، بعد روی پورت درستش کلیک کن.` };
+    renderStage();
+    return;
+  }
+  attemptL6Connect(runtimeState.l6SelectedDev, portId);
+}
+
+function attemptL6Connect(devId, portId) {
+  const dev = L6_DEVICES.find(d => d.id === devId);
+  const port = L6_PORTS.find(p => p.id === portId);
+  if (!dev || !port) return;
+  if (dev.targetPort === portId) {
+    sfxSuccess();
+    runtimeState.l6Connected[devId] = portId;
+    runtimeState.l6SelectedDev = null;
+    addXP(15);
+    runtimeState.l6Feedback = { type: `success`, text: `درست! ${dev.name} به ${port.name} متصل شد — ${port.desc}` };
+  } else {
+    sfxError();
+    runtimeState.l6Mistakes++;
+    runtimeState.l6Feedback = { type: `warning`, text: `این درگاه (${port.name}) مناسب «${dev.name}» نیست. ${port.desc}` };
+  }
+  renderStage();
+}
+
+function answerL6Bonus(isRight) {
+  if (isRight) {
+    runtimeState.l6WirelessDone = true;
+    const stars = runtimeState.l6Mistakes === 0 ? 3 : (runtimeState.l6Mistakes <= 2 ? 2 : 1);
+    awardMission(6, stars, 0, `port_master`, runtimeState.l6Mistakes === 0);
+  } else {
+    sfxError();
+    runtimeState.l6Mistakes++;
+    runtimeState.l6Feedback = { type: `error`, text: `دوباره فکر کن: LAN مخفف Local Area Network است و با کابل Ethernet وصل می‌شود.` };
+  }
+  renderStage();
+}
+
+// ============================================================================
+// LEVEL 7: FORM FACTOR PUZZLE 📐
+// ============================================================================
+const L7_BOARDS = [
+  { id: `atx`, name: `مادربرد ATX`, dims: `305 × 244 mm`, desc: `اندازه استاندارد و امکانات توسعه بیشتر`, targetCase: `case_atx`, w: 120, h: 146 },
+  { id: `matx`, name: `مادربرد Micro-ATX`, dims: `244 × 244 mm`, desc: `کوچک‌تر از ATX و بسیار پرکاربرد`, targetCase: `case_matx`, w: 102, h: 102 },
+  { id: `itx`, name: `مادربرد Mini-ITX`, dims: `170 × 170 mm`, desc: `بسیار کوچک و مناسب سیستم‌های جمع‌وجور`, targetCase: `case_itx`, w: 74, h: 74 }
+];
+const L7_CASES = [
+  { id: `case_atx`, name: `کیس ATX Tower`, maxLabel: `مناسب برای ATX بزرگ`, fits: [`atx`, `matx`, `itx`] },
+  { id: `case_matx`, name: `کیس Micro-ATX`, maxLabel: `حداکثر تا سایز Micro-ATX`, fits: [`matx`, `itx`] },
+  { id: `case_itx`, name: `کیس کوچک Mini-ITX`, maxLabel: `فقط مناسب Mini-ITX`, fits: [`itx`] }
+];
+
+function renderLevel7() {
+  const assignedCount = Object.keys(runtimeState.l7Assigned).length;
+  const boardsDone = assignedCount >= L7_BOARDS.length;
+
+  return `<section class="arena-shell animate-in">
+    ${renderLevelHeader(7, `فرم فاکتور 📐`, `هر استاندارد اندازه مادربرد را با کیس مخصوص هم‌اندازه‌اش جفت کن.`)}
+    <div class="split-workspace">
+      <div class="board-stage">
+        <h3 class="card-title">کیس‌های استاندارد رایانه (هدف ایده‌آل هر سایز)</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap:var(--space-md);">
+          ${L7_CASES.map(c => {
+            const matchedBoard = L7_BOARDS.find(b => runtimeState.l7Assigned[b.id] === c.id);
+            return `<div class="card" style="background:var(--surface-container); padding:var(--space-md); cursor:pointer; border:2px dashed ${matchedBoard ? 'var(--positive)' : 'var(--secondary)'};"
+              onclick="assignL7Case('${c.id}')">
+              <svg viewBox="0 0 140 165" aria-hidden="true" style="width:100%; max-height:150px;">
+                <rect x="14" y="10" width="112" height="145" rx="14" fill="var(--case-shell)" stroke="var(--metal-mid)" stroke-width="3"/>
+                <rect x="26" y="22" width="88" height="120" rx="8" fill="var(--case-inner)"/>
+                ${matchedBoard
+                  ? `<rect x="34" y="30" width="${Math.min(72, matchedBoard.w * 0.58)}" height="${Math.min(104, matchedBoard.h * 0.68)}" rx="6" fill="var(--pastel-mint)" stroke="var(--positive)" stroke-width="2.5"/>`
+                  : `<text x="70" y="85" text-anchor="middle" fill="var(--pcb-silk)" font-size="11" font-weight="700">فضای نصب</text>`
+                }
+              </svg>
+              <div style="font-weight:800; text-align:center; margin-top:4px;">${c.name}</div>
+              <div style="font-size:0.78rem; color:var(--on-surface-variant); text-align:center;">${c.maxLabel}</div>
+            </div>`;
+          }).join('')}
+        </div>
+        ${runtimeState.l7Feedback ? `<div class="feedback-banner feedback-${runtimeState.l7Feedback.type}"><span>${runtimeState.l7Feedback.text}</span></div>` : ``}
+      </div>
+
+      <div style="display:grid; gap:var(--space-md);">
+        ${!boardsDone
+          ? `<div class="card">
+              <h3 class="card-title" style="margin-bottom:var(--space-sm);">مادربردها را انتخاب کن و در کیس متناظرش قرار بده</h3>
+              <div class="parts-tray">
+                ${L7_BOARDS.map(b => {
+                  const done = Boolean(runtimeState.l7Assigned[b.id]);
+                  const sel = runtimeState.l7SelectedBoard === b.id;
+                  return `<div class="part-chip ${done ? 'placed-part' : (sel ? 'selected-part' : '')}" onclick="selectL7Board('${b.id}')">
+                    <div style="width:44px; height:44px; border-radius:8px; background:var(--pcb-mid); color:var(--white); display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:800;">PCB</div>
+                    <div style="flex:1;">
+                      <div style="font-weight:800;">${b.name} (<bdi dir="ltr">${b.dims}</bdi>)</div>
+                      <div style="font-size:0.8rem; color:var(--on-surface-variant);">${b.desc}</div>
+                    </div>
+                    <span class="badge ${done ? 'badge-mint' : 'badge-pink'}">${done ? 'نصب ✓' : (sel ? 'انتخاب شد' : 'انتخاب')}</span>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`
+          : (!runtimeState.l7QuizDone
+            ? `<div class="card animate-in">
+                <span class="badge badge-lemon">دام امتحانی فرم فاکتور</span>
+                <h3 class="card-title" style="margin-top:var(--space-sm);">آیا هر مادربرد ATX الزاماً با هر کیسی سازگار است؟</h3>
+                <div class="choice-grid" style="margin-top:var(--space-md);">
+                  <button type="button" class="choice-btn" onclick="answerL7Quiz(false)">بله، چون ATX استاندارد است در همه کیس‌ها جا می‌شود.</button>
+                  <button type="button" class="choice-btn" onclick="answerL7Quiz(true)">خیر! باید فضای داخلی و مشخصات پشتیبانی کیس از فرم فاکتور بررسی شود.</button>
+                </div>
+              </div>`
+            : `<div class="card animate-in" style="background:var(--pastel-mint);">
+                <div style="display:flex; align-items:center; gap:var(--space-md);">
+                  ${getMascotSVG('mobo', 76)}
+                  <div>
+                    <h3 class="card-title">استاد فرم‌فاکتور! 🏆</h3>
+                    <p style="margin:4px 0 0;">آماده مأموریت نهایی و نجات سیستم مشتری هستی!</p>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary" style="margin-top:var(--space-md); width:100%;" onclick="startMission(8)">شروع غول آخر: تعمیرکار حرفه‌ای! 🏆</button>
+              </div>`
+          )
+        }
+      </div>
+    </div>
+  </section>`;
+}
+
+function selectL7Board(id) {
+  if (runtimeState.l7Assigned[id]) return;
+  sfxPop();
+  runtimeState.l7SelectedBoard = id;
+  renderStage();
+}
+
+function assignL7Case(caseId) {
+  if (!runtimeState.l7SelectedBoard) {
+    sfxPop();
+    runtimeState.l7Feedback = { type: `info`, text: `ابتدا یکی از سه مادربرد را انتخاب کن، بعد روی کیس هم‌اندازه‌اش کلیک کن.` };
+    renderStage();
+    return;
+  }
+  const b = L7_BOARDS.find(x => x.id === runtimeState.l7SelectedBoard);
+  if (!b) return;
+  if (b.targetCase === caseId) {
+    sfxSuccess();
+    runtimeState.l7Assigned[b.id] = caseId;
+    runtimeState.l7SelectedBoard = null;
+    addXP(20);
+    runtimeState.l7Feedback = { type: `success`, text: `عالی! ${b.name} (${b.dims}) کاملاً با این کیس هماهنگ است.` };
+  } else {
+    sfxError();
+    runtimeState.l7Mistakes++;
+    runtimeState.l7Feedback = { type: `warning`, text: `دقت کن! ${b.name} برای بهترین هماهنگی، کیس متناظر خودش را نیاز دارد (یا اصلاً در کیس کوچکتر جا نمی‌شود!).` };
+  }
+  renderStage();
+}
+
+function answerL7Quiz(isRight) {
+  if (isRight) {
+    runtimeState.l7QuizDone = true;
+    const stars = runtimeState.l7Mistakes === 0 ? 3 : (runtimeState.l7Mistakes <= 2 ? 2 : 1);
+    awardMission(7, stars, 0, `form_expert`, runtimeState.l7Mistakes === 0);
+  } else {
+    sfxError();
+    runtimeState.l7Mistakes++;
+    runtimeState.l7Feedback = { type: `error`, text: `نه! اگر کیس از نوع Mini-ITX باشد، مادربرد بزرگ ATX داخلش جا نمی‌شود.` };
+  }
+  renderStage();
+}
+
+// ============================================================================
+// LEVEL 8 (FINAL BOSS): MASTER PC REPAIR CHALLENGE 🏆
+// ============================================================================
+function renderLevel8() {
+  if (runtimeState.bossWon) {
+    return `<section class="arena-shell animate-in">
+      ${renderLevelHeader(8, `تعمیرکار حرفه‌ای! 🏆`, `غول آخر شکست خورد و سیستم مشتری مثل ساعت کار می‌کند!`)}
+      <div class="card" style="background:var(--pastel-lemon); box-shadow:var(--shadow-pink-deep);">
+        <div style="display:flex; align-items:center; gap:var(--space-lg); flex-wrap:wrap;">
+          ${getMascotSVG('master', 96)}
+          <div style="flex:1;">
+            <span class="badge badge-pink">قهرمان کامل پودمان پنجم ✨</span>
+            <h2 class="section-title" style="margin-top:6px;">تبریک! تو نشان «مادربرد طلایی» و «تعمیرکار افسانه‌ای» را گرفتی! 🎉</h2>
+            <p style="margin:var(--space-sm) 0 0;">هم دفترچه راهنمای واقعی مادربرد را خواندی، هم خطاهای ناسازگاری را کشف کردی و هم سیستم را با قطعات درست تعمیر کردی.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-lg); flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="switchView('rewards')">مشاهده کلکسیون و نشان‌ها 🏆</button>
+          <button type="button" class="btn btn-soft-sky" onclick="switchView('map')">بازگشت به نقشه 🗺️</button>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  const specTable = `<table class="spec-table">
+    <thead><tr><th>ردیف دفترچه (Specification)</th><th>مقدار ثبت‌شده</th></tr></thead>
+    <tbody>
+      <tr><td>Form Factor</td><td><bdi dir="ltr">ATX (305×244 mm)</bdi></td></tr>
+      <tr><td>Chipset</td><td><bdi dir="ltr">Intel B760</bdi></td></tr>
+      <tr><td>CPU Socket</td><td><bdi dir="ltr">LGA1700</bdi></td></tr>
+      <tr><td>Memory</td><td><bdi dir="ltr">4 × DDR5</bdi></td></tr>
+      <tr><td>Maximum Memory</td><td><bdi dir="ltr">128GB</bdi></td></tr>
+      <tr><td>Expansion Slots</td><td><bdi dir="ltr">1 × PCIe x16, 2 × PCIe x1</bdi></td></tr>
+      <tr><td>Rear Panel Ports</td><td><bdi dir="ltr">USB, LAN (RJ-45), Audio, HDMI</bdi></td></tr>
+    </tbody>
+  </table>`;
+
+  let phaseHTML = ``;
+  if (runtimeState.bossPhase === 1) {
+    const qs = [
+      { id: `q1`, q: `چیپست این مادربرد چیست؟`, opts: [`Intel B760`, `LGA1700`], ans: 0 },
+      { id: `q2`, q: `مشتری حداکثر چقدر RAM می‌تواند نصب کند؟`, opts: [`64GB`, `128GB`], ans: 1 },
+      { id: `q3`, q: `کارت گرافیک مجزا در کدام اسلات نصب می‌شود؟`, opts: [`PCIe x16`, `PCIe x1`], ans: 0 }
+    ];
+    const doneCount = Object.keys(runtimeState.bossSpecAnswered).length;
+    phaseHTML = `<div class="card">
+      <span class="badge badge-sky">فاز ۱ از ۳: تحلیل دفترچه راهنمای مادربرد</span>
+      <h3 class="card-title" style="margin-top:var(--space-sm);">از روی جدول مشخصات، اطلاعات فنی را استخراج کن:</h3>
+      <div style="display:grid; gap:var(--space-md); margin-top:var(--space-md);">
+        ${qs.map(item => `<div style="background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded);">
+          <div style="font-weight:800; margin-bottom:var(--space-sm);">${item.q}</div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            ${item.opts.map((o, idx) => `<button type="button" class="btn btn-sm ${runtimeState.bossSpecAnswered[item.id] === idx ? 'btn-soft-mint' : 'btn-soft-pink'}"
+              ${runtimeState.bossSpecAnswered[item.id] !== undefined ? 'disabled' : ''}
+              onclick="answerBossSpec('${item.id}', ${idx}, ${item.ans})"><bdi dir="ltr">${o}</bdi></button>`).join('')}
+          </div>
+        </div>`).join('')}
+      </div>
+      ${doneCount >= 3 ? `<button type="button" class="btn btn-primary" style="width:100%; margin-top:var(--space-md);" onclick="setBossPhase(2)">فاز ۲: کشف خطاهای سیستم مشتری ⬅️</button>` : ``}
+    </div>`;
+  } else if (runtimeState.bossPhase === 2) {
+    const items = [
+      { id: `bad_case`, label: `کیس Mini-ITX (خیلی کوچک برای مادربرد ATX)`, bad: true },
+      { id: `bad_cpu`, label: `پردازنده LGA1200 (ناسازگار با سوکت LGA1700)`, bad: true },
+      { id: `bad_ram`, label: `حافظه DDR4 (ناسازگار با اسلات DDR5)`, bad: true },
+      { id: `ok_sata`, label: `هارد دیسک متصل به کانکتور SATA`, bad: false }
+    ];
+    phaseHTML = `<div class="card">
+      <span class="badge badge-peach">فاز ۲ از ۳: شکار ۳ ناسازگاری بزرگ</span>
+      <h3 class="card-title" style="margin-top:var(--space-sm);">مشتری این قطعات را آورده است؛ دقیقاً ۳ قطعه ناسازگار را تیک بزن:</h3>
+      <div class="choice-grid" style="margin-top:var(--space-md);">
+        ${items.map(it => {
+          const sel = runtimeState.bossErrorsSelected.includes(it.id);
+          return `<button type="button" class="choice-btn ${sel ? 'selected' : ''}" onclick="toggleBossError('${it.id}')">
+            <span>${sel ? '☑️' : '⬜'}</span>
+            <span>${it.label}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%; margin-top:var(--space-md);" onclick="verifyBossErrors()">بررسی تشخیص خطاها 🔍</button>
+    </div>`;
+  } else {
+    const r = runtimeState.bossRepair;
+    phaseHTML = `<div class="card">
+      <span class="badge badge-mint">فاز ۳ از ۳: جایگزینی قطعات درست و تعمیر نهایی!</span>
+      <h3 class="card-title" style="margin-top:var(--space-sm);">قطعات سالم و سازگار را برای مادربرد <bdi dir="ltr">ASUS B760 (ATX / LGA1700 / DDR5)</bdi> انتخاب کن:</h3>
+      <div style="display:grid; gap:var(--space-md); margin-top:var(--space-md);">
+        <div class="field-group">
+          <label for="boss-case" class="field-label">۱. کیس مناسب (Form Factor)</label>
+          <select id="boss-case" class="pill-input" onchange="setBossRepair('caseId', this.value)">
+            <option value="case_itx" ${r.caseId === 'case_itx' ? 'selected' : ''}>کیس Mini-ITX</option>
+            <option value="case_atx" ${r.caseId === 'case_atx' ? 'selected' : ''}>کیس ATX Tower</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="boss-cpu" class="field-label">۲. پردازنده سازگار (CPU Socket)</label>
+          <select id="boss-cpu" class="pill-input" onchange="setBossRepair('cpu', this.value)">
+            <option value="c_1200" ${r.cpu === 'c_1200' ? 'selected' : ''}>پردازنده LGA1200</option>
+            <option value="c_1700" ${r.cpu === 'c_1700' ? 'selected' : ''}>پردازنده LGA1700</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="boss-ram" class="field-label">۳. حافظه RAM</label>
+          <select id="boss-ram" class="pill-input" onchange="setBossRepair('ram', this.value)">
+            <option value="r_ddr4" ${r.ram === 'r_ddr4' ? 'selected' : ''}>۲×۱۶GB DDR4</option>
+            <option value="r_ddr5" ${r.ram === 'r_ddr5' ? 'selected' : ''}>۲×۱۶GB DDR5</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="boss-gpu" class="field-label">۴. اسلات نصب کارت گرافیک مجزا</label>
+          <select id="boss-gpu" class="pill-input" onchange="setBossRepair('gpuSlot', this.value)">
+            <option value="PCIe x1" ${r.gpuSlot === 'PCIe x1' ? 'selected' : ''}>PCIe x1</option>
+            <option value="PCIe x16" ${r.gpuSlot === 'PCIe x16' ? 'selected' : ''}>PCIe x16</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="boss-net" class="field-label">۵. درگاه اتصال کابل شبکه</label>
+          <select id="boss-net" class="pill-input" onchange="setBossRepair('netPort', this.value)">
+            <option value="USB" ${r.netPort === 'USB' ? 'selected' : ''}>درگاه USB</option>
+            <option value="LAN" ${r.netPort === 'LAN' ? 'selected' : ''}>درگاه LAN (RJ-45)</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%; margin-top:var(--space-md);" onclick="completeBossRepair()">تعمیر و تست نهایی سیستم! 🏆</button>
+    </div>`;
+  }
+
+  return `<section class="arena-shell animate-in">
+    ${renderLevelHeader(8, `تعمیرکار حرفه‌ای! 🏆`, `مأموریت نهایی: عیب‌یابی و تعمیر کامپیوتر خراب مشتری`)}
+    <div class="split-workspace">
+      <div class="board-stage">
+        <div style="display:flex; align-items:center; gap:var(--space-md);">
+          ${getMascotSVG('master', 64)}
+          <div>
+            <span class="badge badge-lemon">دفترچه راهنمای مادربرد مشتری</span>
+            <h3 class="card-title">ASUS B760-ATX Specifications</h3>
+          </div>
+        </div>
+        ${specTable}
+        ${runtimeState.bossFeedback ? `<div class="feedback-banner feedback-${runtimeState.bossFeedback.type}"><span>${runtimeState.bossFeedback.text}</span></div>` : ``}
+      </div>
+      <div>${phaseHTML}</div>
+    </div>
+  </section>`;
+}
+
+function answerBossSpec(qid, chosenIdx, correctIdx) {
+  if (chosenIdx === correctIdx) {
+    sfxSuccess();
+    runtimeState.bossSpecAnswered[qid] = chosenIdx;
+    addXP(15);
+    runtimeState.bossFeedback = { type: `success`, text: `عالی! مشخصه را دقیقاً از ردیف درست دفترچه خواندی.` };
+  } else {
+    sfxError();
+    runtimeState.bossFeedback = { type: `error`, text: `یک بار دیگر ردیف متناظر در جدول Specification سمت راست را بخوان.` };
+  }
+  renderStage();
+}
+
+function setBossPhase(p) {
+  sfxPop();
+  runtimeState.bossPhase = p;
+  runtimeState.bossFeedback = null;
+  renderStage();
+}
+
+function toggleBossError(id) {
+  sfxPop();
+  const idx = runtimeState.bossErrorsSelected.indexOf(id);
+  if (idx >= 0) runtimeState.bossErrorsSelected.splice(idx, 1);
+  else runtimeState.bossErrorsSelected.push(id);
+  renderStage();
+}
+
+function verifyBossErrors() {
+  const s = runtimeState.bossErrorsSelected;
+  const ok = s.length === 3 && s.includes('bad_case') && s.includes('bad_cpu') && s.includes('bad_ram');
+  if (ok) {
+    sfxSuccess();
+    runtimeState.bossPhase = 3;
+    runtimeState.bossFeedback = { type: `success`, text: `دقیقاً همین ۳ مورد ناسازگار بودند! حالا قطعات درست را انتخاب کن.` };
+  } else {
+    sfxError();
+    runtimeState.bossFeedback = { type: `warning`, text: `دقت کن! دقیقاً ۳ قطعه با مادربرد ATX / LGA1700 / DDR5 ناسازگار هستند (هارد SATA مشکلی ندارد).` };
+  }
+  renderStage();
+}
+
+function setBossRepair(key, val) {
+  runtimeState.bossRepair[key] = val;
+}
+
+function completeBossRepair() {
+  const r = runtimeState.bossRepair;
+  const problems = [];
+  if (r.caseId !== `case_atx`) problems.push(`کیس باید ATX Tower باشد`);
+  if (r.cpu !== `c_1700`) problems.push(`پردازنده باید LGA1700 باشد`);
+  if (r.ram !== `r_ddr5`) problems.push(`حافظه باید DDR5 باشد`);
+  if (r.gpuSlot !== `PCIe x16`) problems.push(`گرافیک در PCIe x16 نصب می‌شود`);
+  if (r.netPort !== `LAN`) problems.push(`کابل شبکه به LAN می‌خورد`);
+
+  if (problems.length === 0) {
+    runtimeState.bossWon = true;
+    awardMission(8, 3, 50, `boss_slayer`, true);
+  } else {
+    sfxError();
+    runtimeState.bossFeedback = { type: `error`, text: `هنوز این موارد اصلاح نشده‌اند: ${problems.join('، ')}.` };
+  }
+  renderStage();
+}
+
+// ============================================================================
+// VIEW 2: DAILY CHALLENGE ⚡
+// ============================================================================
+function initDailyChallenge() {
+  const shuffled = [...DAILY_POOL].sort(() => Math.random() - 0.5).slice(0, 3);
+  runtimeState.dailyQuestions = shuffled;
+  runtimeState.dailyIdx = 0;
+  runtimeState.dailyScore = 0;
+  runtimeState.dailyFeedback = null;
+}
+
+function renderDailyChallenge() {
+  const today = new Date().toISOString().slice(0, 10);
+  const alreadyDone = gameState.dailyDoneDate === today;
+
+  if (runtimeState.dailyIdx >= runtimeState.dailyQuestions.length) {
+    return `<section class="card animate-in" style="background:var(--pastel-lemon);">
+      <div style="display:flex; align-items:center; gap:var(--space-md);">
+        ${getMascotSVG('usb', 76)}
+        <div>
+          <h2 class="section-title">چالش روزانه کامل شد! ⚡</h2>
+          <p class="subtitle">پاسخ درست: <bdi dir="ltr">${runtimeState.dailyScore} / 3</bdi> ${alreadyDone ? '(پاداش امروز دریافت شده)' : ''}</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" style="margin-top:var(--space-md);" onclick="switchView('map')">بازگشت به نقشه مأموریت‌ها</button>
+    </section>`;
+  }
+
+  const q = runtimeState.dailyQuestions[runtimeState.dailyIdx];
+  return `<section class="card animate-in">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+      <span class="badge badge-lemon">⚡ چالش سریع روزانه (<bdi dir="ltr">${runtimeState.dailyIdx + 1} / 3</bdi>)</span>
+      ${alreadyDone ? `<span class="badge badge-mint">پاداش امروز قبلاً ثبت شده (حالت تمرین)</span>` : `<span class="badge badge-pink">جایزه تکمیل: +۵۰ XP</span>`}
+    </div>
+    <h2 class="section-title" style="margin-bottom:var(--space-md);">${q.q}</h2>
+    <div class="choice-grid">
+      ${q.opts.map((o, idx) => `<button type="button" class="choice-btn" ${runtimeState.dailyFeedback ? 'disabled' : ''} onclick="answerDaily(${idx})">${o}</button>`).join('')}
+    </div>
+    ${runtimeState.dailyFeedback ? `
+      <div class="feedback-banner feedback-${runtimeState.dailyFeedback.type}" style="margin-top:var(--space-md);"><span>${runtimeState.dailyFeedback.text}</span></div>
+      <button type="button" class="btn btn-primary" style="margin-top:var(--space-md);" onclick="nextDaily()">سوال بعدی ⬅️</button>
+    ` : ``}
+  </section>`;
+}
+
+function answerDaily(idx) {
+  const q = runtimeState.dailyQuestions[runtimeState.dailyIdx];
+  if (idx === q.ans) {
+    sfxSuccess();
+    runtimeState.dailyScore++;
+    runtimeState.dailyFeedback = { type: `success`, text: `درست! ${q.exp}` };
+  } else {
+    sfxError();
+    runtimeState.dailyFeedback = { type: `warning`, text: `دام امتحانی! ${q.exp}` };
+  }
+  renderStage();
+}
+
+function nextDaily() {
+  sfxPop();
+  runtimeState.dailyIdx++;
+  runtimeState.dailyFeedback = null;
+  if (runtimeState.dailyIdx >= runtimeState.dailyQuestions.length) {
+    const today = new Date().toISOString().slice(0, 10);
+    if (gameState.dailyDoneDate !== today) {
+      gameState.dailyDoneDate = today;
+      addXP(50);
+    }
+    sfxVictory();
+  }
+  renderStage();
+}
+
+// ============================================================================
+// VIEW 3: REWARDS & STICKER ALBUM 🏆
+// ============================================================================
+function renderRewardsView() {
+  const totalStars = getTotalStars();
+  const bossDone = (gameState.stars['8'] || 0) > 0;
+
+  return `<section class="arena-shell animate-in">
+    <div class="card">
+      <h2 class="section-title">کاراکترهای کوایی سخت‌افزاری ✨</h2>
+      <p class="subtitle">با گرفتن ستاره در مراحل، شخصیت‌های جدید باز می‌شوند و می‌توانی آن‌ها را به‌عنوان آواتار انتخاب کنی.</p>
+      <div class="avatar-grid" style="margin-top:var(--space-md);">
+        ${AVATARS.map(av => {
+          const unlocked = av.bossRequired ? bossDone : (totalStars >= av.minStars);
+          return `<div class="card" style="background:${unlocked ? 'var(--pastel-lavender)' : 'var(--surface-container)'}; text-align:center; padding:var(--space-md); opacity:${unlocked ? '1' : '0.6'};">
+            ${getMascotSVG(av.id, 68)}
+            <div style="font-weight:800; margin-top:6px;">${av.name}</div>
+            <span class="badge ${unlocked ? 'badge-mint' : 'badge-pink'}" style="margin-top:6px;">${unlocked ? 'باز شده ✓' : `نیاز: ${av.unlockReq}`}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="card card-grape">
+      <h2 class="section-title">نشان‌های افتخار مهندسی 🏆</h2>
+      <div class="card-grid" style="margin-top:var(--space-md);">
+        ${BADGES.map(b => {
+          const earned = gameState.badges.includes(b.id);
+          return `<div class="card" style="background:${earned ? 'var(--pastel-mint)' : 'var(--surface-container)'}; box-shadow:none; opacity:${earned ? '1' : '0.62'};">
+            <div style="font-size:2rem;">${earned ? b.icon : '🔒'}</div>
+            <h3 class="card-title" style="margin-top:4px;">${b.title}</h3>
+            <p style="margin:4px 0 0; font-size:0.88rem; color:var(--on-surface-variant);">${b.desc}</p>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+// ============================================================================
+// VIEW 4: QUICK REFERENCE GUIDE 📖
+// ============================================================================
+function renderGuideView() {
+  return `<section class="card-grid animate-in">
+    <article class="card">
+      <span class="badge badge-pink">۱. سه روش اتصال قطعات</span>
+      <h3 class="card-title" style="margin-top:var(--space-sm);">چگونه قطعات به مادربرد وصل می‌شوند؟</h3>
+      <ul style="padding-right:1.2rem; margin:var(--space-sm) 0 0;">
+        <li><strong>سوکت (Socket):</strong> قرارگیری مستقیم در جایگاه (مثل پردازنده <bdi dir="ltr">CPU</bdi>).</li>
+        <li><strong>کابل و درگاه:</strong> اتصال با کابل (مثل هارددیسک <bdi dir="ltr">SATA</bdi>).</li>
+        <li><strong>لحیم‌شده و یکپارچه:</strong> تراشه روی برد (مثل تراشه صدا و شبکه داخلی).</li>
+      </ul>
+      <p style="margin:var(--space-sm) 0 0; font-size:0.88rem; color:var(--primary); font-weight:700;">نکته: اتصال بی‌سیم (Bluetooth/Wi-Fi) برای تجهیزات جانبی است، نه روش چهارم مادربرد!</p>
+    </article>
+
+    <article class="card card-sky">
+      <span class="badge badge-sky">۲. شش معیار انتخاب مادربرد</span>
+      <h3 class="card-title" style="margin-top:var(--space-sm);">نکات خواندن دفترچه راهنما</h3>
+      <ul style="padding-right:1.2rem; margin:var(--space-sm) 0 0;">
+        <li><strong>Form Factor:</strong> استاندارد اندازه (<bdi dir="ltr">ATX / Micro-ATX / Mini-ITX</bdi>).</li>
+        <li><strong>Chipset:</strong> مدیریت ارتباطات (چیپست همان CPU یا BIOS نیست).</li>
+        <li><strong>CPU Socket:</strong> سازگاری سوکت، چیپست و نسخه BIOS.</li>
+        <li><strong>Memory (DIMM):</strong> تعداد، نسل (<bdi dir="ltr">DDR3/4/5</bdi>) و حداکثر ظرفیت.</li>
+        <li><strong>Expansion Slots:</strong> اسلات توسعه (<bdi dir="ltr">PCIe x16</bdi> برای گرافیک).</li>
+        <li><strong>اقلام همراه:</strong> کابل SATA، دفترچه، آنتن و پنل محافظ.</li>
+      </ul>
+    </article>
+
+    <article class="card card-grape">
+      <span class="badge badge-lavender">۳. تله‌های پرتکرار امتحان</span>
+      <h3 class="card-title" style="margin-top:var(--space-sm);">اشتباهات رایج را تکرار نکن!</h3>
+      <ul style="padding-right:1.2rem; margin:var(--space-sm) 0 0;">
+        <li>مادربرد خودش محاسبات را انجام نمی‌دهد؛ فقط بستر ارتباط است.</li>
+        <li>رم DDR4 در اسلات DDR5 جا نمی‌رود (جای شیار متفاوت است).</li>
+        <li>تعداد اسلات رم به‌تنهایی حداکثر ظرفیت را تعیین نمی‌کند.</li>
+        <li>هر درگاه USB الزاماً سرعت یکسانی ندارد.</li>
+        <li>در سوکت <bdi dir="ltr">LGA</bdi> پین‌ها روی مادربرد و در <bdi dir="ltr">PGA</bdi> روی پردازنده‌اند.</li>
+      </ul>
+    </article>
+  </section>`;
+}
+
+// ============================================================================
+// INITIALIZATION (Symmetric State Loading + notifyAppReady)
+// ============================================================================
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        gameState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+      }
+    }
+  } catch (e) { /* Use default state if unavailable */ }
+
+  updateDashboardHeader();
+  renderStage();
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+      window.notebookAppApi.notifyAppReady();
+    }
+  } catch (e) { /* Ignore */ }
+}
+
+initApp();
+</script>
+</body>
+</html>

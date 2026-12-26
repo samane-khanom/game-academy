@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>LINUX ODYSSEY — عملیات بازیابی هسته دانش لینوکس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+      --outline: #5a5068;
+      --outline-variant: #302840;
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+      --positive: #00e68a;
+      --warning: #ffe04a;
+      --focus: #00ffcc;
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+      --font-headline: 'Vazirmatn', 'Sora', sans-serif;
+      --font-body: 'Vazirmatn', 'Inter', sans-serif;
+      --font-label: 'Vazirmatn', 'Space Mono', monospace;
+      --font-mono: 'Space Mono', monospace;
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --glow-positive: 0 0 14px color-mix(in srgb, var(--positive) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      --cyan-border: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+      --purple-border: 1px solid color-mix(in srgb, var(--data-4) 35%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --cyan-inset: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 2.5%, transparent) 3px 4px);
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    bdi { unicode-bidi: isolate; font-family: var(--font-mono); font-size: 0.9em; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: var(--space-lg);
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      align-items: start;
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top HUD Banner */
+    .hud-header {
+      grid-column: 1 / -1;
+      background: color-mix(in srgb, var(--surface-container) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border: var(--cyan-border);
+      box-shadow: var(--cyan-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .tux-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded-lg);
+      border: var(--cyan-border);
+      background: var(--surface-container-low);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    .brand-kicker {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin: 0;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-chip {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    .stat-chip .val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .stat-chip.is-xp .val { color: var(--primary); }
+    .stat-chip.is-coin .val { color: var(--tertiary); }
+
+    .mode-switch {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      transform: translateY(-1px);
+    }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      border: var(--neon-border-lit);
+      color: var(--primary);
+      background: var(--surface-container);
+    }
+    .btn-primary:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      text-shadow: var(--glow-text);
+    }
+    .btn-cyan {
+      border: var(--cyan-border);
+      color: var(--secondary);
+      background: var(--surface-container);
+    }
+    .btn-cyan:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+    .btn-active {
+      background: color-mix(in srgb, var(--primary) 16%, var(--surface-container));
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Sidebar Mission Map */
+    .sidebar {
+      background: color-mix(in srgb, var(--surface-container) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sidebar-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+    .mission-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mission-item {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 46px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .mission-item:hover {
+      border-color: var(--secondary);
+      background: var(--surface-container-high);
+    }
+    .mission-item.is-active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 14%, var(--surface-container-high));
+      box-shadow: var(--neon-inset);
+    }
+    .mission-item.is-done {
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+    }
+    .mission-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mission-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .mission-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .badge-pill.is-done { border-color: var(--positive); color: var(--positive); }
+    .badge-pill.is-warn { border-color: var(--tertiary); color: var(--tertiary); }
+    .badge-pill.is-pink { border-color: var(--primary); color: var(--primary); }
+
+    /* Main Stage */
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .panel {
+      background: color-mix(in srgb, var(--surface-container) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel.is-cyan {
+      border: var(--cyan-border);
+      box-shadow: var(--cyan-inset);
+    }
+    .panel.is-purple {
+      border: var(--purple-border);
+    }
+
+    .stage-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .hero-kicker {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .hero-desc {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    .three-box {
+      width: 100%;
+      min-height: 220px;
+      height: 240px;
+      background: var(--surface-container-low);
+      border: var(--cyan-border);
+      border-radius: var(--rounded-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .three-caption {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      left: 10px;
+      font-size: 0.74rem;
+      color: var(--secondary);
+      background: color-mix(in srgb, var(--background) 80%, transparent);
+      padding: 4px 8px;
+      border-radius: var(--rounded);
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .tab-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .tab-btn.is-active {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: color-mix(in srgb, var(--secondary) 12%, var(--surface-container));
+      box-shadow: var(--cyan-inset);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .info-card h4 {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1rem;
+    }
+    .info-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .info-card.is-highlight {
+      border-color: var(--primary);
+      box-shadow: var(--neon-inset);
+    }
+
+    /* Interactive widgets */
+    .lab-box {
+      background: var(--surface-container-low);
+      border: var(--cyan-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .era-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 54px;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .era-btn.is-active {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      color: var(--primary);
+    }
+
+    .os-layer-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .os-layer {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .os-layer.is-lit {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .distro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .distro-card {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .distro-card.is-active {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .door-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .door-card {
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .door-card.is-active {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .iso-token-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      direction: ltr;
+      justify-content: center;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px dashed var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .iso-seg {
+      font-family: var(--font-mono);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      cursor: pointer;
+      min-height: 44px;
+      font-weight: 700;
+    }
+    .iso-seg.is-active {
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Quiz / Assessment */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--neon-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .opt-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--secondary);
+      background: var(--surface-container-high);
+    }
+    .opt-btn.is-correct {
+      border-color: var(--positive);
+      background: color-mix(in srgb, var(--positive) 14%, var(--surface-container));
+      color: var(--positive);
+    }
+    .opt-btn.is-wrong {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 14%, var(--surface-container));
+      color: var(--error);
+    }
+    .opt-btn.is-selected {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 15%, var(--surface-container));
+    }
+
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+    }
+    .feedback-box.is-good { border-color: var(--positive); }
+    .feedback-box.is-bad { border-color: var(--error); }
+
+    .trap-alert {
+      background: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .data-table th, .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: right;
+    }
+    .data-table th {
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .data-table tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--surface-container-low) 55%, transparent);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .field-input, .field-select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-bottom: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--cyan-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    .drag-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip-btn.is-used {
+      opacity: 0.4;
+      border-color: var(--outline);
+      color: var(--on-surface-variant);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    @media (max-width: 960px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .stage-hero { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); gap: var(--space-md); }
+      .panel { padding: var(--space-md); }
+      .hud-header { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-header">
+      <div class="brand-block">
+        <div class="tux-avatar" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="36" rx="18" ry="22" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="2"/>
+            <ellipse cx="32" cy="40" rx="11" ry="15" fill="var(--on-surface)"/>
+            <circle cx="26" cy="23" r="3" fill="var(--secondary)"/>
+            <circle cx="38" cy="23" r="3" fill="var(--secondary)"/>
+            <polygon points="32,27 26,32 38,32" fill="var(--tertiary)"/>
+            <path d="M16 42 L10 35 M48 42 L54 35" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-kicker">LINUX ODYSSEY // پودمان دوم: نصب سیستم‌عامل لینوکس (پایه دهم)</p>
+          <h1 class="brand-title">آزمایشگاه سایبری بازیابی هسته دانش لینوکس</h1>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-chip is-xp" title="امتیاز تجربه">
+          <i data-lucide="zap" aria-hidden="true"></i>
+          <span>XP:</span>
+          <span class="val" id="hud-xp">0</span>
+        </div>
+        <div class="stat-chip is-coin" title="سکه کرنل">
+          <i data-lucide="coins" aria-hidden="true"></i>
+          <span>سکه:</span>
+          <span class="val" id="hud-coins">0</span>
+        </div>
+        <div class="stat-chip" title="نشان‌های آزادشده">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>نشان:</span>
+          <span class="val" id="hud-badges">0/10</span>
+        </div>
+        <div class="mode-switch">
+          <button type="button" class="btn btn-primary" id="btn-view-missions" onclick="switchAppMode('missions')">مأموریت‌ها</button>
+          <button type="button" class="btn btn-cyan" id="btn-view-boss" onclick="switchAppMode('boss')">آزمون پایانی (۸۰ سؤالی)</button>
+          <button type="button" class="btn" id="btn-view-teacher" onclick="switchAppMode('teacher')">داشبورد هنرآموز</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="نقشه مأموریت‌ها">
+      <div class="sidebar-title">
+        <span>نقشه بازیابی هسته</span>
+        <span class="badge-pill is-pink" id="core-pct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="core-bar-wrap">
+        <div class="progress-fill" id="core-bar"></div>
+      </div>
+      <div class="field-group" style="margin-top: var(--space-xs);">
+        <label for="student-name-input">نام مهندس سایبری (هنرجو):</label>
+        <input type="text" id="student-name-input" class="field-input" value="مهندس سایبری" oninput="updateStudentName(this.value)">
+      </div>
+      <nav class="mission-nav" id="mission-nav"></nav>
+      <div style="border-top:1px solid var(--outline-variant); padding-top: var(--space-sm); display:flex; flex-direction:column; gap: var(--space-xs);">
+        <button type="button" class="btn btn-cyan" onclick="startWeakPractice()">تمرین هوشمند نقاط ضعف</button>
+        <button type="button" class="btn" id="btn-reset-progress" onclick="resetAllProgress(this)">بازنشانی پیشرفت</button>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="main-stage" id="main-stage"></main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    let appState = {
+      studentName: `مهندس سایبری`,
+      mode: `missions`,
+      activeMission: 0,
+      activeTab: `teach`,
+      xp: 0,
+      coins: 0,
+      completedMissions: [],
+      badges: [],
+      missionScores: {},
+      topicStats: {}, // { topicId: { correct: n, wrong: n } }
+      commonMistakes: {}, // { trapName: count }
+      examHistory: [] // [{ id, studentName, date, score, total, pct, details: [...] }]
+    };
+
+    const BADGES = [
+      { id: `b1`, title: `نگهبان تاریخ رایانه` },
+      { id: `b2`, title: `قاضی متن‌باز` },
+      { id: `b3`, title: `مورخ هسته لینوکس` },
+      { id: `b4`, title: `کاوشگر کهکشان توزیع‌ها` },
+      { id: `b5`, title: `معمار هسته و پوسته` },
+      { id: `b6`, title: `کارشناس فایل‌های اجرایی` },
+      { id: `b7`, title: `مهندس درایو مجازی ISO` },
+      { id: `b8`, title: `تکنسین اجرای زنده Live` },
+      { id: `b9`, title: `رمزگشای ایزو دبیان` },
+      { id: `b10`, title: `فاتح هسته دانش لینوکس` }
+    ];
+
+    // =========================================================================
+    // 9 MISSIONS DATA (ALL TEXTBOOK CONCEPTS)
+    // =========================================================================
+    const MISSIONS = [
+      {
+        id: 0, key: `history`, code: `M-01`,
+        title: `تاریخچه رایانه‌ها و جهش پردازشی`,
+        subtitle: `از رایانه‌های هم‌اندازه چند ساختمان تا گوشی‌های هوشمند امروزی`,
+        story: `واحد زمانی هسته آسیب دیده است! باید سیر کاهش ابعاد و هزینه سخت‌افزار و رشد نمایی توان پردازش را بازیابی کنی.`,
+        teachCards: [
+          { h: `رایانه‌های غول‌پیکر اولیه`, p: `در گذشته، رایانه‌ها ابعادی غول‌پیکر و قیمتی نجومی داشتند؛ به‌طوری‌که یک دستگاه به اندازه چندین ساختمان جا می‌گرفت و فقط در اختیار سازمان‌های بزرگ بود.` },
+          { h: `پیشرفت الکترونیک`, p: `با پیشرفت علوم الکترونیک، اندازه و هزینه سخت‌افزارها به شدت کاهش یافت، در حالی که قدرت پردازش آن‌ها به طور نمایی رشد کرد.` },
+          { h: `مقایسه با گوشی‌های هوشمند`, p: `امروزه تلفن‌های همراه با قیمتی ناچیز نسبت به گذشته، از نخستین ابررایانه‌ها سریع‌تر عمل می‌کنند. این تغییر هم‌زمان زمینه گسترش نرم‌افزارها را فراهم ساخت.` }
+        ],
+        trapTitle: `دام مفهومی رایج: رابطه اندازه و قدرت`,
+        trapText: `بسیاری تصور می‌کنند چون رایانه‌های قدیمی بسیار بزرگ بودند، قدرت پردازش بیشتری داشتند؛ در حالی که گوشی هوشمند امروزی با ابعاد جیبی و قیمت ناچیز از نخستین ابررایانه‌ها سریع‌تر است.`,
+        quiz: [
+          {
+            q: `در تحلیل سیر تحول سخت‌افزار، کدام مقایسه میان نخستین ابررایانه‌ها و گوشی‌های هوشمند امروزی از نظر کتاب درسی دقیق است؟`,
+            opts: [
+              `گوشی‌های امروزی با قیمت ناچیز و ابعاد کوچک، از نخستین ابررایانه‌ها سریع‌تر عمل می‌کنند`,
+              `نخستین ابررایانه‌ها به دلیل اندازه چندین ساختمانی، هنوز قدرت پردازش بالاتری از گوشی‌ها دارند`,
+              `کاهش اندازه سخت‌افزار باعث کاهش خطی قدرت پردازش شده است`,
+              `هزینه سخت‌افزار همگام با رشد پردازش، افزایش نجومی داشته است`
+            ],
+            ans: 0,
+            trap: `تله اندازه فیزیکی بزرگ = قدرت بیشتر`,
+            why: `با پیشرفت الکترونیک، ابعاد و قیمت به شدت کاهش یافت اما توان پردازش رشد نمایی داشت؛ بنابراین گوشی امروز از نخستین ابررایانه سریع‌تر است.`
+          },
+          {
+            q: `چرا با وجود رشد سریع سخت‌افزار، نوآوری در نرم‌افزار در ابتدا با مانع روبه‌رو شد؟`,
+            opts: [
+              `به دلیل محدودیت‌های کپی‌رایت، انتشار صرفاً فایل دودویی (اجرایی) و عدم دسترسی به کد منبع`,
+              `به دلیل نبود نمایشگرهای رنگی و ماوس در رایانه‌های اولیه`,
+              `چون سیستم‌عامل لینوکس اجازه اجرای نرم‌افزارهای تجاری را نمی‌داد`,
+              `زیرا زبان برنامه‌نویسی C هنوز ساخته نشده بود`
+            ],
+            ans: 0,
+            trap: `خلط مانع نرم‌افزاری با محدودیت سخت‌افزاری`,
+            why: `شرکت‌ها برای جلوگیری از کپی‌شدن فقط نسخه‌های دودویی (اجرایی) منتشر می‌کردند و کد منبع را پنهان می‌کردند که مانع نوآوری بود.`
+          }
+        ]
+      },
+      {
+        id: 1, key: `opensource`, code: `M-02`,
+        title: `دادگاه متن‌باز، گنو (GNU) و کامپایلر GCC`,
+        subtitle: `کپی‌رایت، کد منبع در برابر فایل دودویی، نرم‌افزار آزاد در برابر رایگان`,
+        story: `در دادگاه سایبری، پرونده انحصار نرم‌افزاری باز شده است. تفاوت کد منبع و دودویی و نقش تاریخی GNU و GCC را اثبات کن.`,
+        teachCards: [
+          { h: `انحصاری و کد دودویی (Binary)`, p: `بسیاری از شرکت‌ها برای جلوگیری از کپی‌شدن، تنها نسخه‌های اجرایی (دودویی) را منتشر می‌کردند. بدون دسترسی به کد منبع (Source Code)، امکان اصلاح، یادگیری و نوآوری وجود نداشت.` },
+          { h: `جنبش متن‌باز (Open Source) و پروژه گنو (GNU)`, p: `گروهی از متخصصان جنبش متن‌باز را برای اشتراک‌گذاری رایگان کدها و ابزارهای توسعه پایه‌گذاری کردند که زیرمجموعه پروژه بزرگ‌تر گنو (GNU) قرار گرفت.` },
+          { h: `نقطه عطف کامپایلر GCC`, p: `از دستاوردهای کلیدی این جنبش ساخت کامپایلر GCC برای زبان C بود. پیش از آن توسعه‌دهندگان متن‌باز مجبور به استفاده از کامپایلرهای انحصاری بودند که مشکلات حقوقی داشت. GCC وابستگی به نرم‌افزارهای انحصاری را از بین برد.` }
+        ],
+        trapTitle: `دام مفهومی: «آزاد / متن‌باز» به معنای «صرفاً رایگان (مفت)» نیست!`,
+        trapText: `نرم‌افزار رایگان (Freeware) ممکن است بسته و بدون کد منبع باشد؛ اما در نرم‌افزار آزاد و متن‌باز (Open Source)، آزادی دسترسی، مطالعه، تغییر و اشتراک‌گذاری کد منبع اصل است.`,
+        quiz: [
+          {
+            q: `چرا ساخت کامپایلر GCC برای زبان C در تاریخ نرم‌افزار متن‌باز یک «نقطه عطف» محسوب می‌شود؟`,
+            opts: [
+              `زیرا وابستگی توسعه‌دهندگان متن‌باز به کامپایلرهای انحصاری و مشکلات حقوقی آن‌ها را از بین برد`,
+              `چون GCC نخستین سیستم‌عامل متن‌باز جایگزین ویندوز بود`,
+              `زیرا فقط فایل‌های اجرایی دودویی را بدون نیاز به پردازنده اجرا می‌کرد`,
+              `چون تنها زبان برنامه‌نویسی جاوا را پشتیبانی می‌کرد`
+            ],
+            ans: 0,
+            trap: `اشتباه گرفتن کامپایلر GCC با سیستم‌عامل یا رابط گرافیکی`,
+            why: `پیش از GCC، برنامه‌نویسان متن‌باز ناچار به استفاده از کامپایلرهای انحصاری با مشکلات حقوقی بودند؛ GCC این وابستگی را قطع کرد.`
+          },
+          {
+            q: `اگر شرکتی یک برنامه را رایگان منتشر کند اما فقط فایل دودویی (.exe) بدهد و کد منبع را پنهان کند، چه وضعیتی دارد؟`,
+            opts: [
+              `رایگان است اما متن‌باز (Open Source) نیست؛ چون امکان دسترسی و بررسی کد منبع وجود ندارد`,
+              `متن‌باز است زیرا بدون پرداخت هزینه دانلود می‌شود`,
+              `زیرمجموعه پروژه گنو (GNU) محسوب می‌شود`,
+              `توسط کامپایلر GCC به لینوکس تبدیل می‌شود`
+            ],
+            ans: 0,
+            trap: `یکسان دانستن رایگان‌بودن با متن‌باز بودن`,
+            why: `شرط متن‌باز، دسترسی به کد منبع و امکان توسعه و اشتراک آن است، نه صرفاً رایگان‌بودن فایل اجرایی دودویی.`
+          }
+        ]
+      },
+      {
+        id: 2, key: `linux_history`, code: `M-03`,
+        title: `تبارشناسی لینوکس: از UNIX تا توزیع‌ها`,
+        subtitle: `UNIX → اندرو تننباوم (MINIX) → لینوس توروالدز (Linux Kernel) → Distributions`,
+        story: `خط زمانی پیدایش لینوکس به هم ریخته است! روابط واقعی UNIX، MINIX، Linux و سایت distrowatch.com را بازسازی کن.`,
+        teachCards: [
+          { h: `محدودیت UNIX و تولد MINIX`, p: `سیستم‌عامل UNIX پرکاربرد بود اما سیاست‌های سخت‌گیرانه‌ای برای تغییر و توزیع داشت. این محدودیت، استاد دانشگاه «اندرو تننباوم» را بر آن داشت سیستم‌عامل آموزشی مینیکس (MINIX) را طراحی کند.` },
+          { h: `الهام لینوس توروالدز و هسته لینوکس`, p: `دانشجویی به نام «لینوس توروالدز» با الهام از مینیکس، هسته سیستم‌عامل لینوکس (Linux) را توسعه داد و کد آن را به صورت متن‌باز منتشر کرد.` },
+          { h: `شکل‌گیری توزیع‌ها (Distributions) و DistroWatch`, p: `توسعه‌دهندگان در سراسر جهان توزیع‌های شخصی‌سازی‌شده ساختند و جوامع مجازی باگ‌ها را رفع کردند. یکی از قدیمی‌ترین سایت‌های نگهداری اطلاعات توزیع‌ها <bdi dir="ltr">distrowatch.com</bdi> است که اسکرین‌شات و مشخصات نسخه‌ها را نگه می‌دارد.` }
+        ],
+        trapTitle: `دام مفهومی: لینوس توروالدز کل سیستم‌عامل را از صفر ننوشت و جایگزین GNU نشد`,
+        trapText: `لینوس توروالدز «هسته (Kernel)» لینوکس را با الهام از MINIX (اثر تننباوم) نوشت و همراه با ابزارهای پروژه GNU و تلاش جوامع، توزیع‌های لینوکس شکل گرفتند.`,
+        quiz: [
+          {
+            q: `انگیزه اصلی اندرو تننباوم برای طراحی MINIX و سپس نقش آن در پیدایش لینوکس چه بود؟`,
+            opts: [
+              `سخت‌گیری‌های تغییر و توزیع UNIX باعث ساخت MINIX آموزشی شد و لینوس توروالدز با الهام از آن هسته Linux را ساخت`,
+              `اندرو تننباوم لینوکس را ساخت و لینوس توروالدز نام آن را به MINIX تغییر داد`,
+              `MINIX یک توزیع تجاری بر پایه اوبونتو برای گوشی‌های هوشمند بود`,
+              `لینوس توروالدز برای محدود کردن دسترسی به کدهای UNIX هسته MINIX را نوشت`
+            ],
+            ans: 0,
+            trap: `جابه‌جا کردن نقش تننباوم، توروالدز، MINIX و UNIX`,
+            why: `محدودیت UNIX ← ساخت سیستم آموزشی MINIX توسط تننباوم ← الهام‌گیری لینوس توروالدز و انتشار متن‌باز هسته Linux.`
+          },
+          {
+            q: `برای مشاهده قدیمی‌ترین مرجع اطلاعات نسخه‌ها، تاریخچه و اسکرین‌شات توزیع‌های مختلف لینوکس کدام منبع در کتاب معرفی شده است؟`,
+            opts: [
+              `سایت distrowatch.com`,
+              `سایت ultraiso.org`,
+              `فقط صفحه نصب مایکروسافت`,
+              `ابزار Daemon Tools`
+            ],
+            ans: 0,
+            trap: `اشتباه گرفتن مرجع اطلاعات توزیع‌ها با ابزار ایمیج‌گیری`,
+            why: `در کتاب درسی، <bdi dir="ltr">distrowatch.com</bdi> به عنوان یکی از قدیمی‌ترین سایت‌های نگهداری اطلاعات و اسکرین‌شات توزیع‌های لینوکس معرفی شده است.`
+          }
+        ]
+      },
+      {
+        id: 3, key: `distros`, code: `M-04`,
+        title: `کهکشان توزیع‌های لینوکس و خانواده دبیان`,
+        subtitle: `Debian، Red Hat (CentOS/Fedora)، Arch، Ubuntu، Mint، Alpine و Kali`,
+        story: `سیارات کهکشان توزیع‌ها از مدار خارج شده‌اند! باید خانواده هر توزیع (به‌ویژه Debian → Ubuntu → Mint) و کاربرد دقیق هر یک را بشناسی.`,
+        teachCards: [
+          { h: `دبیان (Debian) — سیستم‌عامل جهانی`, p: `یکی از قدیمی‌ترین لینوکس‌ها با پایداری بسیار بالا و مجموعه بزرگ نرم‌افزار؛ پایه توزیع‌های متعدد است. برای مبتدیان و هنرجویان فنی توصیه می‌شود ولی کار با آن تخصصی‌تر است.` },
+          { h: `اوبونتو (Ubuntu) و مینت (Linux Mint)`, p: `اوبونتو بر پایه دبیان است (دبیان بسیار کاربرپسند) با درایورهای خانگی و نسخه‌های Edubuntu (آموزش)، Ubuntu Studio (گرافیک) و GoBuntu (برنامه‌نویسی). مینت بر پایه اوبونتو با محیطی آشنا برای کاربران ویندوزی است.` },
+          { h: `رد هت، آرک، آلپاین و کالی`, p: `رد هت (Red Hat) اولین لینوکس مشهور در بازار ایران بود و از نسخه ۹ به CentOS و Fedora Core تقسیم شد. آرک (Arch) بسیار پایدار و مناسب کاربران پیشرفته با نصب دستی. آلپاین (Alpine) بسیار سبک و امن (حتی ۵ مگابایت!) برای یک کار خاص. کالی (Kali) برای تست امنیت.` }
+        ],
+        trapTitle: `دام مفهومی: اندروید، WebOS (ال‌جی)، Tizen (سامسونگ) و Raspbian هم بر پایه لینوکس‌اند!`,
+        trapText: `بسیاری بدون آگاهی از لینوکس استفاده کرده‌اند؛ همچنین همه توزیع‌های لینوکس هسته یکسانی دارند و تفاوتشان در پوسته ظاهری، ابزارها و تنظیمات سفارشی است.`,
+        quiz: [
+          {
+            q: `کدام زنجیره وراثت در توزیع‌های لینوکس مطابق جدول و متن کتاب کاملاً صحیح است؟`,
+            opts: [
+              `Debian پایه Ubuntu است و Linux Mint بر پایه Ubuntu ساخته شده است`,
+              `Ubuntu پایه Debian است و Debian بر پایه Red Hat ساخته شده است`,
+              `Linux Mint پایه Arch Linux است و Fedora از Debian منشعب شده است`,
+              `Alpine بر پایه Windows و CentOS بر پایه Android ساخته شده است`
+            ],
+            ans: 0,
+            trap: `برعکس دیدن سلسله‌مراتب Debian → Ubuntu → Mint`,
+            why: `دبیان (سیستم‌عامل جهانی) پایه اوبونتو است و مینت بر پایه اوبونتو با محیط آشنا برای کاربران ویندوزی طراحی شده است.`
+          },
+          {
+            q: `یک مهندس برای تست نفوذ و امنیت شبکه، و مهندس دیگر برای یک سرور بسیار سبک ۵ مگابایتی برای یک وظیفه خاص، به ترتیب کدام توزیع‌ها را انتخاب می‌کنند؟`,
+            opts: [
+              `Kali Linux برای تست امنیت و Alpine Linux برای حجم بسیار کم و وظیفه خاص`,
+              `Linux Mint برای تست امنیت و Red Hat 9 برای حجم ۵ مگابایتی`,
+              `Ubuntu Studio برای تست امنیت و Arch برای کارهای ویندوزی`,
+              `Edubuntu برای تست امنیت و GoBuntu برای تلویزیون هوشمند`
+            ],
+            ans: 0,
+            trap: `انتخاب توزیع اشتباه بدون توجه به هدف طراحی`,
+            why: `طبق متن کتاب، Kali Linux برای تست امنیت و Alpine برای حجم بسیار کم (حدود ۵ مگابایت) و امنیت در کارهای خاص طراحی شده است.`
+          }
+        ]
+      },
+      {
+        id: 4, key: `kernel_shell`, code: `M-05`,
+        title: `هسته (Kernel) و رابط کاربری / پوسته (UI / Shell)`,
+        subtitle: `چگونگی ارتباط کاربر با سخت‌افزار از طریق پوسته و هسته`,
+        story: `سیگنال دستورات بین پوسته و هسته قطع شده است! جریان واقعی «کاربر ← پوسته ← هسته ← پوسته ← کاربر» را شبیه‌سازی کن.`,
+        teachCards: [
+          { h: `هسته (Kernel) چیست؟`, p: `بخش اصلی کد سیستم‌عامل است که برای انجام کارها، مدیریت منابع و اجرای فرمان‌ها نوشته شده است. کاربر به صورت مستقیم با هسته صحبت نمی‌کند.` },
+          { h: `رابط کاربری یا پوسته (UI / Shell)`, p: `بخشی که کاربران با ماوس یا صفحه‌کلید دستوراتشان را در آن مشخص می‌کنند. رابط کاربری فرمان را به هسته می‌فرستد، نتیجه را از هسته می‌گیرد و به کاربر نمایش می‌دهد.` },
+          { h: `وجه‌اشتراک تمام توزیع‌ها`, p: `همه توزیع‌های لینوکس «هسته» یکسانی دارند؛ تفاوت اصلی توزیع‌ها در «پوسته ظاهری»، ابزارها و تنظیمات سفارشی آن‌هاست.` }
+        ],
+        trapTitle: `دام مفهومی: «پوسته» فقط ظاهر گرافیکی نیست و کاربر مستقیم به هسته دستور نمی‌دهد`,
+        trapText: `چه در محیط گرافیکی (GUI با ماوس) و چه در خط فرمان (CLI با کیبورد)، کاربر با «پوسته / رابط کاربری» تعامل دارد و پوسته واسطه ارسال فرمان به هسته و بازگرداندن پاسخ است.`,
+        quiz: [
+          {
+            q: `مسیر دقیق اجرای یک فرمان کاربر (مثلاً کلیک برای باز کردن فایل یا تایپ دستور) در ساختار سیستم‌عامل چیست؟`,
+            opts: [
+              `کاربر فرمان را در رابط کاربری (پوسته) ثبت می‌کند ← پوسته به هسته می‌فرستد ← هسته پردازش می‌کند ← نتیجه به پوسته برمی‌گردد و نمایش داده می‌شود`,
+              `کاربر مستقیماً کد هسته را ویرایش می‌کند و پوسته فقط تصویر پس‌زمینه است`,
+              `هسته دستور را از ماوس می‌گیرد و بدون اطلاع پوسته به کاربر نشان می‌دهد`,
+              `در لینوکس، هر توزیع هسته کاملاً متفاوتی دارد اما پوسته همه آن‌ها یکی است`
+            ],
+            ans: 0,
+            trap: `تصور تعامل مستقیم کاربر با هسته بدون واسطه پوسته`,
+            why: `رابط کاربری (پوسته) واسطه میان کاربر و هسته است؛ فرمان را می‌گیرد، به هسته می‌دهد و پاسخ را نمایش می‌دهد.`
+          },
+          {
+            q: `تفاوت اصلی بین توزیع‌های مختلف لینوکس مانند Ubuntu، Kali و Mint در کدام بخش است؟`,
+            opts: [
+              `همه لینوکس‌ها هسته یکسانی دارند و تفاوتشان در پوسته ظاهری، ابزارها و تنظیمات سفارشی است`,
+              `هر توزیع یک هسته بی‌ربط به لینوکس دارد`,
+              `فقط دبیان دارای هسته است و اوبونتو فقط یک پوسته بدون هسته است`,
+              `تفاوت آن‌ها صرفاً در رنگ لوگوی آن‌هاست`
+            ],
+            ans: 0,
+            trap: `گمان به تفاوت بنیادین در هسته توزیع‌های مختلف لینوکس`,
+            why: `طبق کتاب درسی، همه لینوکس‌ها هسته یکسانی دارند و تفاوت در پوسته، ابزارها و تنظیمات سفارشی است.`
+          }
+        ]
+      },
+      {
+        id: 5, key: `executables`, code: `M-06`,
+        title: `آزمایشگاه فایل‌های اجرایی سیستم‌عامل‌ها`,
+        subtitle: `جدول ۲: Windows, macOS, Red Hat, Arch, Debian, Android و شبیه‌سازها`,
+        story: `انباری از فایل‌های دودویی آلوده به ناسازگاری شده است! باید هر پسوند اجرایی را به سیستم‌عامل صحیح متصل کنی.`,
+        teachCards: [
+          { h: `فرمت دودویی اختصاصی`, p: `هر سیستم‌عامل قالب و فرمت اجرایی (دودویی) مخصوص خود را دارد تا فایل قابل اجرا را بشناسد: Windows (<bdi dir="ltr">.exe, .msi</bdi>)، macOS (<bdi dir="ltr">.dmg, .pkg</bdi>)، Android (<bdi dir="ltr">.apk</bdi>).` },
+          { h: `پسوندهای خانواده‌های لینوکس`, p: `حتی در میان توزیع‌های لینوکس نیز بسته اجرایی متفاوت است: Debian و Ubuntu (<bdi dir="ltr">.deb</bdi>)، Red Hat و Fedora (<bdi dir="ltr">.rpm</bdi>)، Arch Linux (<bdi dir="ltr">.pkg</bdi>).` },
+          { h: `آیا برنامه‌های یک سیستم‌عامل روی دیگری اجرا می‌شوند؟`, p: `در موارد خاص شبیه‌سازها تا حدی فایل سیستم‌عامل دیگر را اجرا می‌کنند، اما به طور کلی فایل اجرایی هر سیستم‌عامل فقط روی خودش درست کار می‌کند. مزیت برنامه‌های متن‌باز این است که معمولاً نسخه بومی آن‌ها برای سیستم‌عامل‌های مختلف منتشر می‌شود.` }
+        ],
+        trapTitle: `دام مفهومی: پسوند .pkg هم در macOS و هم در Arch Linux وجود دارد و .exe در دبیان بومی نیست!`,
+        trapText: `دو توزیع لینوکسی هم ممکن است بسته متفاوتی داشته باشند (مثل .deb برای Debian و .rpm برای Red Hat). پس یک فایل .rpm روی دبیان به طور مستقیم نصب نمی‌شود.`,
+        quiz: [
+          {
+            q: `هنرجویی فایل نصب یک نرم‌افزار با پسوند <bdi dir="ltr">.exe</bdi> را دانلود کرده و قصد دارد آن را مستقیماً روی Debian نصب کند. تحلیل صحیح چیست؟`,
+            opts: [
+              `فایل .exe قالب اجرایی ویندوز است؛ روی دبیان باید بسته <bdi dir="ltr">.deb</bdi> یا نسخه متن‌باز لینوکسی را تهیه کرد (جز در موارد محدود شبیه‌سازی)`,
+              `کافی است پسوند فایل را به .deb تغییر نام دهد تا بومی اجرا شود`,
+              `چون دبیان لینوکس است، همه فایل‌های .exe و .apk را بومی اجرا می‌کند`,
+              `فایل .exe مخصوص توزیع Red Hat است و فقط روی فدورا اجرا می‌شود`
+            ],
+            ans: 0,
+            trap: `تصور اجرای مستقیم فایل .exe ویندوز روی دبیان یا تغییر پسوند صوری`,
+            why: `فرمت دودویی دبیان <bdi dir="ltr">.deb</bdi> است. هر سیستم‌عامل قالب اجرایی مخصوص خود را دارد و راه اصولی، تهیه نسخه لینوکسی/متن‌باز است.`
+          },
+          {
+            q: `کدام تطبیق پسوند اجرایی در جدول کتاب درسی دقیق است؟`,
+            opts: [
+              `Red Hat: .rpm | Debian: .deb | Arch: .pkg | Android: .apk`,
+              `Red Hat: .deb | Debian: .rpm | macOS: .apk | Windows: .pkg`,
+              `Arch: .exe | Debian: .msi | Android: .dmg | Windows: .rpm`,
+              `macOS: .deb | Red Hat: .pkg | Android: .exe | Arch: .msi`
+            ],
+            ans: 0,
+            trap: `جابه‌جا کردن .deb و .rpm یا فراموشی .pkg در آرک`,
+            why: `مطابق جدول ۲ کتاب: Windows (.exe/.msi)، macOS (.dmg/.pkg)، Red Hat (.rpm)، Arch (.pkg)، Debian (.deb)، Android (.apk).`
+          }
+        ]
+      },
+      {
+        id: 6, key: `iso`, code: `M-07`,
+        title: `آزمایشگاه ایمیج دیسک، ISO و درایو مجازی`,
+        subtitle: `از CD/DVD و فرمت‌های .img/.nrg/.bin تا استاندارد .iso، Daemon Tools و UltraISO`,
+        story: `دیسک‌های فیزیکی از کار افتاده‌اند! بدون دیسک فیزیکی، فایل ایمیج استاندارد را در درایو مجازی بارگذاری کن.`,
+        teachCards: [
+          { h: `تولد فایل Image و استاندارد .iso`, p: `پس از CD/DVD، برای کاهش هزینه و زمان ارسال، کپی دقیق محتوای دیسک (فایل Image) از اینترنت ارسال و با CD Writer رایت می‌شد. ابتدا فرمت‌های مختلف (.img, .nrg, .bin) نیاز به نرم‌افزار خاص داشتند تا اینکه پسوند استاندارد <bdi dir="ltr">.iso</bdi> معرفی شد.` },
+          { h: `معنای «ISO لینوکس»`, p: `وقتی در متون فنی عبارت «ISO لینوکس» را می‌بینید، منظور دقیقاً همان فایل ایمیج دیسک نصب یا اجرای زنده آن لینوکس است.` },
+          { h: `درایو مجازی، Daemon Tools و UltraISO`, p: `با نرم‌افزارهای شبیه‌ساز مثل <bdi dir="ltr">Daemon Tools</bdi> می‌توان فایل ISO را بدون دیسک فیزیکی و دستگاه Writer در درایو مجازی اجرا کرد. برای ویرایش و کار با فایل‌های ISO از نرم‌افزارهایی مثل <bdi dir="ltr">UltraISO</bdi> استفاده می‌شود و در سایت <bdi dir="ltr">alternativeto.net</bdi> می‌توان جایگزین‌های آن را یافت.` }
+        ],
+        trapTitle: `دام مفهومی: فایل ISO یک فایل فشرده معمولی مثل ZIP نیست که با دابل‌کلیک سیستم‌عامل نصب شود!`,
+        trapText: `فایل ISO کپی دقیق قطاع‌به‌قطاع یک دیسک نوری (Image) است و برای اجرا یا نصب سیستم‌عامل باید روی فلش/دیسک به درستی رایت (Bootable) یا در درایو مجازی (مثل Daemon Tools) مانت شود.`,
+        quiz: [
+          {
+            q: `چرا استاندارد <bdi dir="ltr">.iso</bdi> جایگزین پراکندگی فرمت‌هایی مانند <bdi dir="ltr">.img</bdi>، <bdi dir="ltr">.nrg</bdi> و <bdi dir="ltr">.bin</bdi> شد؟`,
+            opts: [
+              `زیرا فرمت‌های قبلی هر کدام وابسته به نرم‌افزار خاصی بودند، اما .iso استانداردی جهانی شد تا همه نرم‌افزارها از آن پشتیبانی کنند`,
+              `چون فایل .iso بدون نیاز به هیچ کامپیوتری اجرا می‌شود`,
+              `چون .nrg و .bin فقط برای فایل‌های صوتی موبایل بودند`,
+              `زیرا .iso حجم سیستم‌عامل را از ۱۰ گیگابایت به ۵ کیلوبایت کاهش می‌داد`
+            ],
+            ans: 0,
+            trap: `تصور اینکه ISO نوعی فرمت فشرده‌سازی ویدیو یا آرشیو عادی است`,
+            why: `تنوع فرمت‌های Image شرکت‌ها نیازمند نرم‌افزار خاص بود؛ معرفی پسوند استاندارد .iso پشتیبانی همگانی را ممکن ساخت.`
+          },
+          {
+            q: `نقش نرم‌افزار شبیه‌ساز درایو مجازی مانند <bdi dir="ltr">Daemon Tools</bdi> چیست؟`,
+            opts: [
+              `اجرای مجازی فایل ISO بدون نیاز به دیسک فیزیکی و دستگاه CD/DVD Writer که هزینه را حذف و دسترسی را سریع‌تر می‌کند`,
+              `تبدیل فایل‌های .exe ویندوز به .deb دبیان`,
+              `تولید کد منبع کامپایلر GCC`,
+              `ساخت ویروس‌یاب اختصاصی برای هارد دیسک`
+            ],
+            ans: 0,
+            trap: `خلط کارکرد درایو مجازی با ابزار نصب درایور سخت‌افزاری`,
+            why: `درایو مجازی فایل ISO را بدون نیاز به دیسک فیزیکی و Writer به شکل یک درایو واقعی شبیه‌سازی و اجرا می‌کند.`
+          }
+        ]
+      },
+      {
+        id: 7, key: `live_vs_install`, code: `M-08`,
+        title: `دو دروازه سرنوشت: نصب روی هارد در برابر اجرای زنده (Live)`,
+        subtitle: `مزایا، محدودیت‌ها، عیب‌یابی سیستم خراب، ویروس‌یابی و تست لپ‌تاپ بدون سیستم‌عامل`,
+        story: `دو دروازه پیش روی توست: دروازه «نصب دائم روی هارد» و دروازه «اجرای زنده Live». برای هر سناریوی واقعی، دروازه درست را انتخاب کن.`,
+        teachCards: [
+          { h: `نصب دائم روی هارد دیسک`, p: `زمان‌بر است و ممکن است نیازمند تغییر یا پاک‌کردن اطلاعات هارد باشد؛ اما مزیت بزرگ آن سرعت اجرای بالاتر، پایداری و ذخیره راحت کارها و برنامه‌هاست.` },
+          { h: `۴ کاربرد کلیدی نسخه زنده (Live)`, p: `بدون نصب و تغییر هارد: ۱) سیستم بالا نمی‌آید و برای نجات/اشکال‌زدایی اطلاعات نیاز دارید؛ ۲) سیستم آلوده به ویروس است و با راه‌اندازی موقت ویروس‌یابی می‌کنید؛ ۳) هنگام خرید لپ‌تاپ بدون سیستم‌عامل برای تست سریع سلامت قطعات؛ ۴) آزمایش سازگاری سخت‌افزار و سلیقه قبل از نصب.` },
+          { h: `۲ محدودیت مهم نسخه Live`, p: `۱) به دلیل پایین‌تر بودن سرعت فلش/CD نسبت به هارد و بارگذاری تقریباً کامل در RAM، اجرای Live معمولاً کندتر است و برای کارهای موقت مناسب است؛ ۲) نرم‌افزارها و تنظیمات آن از پیش ثابت شده و ممکن است همه نیازها را پوشش ندهد.` }
+        ],
+        trapTitle: `دام مفهومی: اجرای Live تغییرات را دائمی ذخیره نمی‌کند و از هارد کندتر است!`,
+        trapText: `نسخه Live تقریباً به طور کامل وارد حافظه RAM می‌شود و از روی فلش/CD می‌خواند؛ پس نه جایگزین نصب دائمی پرسرعت است و نه تنظیمات ثابتی که ندارد را می‌توان دائم نگه داشت.`,
+        quiz: [
+          {
+            q: `در فروشگاه لپ‌تاپ، یک دستگاه «بدون سیستم‌عامل» را می‌خواهید در ۳ دقیقه روشن کرده و سلامت صفحه‌کلید، صفحه نمایش و صدا را بدون تغییر هارد تست کنید. بهترین روش کدام است؟`,
+            opts: [
+              `استفاده از نسخه زنده (Live) روی فلش یا دیسک قابل حمل`,
+              `پاک کردن کامل هارد و نصب کامل دبیان در فروشگاه`,
+              `اجرای فایل .exe روی درایو مجازی ویندوز`,
+              `تغییر نام فایل ISO به .apk`
+            ],
+            ans: 0,
+            trap: `تصور اجباری بودن نصب روی هارد برای تست سلامت قطعات`,
+            why: `یکی از ۴ کاربرد دقیق نسخه Live در کتاب، راه‌اندازی موقت رایانه بدون سیستم‌عامل در چند دقیقه برای بررسی سلامت قطعات است.`
+          },
+          {
+            q: `کدام گزینه دو محدودیت اصلی اجرای زنده (Live) را به درستی بیان می‌کند؟`,
+            opts: [
+              `سرعت پایین‌تر به دلیل خواندن از فلش/CD و بارگذاری در RAM + ثابت بودن نرم‌افزارها و تنظیمات از پیش آماده`,
+              `پاک شدن قطعی اطلاعات هارد + نیاز به اینترنت پرسرعت در تمام لحظات`,
+              `عدم پشتیبانی از ماوس + اجرای فقط فایل‌های ویندوز`,
+              `نیاز به خرید مجوز انحصاری برای هر بار روشن شدن`
+            ],
+            ans: 0,
+            trap: `گمان به اینکه Live سریع‌تر از هارد است چون در RAM اجرا می‌شود`,
+            why: `با اینکه سیستم وارد RAM می‌شود، خواندن از حافظه جانبی کندتر از هارد است و فشار روی RAM ایجاد می‌کند؛ همچنین بسته نرم‌افزاری آن ثابت است.`
+          }
+        ]
+      },
+      {
+        id: 8, key: `debian_iso`, code: `M-09`,
+        title: `رمزگشای فایل ISO نسخه زنده دبیان`,
+        subtitle: `کالبدشکافی کامل نام فایل debian-live-12.9.0-amd64-gnome.iso`,
+        story: `آخرین بخش هسته دانش یک فایل ایزوی رمزگذاری‌شده است! از چپ به راست، هر ۵ بخش نام فایل رسمی دبیان را رمزگشایی کن.`,
+        teachCards: [
+          { h: `دریافت از مرجع دبیان (<bdi dir="ltr">debian.org/distrib</bdi>)`, p: `در صفحه دانلود نسخه‌های مختلف دبیان، با کلیک روی لینک Live Gnome فایل ایزو دانلود می‌شود. نام فایل با خط فاصله از سمت چپ به چند بخش تقسیم شده است.` },
+          { h: `کالبدشکافی بخش‌های ۱ تا ۳`, p: `بخش ۱ (<bdi dir="ltr">debian</bdi>): نام توزیع لینوکس؛ بخش ۲ (<bdi dir="ltr">live</bdi>): نشان‌دهنده نسخه اجرای زنده بدون نصب؛ بخش ۳ (<bdi dir="ltr">12.9.0</bdi>): شماره نسخه یا ورژن دبیان (که با گذشت زمان جدیدتر می‌شود).` },
+          { h: `کالبدشکافی بخش‌های ۴ تا ۶`, p: `بخش ۴ (<bdi dir="ltr">amd64</bdi>): معماری پردازنده ۶۴ بیتی سازگار با رایانه‌های خانگی اینتل و AMD؛ بخش ۵ (<bdi dir="ltr">gnome</bdi>): نسخه پوسته (محیط گرافیکی گنوم) نصب‌شده؛ پسوند (<bdi dir="ltr">.iso</bdi>): فرمت ایمیج استاندارد دیسک.` }
+        ],
+        trapTitle: `دام مفهومی بزرگ: amd64 فقط مخصوص پردازنده‌های شرکت AMD نیست!`,
+        trapText: `بسیاری به اشتباه فکر می‌کنند <bdi dir="ltr">amd64</bdi> روی پردازنده‌های Intel کار نمی‌کند! در کتاب درسی تصریح شده که amd64 به پردازنده‌های ۶۴ بیتی سازگار با رایانه‌های خانگی شرکت‌های Intel و AMD اشاره دارد.`,
+        quiz: [
+          {
+            q: `در نام فایل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi>، آیا این فایل روی لپ‌تاپی با پردازنده ۶۴ بیتی Intel اجرا می‌شود؟`,
+            opts: [
+              `بله؛ عبارت amd64 به معماری پردازنده‌های ۶۴ بیتی سازگار با رایانه‌های خانگی هر دو شرکت Intel و AMD اشاره دارد`,
+              `خیر؛ amd64 فقط روی پردازنده‌های شرکت AMD کار می‌کند و روی Intel خطا می‌دهد`,
+              `فقط در صورتی که سیستم‌عامل گوشی Android باشد اجرا می‌شود`,
+              `amd64 نام پوسته گرافیکی است و ربطی به پردازنده ندارد`
+            ],
+            ans: 0,
+            trap: `تله نام‌گذاری amd64 = انحصار برای شرکت AMD`,
+            why: `طبق جدول ۳ کتاب درسی، amd64 نشان‌دهنده معماری ۶۴ بیتی سازگار با رایانه‌های خانگی شرکت‌های اینتل و AMD است.`
+          },
+          {
+            q: `در نام فایل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi>، کدام بخش نشان‌دهنده «رابط کاربری/پوسته» و کدام بخش نشان‌دهنده «نسخه توزیع» است؟`,
+            opts: [
+              `gnome نشان‌دهنده پوسته نصب‌شده و 12.9.0 نشان‌دهنده شماره نسخه دبیان است`,
+              `live نشان‌دهنده پوسته و amd64 نشان‌دهنده شماره نسخه است`,
+              `debian نشان‌دهنده پوسته و .iso نشان‌دهنده معماری است`,
+              `12.9.0 نشان‌دهنده حجم ۵ مگابایتی پوسته است`
+            ],
+            ans: 0,
+            trap: `جابه‌جا کردن مفهوم live و gnome`,
+            why: `از چپ به راست: debian (نام لینوکس)، live (اجرای زنده)، 12.9.0 (ورژن دبیان)، amd64 (معماری ۶۴ بیتی)، gnome (پوسته گنوم)، .iso (فرمت ایمیج).`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 80 UNIQUE EXAM QUESTIONS BANK (20% conceptual, 30% app, 30% analytical, 20% advanced)
+    // Compact tuple format: [topicKey, level, typeLabel, prompt, opts[], correctIdx, trapName, explanation]
+    // =========================================================================
+    const Q_BANK = [
+      // --- TOPIC 1: history (9 questions) ---
+      [`history`,`مفهومی`,`تحلیل تاریخی`,`مهم‌ترین دلیل ناتوانی عموم مردم و پژوهشگران کوچک در استفاده از نخستین رایانه‌ها چه بود؟`,`ابعد غول‌پیکر به اندازه چند ساختمان و قیمت نجومی آن‌ها|نداشتن سیستم‌عامل لینوکس بر پایه دبیان|عدم وجود استاندارد .iso برای فلش‌مموری|سخت‌گیری سایت distrowatch در انتشار اطلاعات`,0,`تصور کمبود نرم‌افزار به عنوان مانع نخست`,`در گذشته رایانه‌ها ابعادی به اندازه چندین ساختمان و قیمتی نجومی داشتند که دسترسی همگانی را ناممکن می‌کرد.`],
+      [`history`,`کاربردی`,`مقایسه فناوری`,`اگر توان پردازشی نخستین ابررایانه را با یک گوشی هوشمند امروزی مقایسه کنیم، کدام نتیجه با روند الکترونیک هم‌خوان است؟`,`گوشی هوشمند با قیمتی ناچیز، سریع‌تر از نخستین ابررایانه عمل می‌کند|ابررایانه قدیمی به دلیل ابعاد ساختمانی هنوز سریع‌تر است|قدرت پردازش همزمان با اندازه دستگاه کاهش یافته است|قیمت سخت‌افزار به طور نمایی افزایش یافته است`,0,`تله اندازه بزرگ‌تر = قدرت بیشتر`,`با پیشرفت الکترونیک، اندازه و هزینه کاهش یافت اما قدرت پردازش رشد نمایی کرد و گوشی‌های امروزی از نخستین ابررایانه‌ها سریع‌ترند.`],
+      [`history`,`تحلیلی`,`علت و معلول`,`رشد نمایی قدرت سخت‌افزار در کنار کوچک‌شدن ابعاد، کدام نیاز جدید را در دنیای فناوری ایجاد کرد و با چه مانعی برخورد؟`,`گسترش نیاز به توسعه نرم‌افزار که با مانع کپی‌رایت و دسترسی‌نداشتن به کد منبع روبه‌رو شد|کاهش نیاز به سیستم‌عامل به دلیل سرعت بالای قطعات|از بین رفتن نیاز به فایل‌های اجرایی دودویی|توقف کامل ساخت تلفن‌های همراه هوشمند`,0,`جداسازی تحول سخت‌افزار از بحران نرم‌افزار`,`گسترش نرم‌افزار هم‌زمان با ارزان‌شدن سخت‌افزار رخ داد، اما کپی‌رایت و بسته‌بودن کد منبع مانع نوآوری شد.`],
+      [`history`,`مفهومی`,`تصحیح خطا`,`دانش‌آموزی می‌گوید: «رشد قدرت پردازش رایانه‌ها در دهه‌های گذشته خطی و کند بوده است.» این گزاره چه اشکالی دارد؟`,`نادرست است؛ قدرت پردازش رشد «نمایی» داشته در حالی که اندازه و هزینه کاهش یافته است|درست است؛ فقط قیمت گوشی‌ها نمایی رشد کرده است|نادرست است؛ قدرت پردازش ثابت مانده و فقط پوسته‌ها تغییر کرده‌اند|درست است؛ نخستین ابررایانه‌ها سرعت بالاتری داشتند`,0,`خلط رشد خطی با رشد نمایی`,`متن کتاب تصریح می‌کند قدرت پردازش رایانه‌ها «به‌طور نمایی» رشد کرده است.`],
+      [`history`,`تحلیلی`,`سناریو`,`در سال‌های اول گسترش نرم‌افزار، شرکت‌ها برای جلوگیری از کپی‌شدن برنامه‌ها چه روشی برگزیدند و پیامد ناخواسته آن چه بود؟`,`انتشار صرفاً نسخه دودویی (اجرایی) که مانع بررسی، اصلاح و نوآوری دیگر متخصصان شد|انتشار کد منبع رایگان زیر نظر پروژه گنو|ارائه نسخه‌های زنده Live روی دیسک فشرده|استفاده اجباری از کامپایلر GCC برای بستن کدها`,0,`ندانستن پیامد انتشار صرفاً دودویی`,`انتشار صرفاً دودویی از کپی‌برداری ظاهری می‌کاست ولی دست توسعه‌دهندگان را از کد منبع کوتاه و نوآوری را کند کرد.`],
+      [`history`,`پیشرفته`,`مطالعه موردی`,`چرا بدون دسترسی به کد منبع (Source Code)، یک برنامه‌نویس نمی‌تواند به سادگی خطای نرم‌افزار دودویی را رفع یا آن را بومی‌سازی کند؟`,`زیرا فایل دودویی برای اجرا توسط ماشین ترجمه شده و منطق خوانای برنامه‌نویس در آن در دسترس نیست|چون فایل‌های دودویی فقط روی گوشی‌های همراه کار می‌کنند|زیرا کپی‌رایت اجازه روشن کردن رایانه را نمی‌دهد|چون فایل دودویی فاقد هرگونه دستور اجرایی است`,0,`درک تفاوت ساختاری دودویی و کد منبع`,`نسخه اجرایی دودویی زبان ماشین است و برای تغییر یا رفع خطا به کد منبع خوانای برنامه نیاز است.`],
+      [`history`,`کاربردی`,`مفهومی`,`عبارت «رشد هم‌زمان سخت‌افزار و نرم‌افزار» در تاریخچه کتاب به کدام واقعیت اشاره دارد؟`,`با ارزان و سریع‌شدن سخت‌افزار، تولید نرم‌افزار اوج گرفت ولی انحصار کپی‌رایت انگیزه جنبش متن‌باز شد|سخت‌افزار و نرم‌افزار هر دو به اندازه چندین ساختمان بزرگ شدند|نرم‌افزارها قبل از اختراع الکترونیک روی دیسک‌های ISO عرضه می‌شدند|فقط شرکت‌های سخت‌افزاری حق ساخت سیستم‌عامل داشتند`,0,`گسسته دیدن تاریخ سخت‌افزار و نرم‌افزار`,`هم‌زمانی رشد سخت‌افزار و گسترش نرم‌افزار با سد انحصار روبه‌رو شد که به تولد متن‌باز انجامید.`],
+      [`history`,`مفهومی`,`درست/نادرست با دلیل`,`کدام ارزیابی درباره «قیمت و کارایی» فناوری اطلاعات امروز صحیح است؟`,`هزینه سخت‌افزار در مقایسه با گذشته ناچیز شده در حالی که کارایی آن از نخستین ابررایانه‌ها پیشی گرفته است|هزینه یک گوشی هوشمند برابر با قیمت یک ابررایانه اولیه است|اندازه کوچک‌تر همیشه به معنای حذف سیستم‌عامل است|نخستین ابررایانه‌ها مبتنی بر دبیان بودند`,0,`مقایسه نادرست هزینه تاریخی`,`کاهش شدید قیمت و ابعاد همراه با جهش نمایی سرعت پردازش رخ داده است.`],
+      [`history`,`تحلیلی`,`توالی‌یابی`,`ترتیب منطقی پیدایش بحران نرم‌افزاری در تاریخچه فناوری کدام است؟`,`رایانه‌های غول‌پیکر ← پیشرفت الکترونیک و رشد نمایی ← گسترش نرم‌افزار ← محدودیت کپی‌رایت و فایل دودویی ← شکل‌گیری متن‌باز`,`جنبش متن‌باز ← رایانه‌های غول‌پیکر ← کامپایلر GCC ← پیشرفت الکترونیک ← انحصار دودویی`,`فایل ISO ← درایو مجازی ← رایانه‌های غول‌پیکر ← حذف کپی‌رایت ← تولید اوبونتو`,`تولید گوشی هوشمند ← پیدایش UNIX ← حذف کد دودویی ← ساخت ابررایانه‌های ساختمانی`,0,`آشفتگی در ترتیب علی-معلولی تاریخچه`,`سیر صحیح از سخت‌افزار غول‌پیکر و پیشرفت الکترونیک به گسترش نرم‌افزار، سپس محدودیت کپی‌رایت و تولد متن‌باز است.`],
+
+      // --- TOPIC 2: opensource (9 questions) ---
+      [`opensource`,`مفهومی`,`تمایز مفهومی`,`تفاوت اصلی میان یک نرم‌افزار «رایگان (Freeware)» با یک نرم‌افزار «متن‌باز (Open Source)» چیست؟`,`در متن‌باز کد منبع برای مطالعه، تغییر و اشتراک آزاد است؛ اما برنامه رایگان ممکن است کد منبع بسته داشته باشد|نرم‌افزار متن‌باز حتماً پولی است و رایگان نیست|برنامه رایگان همیشه زیرمجموعه پروژه گنو است|فایل دودویی فقط در نرم‌افزار متن‌باز وجود دارد`,0,`یکی فرض کردن رایگان و متن‌باز`,`هدف جنبش متن‌باز اشتراک‌گذاری کدها و ابزارهای توسعه است، نه صرفاً رایگان بودن فایل اجرایی.`],
+      [`opensource`,`تحلیلی`,`تاریخی`,`اگر پروژه گنو (GNU) موفق به ساخت کامپایلر GCC نمی‌شد، توسعه‌دهندگان متن‌باز با چه چالشی درگیر می‌ماندند؟`,`وابستگی به کامپایلرهای انحصاری و درگیری با مشکلات حقوقی کپی‌رایت هنگام ترجمه کدهای C|ناتوانی در استفاده از دیسک‌های CD/DVD فیزیکی|عدم امکان طراحی لوگو برای توزیع‌های لینوکس|نبودن گوشی‌های هوشمند برای اجرای اوبونتو`,0,`کم‌اهمیت دانستن نقش کامپایلر در آزادی نرم‌افزار`,`پیش از GCC توسعه‌دهندگان ناچار به استفاده از کامپایلرهای انحصاری با مشکلات حقوقی بودند.`],
+      [`opensource`,`کاربردی`,`دادگاه مفهومی`,`برنامه‌نویسی ادعا می‌کند: «من نرم‌افزارم را با پسوند .exe منتشر کردم و دانلودش رایگان است، پس به جنبش متن‌باز پیوسته‌ام.» حکم صحیح چیست؟`,`ادعا رد است؛ تا زمانی که کد منبع منتشر نشود و حق تغییر ندهید، نرم‌افزار متن‌باز محسوب نمی‌شود|ادعا درست است چون دانلود آن هزینه‌ای ندارد|ادعا درست است چون فایل .exe کد منبع است|ادعا درست است چون برای ویندوز نوشته شده است`,0,`اشتباه گرفتن فایل دودویی رایگان با متن‌باز`,`انتشار نسخه اجرایی دودویی بدون کد منبع، حتی به صورت رایگان، متن‌باز نیست.`],
+      [`opensource`,`مفهومی`,`رابطه ساختاری`,`رابطه میان جنبش متن‌باز و پروژه بزرگ‌تر گنو (GNU) در کتاب چگونه توصیف شده است؟`,`جنبش متن‌باز بعدها زیرمجموعه پروژه بزرگ‌تر گنو (GNU) قرار گرفت|پروژه گنو توسط مایکروسافت برای بستن کدهای C ساخته شد|جنبش متن‌باز پس از سال ۲۰۲۰ پروژه گنو را منحل کرد|گنو نام یکی از توزیع‌های تجاری رد هت بود`,0,`ندانستن جایگاه پروژه GNU`,`طبق متن کتاب، جنبش اشتراک‌گذاری کدها بعدها زیرمجموعه پروژه بزرگ‌تر گنو (GNU) قرار گرفت.`],
+      [`opensource`,`پیشرفته`,`تحلیل فنی`,`کامپایلر GCC برای کدام زبان برنامه‌نویسی ساخته شد و چرا نام آن نقطة عطف شد؟`,`برای زبان C؛ چون وابستگی ابزارسازی متن‌باز به کامپایلرهای انحصاری را از بین برد|برای زبان HTML؛ چون وب‌سایت distrowatch را ساخت|برای زبان پایتون؛ چون جایگزین پوسته گنوم شد|برای زبان ماشین؛ چون کدهای دودویی را به کاغذ چاپ می‌کرد`,0,`اشتباه گرفتن زبان هدف GCC`,`ساخت کامپایلر GCC برای زبان C وابستگی به کامپایلرهای انحصاری را قطع کرد و نقطه عطف تاریخ متن‌باز شد.`],
+      [`opensource`,`کاربردی`,`تحلیل سناریو`,`توسعه‌دهنده‌ای قصد دارد کد یک ابزار امنیتی لینوکس را ویرایش و باگ آن را برطرف کند. کدام شرط برای این کار ضروری است؟`,`متن‌باز بودن ابزار (دسترسی به کد منبع) و وجود ابزار توسعه آزاد مانند GCC|تبدیل فایل اجرایی به فرمت .nrg|استفاده از درایو مجازی Daemon Tools|خرید مجوز انحصاری برای جلوگیری از کپی‌شدن`,0,`نشناختن پیش‌نیازهای توسعه متن‌باز`,`اصلاح و توسعه مجدد برنامه فقط با دسترسی به کد منبع و ابزارهای توسعه آزاد ممکن است.`],
+      [`opensource`,`تحلیلی`,`مفهومی`,`چرا شرکت‌های انحصاری ترجیح می‌دادند به جای کد منبع فقط نسخه «اجرایی (دودویی)» منتشر کنند؟`,`برای جلوگیری از کپی‌شدن و پنهان ماندن روش ساخت برنامه|چون کد منبع روی هارد دیسک ذخیره نمی‌شود|زیرا فایل دودویی حجمی بسیار بیشتر از ۵ مگابایت دارد|چون کامپایلر GCC فقط فایل دودویی می‌پذیرفت`,0,`درک نکردن انگیزه انتشار دودویی`,`هدف شرکت‌ها از انتشار صرفاً دودویی، جلوگیری از کپی‌شدن و حفظ انحصار بود.`],
+      [`opensource`,`پیشرفته`,`مطالعه موردی`,`اگر جامعه‌ای ابزارهای GNU (از جمله GCC) را داشت ولی هنوز هسته سیستم‌عامل نداشت، چه کمبودی وجود داشت؟`,`ابزارهای پایه و کامپایلر آماده بودند اما به یک هسته (Kernel) متن‌باز برای مدیریت سخت‌افزار و تکمیل سیستم‌عامل نیاز بود|کامپایلر GCC خودش بدون هسته به عنوان سیستم‌عامل روی فلش اجرا می‌شد|پوسته گنوم جایگزین سخت‌افزار می‌شد|کافی بود یک فایل .iso خالی بسازند`,0,`خلط ابزارهای GNU با هسته سیستم‌عامل`,`پروژه GNU ابزارها و کامپایلرهای ضروری را ساخت، اما برای سیستم‌عامل کامل به هسته (مانند هسته لینوکس) نیاز بود.`],
+      [`opensource`,`مفهومی`,`تشخیص خطا`,`کدام گزینه درباره «کپی‌رایت» و «کد منبع» در تاریخچه نرم‌افزار صحیح است؟`,`محدودیت‌های کپی‌رایت و نبود کد منبع مانع نوآوری شده بود و جنبش متن‌باز برای رفع این موانع شکل گرفت|کپی‌رایت به معنای اجبار همه شرکت‌ها به انتشار کد منبع بود|کد منبع همان فایل نهایی دودویی بدون قابلیت تغییر است|جنبش متن‌باز برای ایجاد انحصار جدید روی زبان C تأسیس شد`,0,`وارونه فهمیدن نقش کپی‌رایت بسته`,`انحصار کپی‌رایت و دسترسی نداشتن به کد منبع مانع نوآوری بود که متن‌باز به آن پاسخ داد.`],
+
+      // --- TOPIC 3: linux_history (9 questions) ---
+      [`linux_history`,`مفهومی`,`تبارشناسی`,`کدام ترتیب تاریخی و الهامی در پیدایش هسته لینوکس دقیق است؟`,`سخت‌گیری UNIX ← طراحی MINIX توسط اندرو تننباوم ← الهام‌گیری لینوس توروالدز و توسعه هسته Linux`,`طراحی MINIX توسط لینوس توروالدز ← ساخت UNIX ← فروش هسته به تننباوم`,`انتشار اوبونتو ← طراحی MINIX ← پیدایش UNIX ← ساخت GCC`,`طراحی هسته Linux ← الهام‌گیری تننباوم برای ساخت UNIX ← شکل‌گیری مینیکس`,0,`جابه‌جایی پدیدآورندگان UNIX و MINIX و Linux`,`محدودیت‌های UNIX باعث ساخت MINIX آموزشی توسط تننباوم شد و لینوس با الهام از آن هسته لینوکس را توسعه داد.`],
+      [`linux_history`,`تحلیلی`,`نقش افراد`,`چرا سیستم‌عامل آموزشی MINIX که توسط اندرو تننباوم طراحی شد، به شکل غیرمستقیم جرقه انقلاب لینوکس شد؟`,`چون لینوس توروالدز با الهام از MINIX هسته لینوکس را ساخت و به جای محدودیت‌های گذشته، آن را متن‌باز منتشر کرد|چون تننباوم لینوکس را به صورت رایگان روی ویندوز نصب کرد|زیرا MINIX اولین توزیع بر پایه دبیان بود|چون MINIX فقط برای تلویزیون‌های هوشمند سامسونگ بود`,0,`درک نکردن نقش واسط MINIX`,`محدودیت تغییر و توزیع UNIX سبب پیدایش MINIX آموزشی شد و این الهام‌بخش لینوس توروالدز برای ساخت هسته متن‌باز لینوکس بود.`],
+      [`linux_history`,`کاربردی`,`تحلیل اکوسیستم`,`پس از انتشار متن‌باز هسته لینوکس توسط لینوس توروالدز، چگونه هزاران توزیع مختلف شکل گرفت؟`,`توسعه‌دهندگان جهان توزیع‌های شخصی‌سازی‌شده ساختند و جوامع مجازی با همکاری یکدیگر باگ‌ها را رفع و قابلیت افزودند|لینوس توروالدز به تنهایی هزار توزیع برای بازی و امنیت ساخت|شرکت‌های انحصاری کدهای آن را دودویی و بسته کردند|فقط سه توزیع بدون هیچ تغییری از سال ۱۹۹۱ باقی ماندند`,0,`نادیده گرفتن نقش جوامع مجازی متن‌باز`,`جوامع مجازی حول توزیع‌ها با رفع باگ و افزودن قابلیت‌های جدید باعث رشد و تنوع هزاران توزیع شدند.`],
+      [`linux_history`,`مفهومی`,`ابزار مرجع`,`چرا وب‌سایت <bdi dir="ltr">distrowatch.com</bdi> در اکوسیستم لینوکس اهمیت تاریخی دارد؟`,`یکی از قدیمی‌ترین سایت‌ها برای نگهداری اطلاعات نسخه‌ها، ویژگی‌ها و اسکرین‌شات توزیع‌های مختلف لینوکس است|تنها مرجع دانلود فایل‌های .exe ویندوز است|مرجع رسمی ساخت درایوهای مجازی جایگزین Daemon Tools است|سایت سازنده پردازنده‌های amd64 است`,0,`نشناسایی کارکرد DistroWatch`,`به دلیل تنوع زیاد لینوکس‌ها، سایت‌هایی مانند distrowatch اطلاعات و اسکرین‌شات توزیع‌ها را نگهداری می‌کنند.`],
+      [`linux_history`,`تحلیلی`,`درست/نادرست`,`«لینوکس یک سیستم‌عامل تک‌نسخه‌ای و بسته است که هر سال فقط توسط یک شرکت به‌روزرسانی می‌شود.» چرا این جمله غلط است؟`,`زیرا هزاران توزیع با اهداف مختلف (آموزش، بازی، برنامه‌نویسی، امنیت) دارد و هر کدام با لوگوی خاص و همکاری جوامع به طور مداوم به‌روزرسانی می‌شود|چون لینوکس اصلاً به‌روزرسانی نمی‌شود|چون فقط یک توزیع به نام رد هت در دنیا وجود دارد|زیرا کد هسته آن هرگز منتشر نشده است`,0,`تصور تک‌نسخه‌ای بودن لینوکس`,`اکوسیستم لینوکس پویاست و هزاران توزیع با اهداف و لوگوهای مختلف بر پایه همکاری جهانی دارد.`],
+      [`linux_history`,`کاربردی`,`تحقیق کلاسی`,`هنرجویی می‌خواهد قبل از نصب یک توزیع جدید، اسکرین‌شات محیط کاربری و مشخصات نسخه‌های آن را بررسی کند و گزارش بدهد. کتاب چه مسیری را پیشنهاد می‌کند؟`,`مراجعه به سایت distrowatch.com و بررسی بخش‌ها و اسکرین‌شات‌های توزیع مورد نظر|تبدیل فایل .bin به .apk|نصب همزمان همه ۱۰۰۰ توزیع روی هارد|استفاده از کامپایلر GCC برای کشیدن اسکرین‌شات`,0,`بی‌توجهی به راهنمای تحقیق کتاب`,`کتاب مستقیماً مراجعه به distrowatch.com برای بررسی بخش‌ها و استفاده از اسکرین‌شات توزیع‌ها را پیشنهاد می‌کند.`],
+      [`linux_history`,`پیشرفته`,`تفسیر سیستم‌عامل`,`چرا توزیع‌هایی که جامعه کاربری فعالتری داشتند، محبوبیت بیشتری در تاریخ لینوکس یافتند؟`,`زیرا همکاری فعال کاربران باعث رفع سریع‌تر باگ‌ها، افزودن قابلیت‌های جدید و به‌روزرسانی مداوم توزیع می‌شد|چون به کاربران سکه طلا هدیه می‌دادند|چون با قیمت‌های نجومی فروخته می‌شدند|زیرا دسترسی به کد منبع را مسدود می‌کردند`,0,`درک پویایی جامعه متن‌باز`,`در مدل متن‌باز، جامعه فعال‌تر مساوی با رفع سریع‌تر خطاها، نوآوری بیشتر و محبوبیت بالاتر است.`],
+      [`linux_history`,`مفهومی`,`مقایسه`,`کدام سیستم‌عامل سیاست‌های سخت‌گیرانه‌ای برای تغییر و توزیع داشت که جرقه‌ای برای طراحی MINIX شد؟`,`UNIX|Ubuntu|Linux Mint|Android`,0,`فراموشی نام UNIX در زنجیره`,`UNIX سیاست‌های سخت‌گیرانه‌ای اعمال کرد که تننباوم را به ساخت سیستم‌عامل آموزشی MINIX واداشت.`],
+      [`linux_history`,`تحلیلی`,`نقد گزاره`,`برخی افراد تصور می‌کردند «رد هت تنها نسخه لینوکس است». این باور غلط ناشی از چه چیزی بود و واقعیت چیست؟`,`در بازار ایران رد هت به‌عنوان اولین لینوکس مشهور شد، اما لینوکس هزاران توزیع بر پایه چند توزیع قدیمی‌تر دارد|رد هت اصلاً لینوکس نیست|همه لینوکس‌ها توسط یک شرکت ایرانی ساخته شده‌اند|فقط در ایران لینوکس وجود دارد`,0,`تعمدی دیدن یک برند به جای کل اکوسیستم`,`شهرت اولیه رد هت در ایران باعث این تصور غلط شد، در حالی که لینوکس اکوسیستمی با هزاران توزیع است.`],
+
+      // --- TOPIC 4: distros (11 questions) ---
+      [`distros`,`مفهومی`,`سلسله‌مراتب توزیع`,`چرا دبیان (Debian) به «سیستم‌عامل جهانی» معروف است و برای آموزش مبتدیان پیشنهاد می‌شود؟`,`به دلیل پایداری بالا، سازگاری با سخت‌افزارهای متنوع، کتابخانه گسترده نرم‌افزاری و پایه‌بودن برای توزیع‌های دیگر|چون فقط روی رایانه‌های اپل اجرا می‌شود|زیرا حجم آن همیشه ۵ مگابایت است|چون شبیه ویندوز طراحی شده تا خط فرمان نداشته باشد`,0,`فراموشی دلیل معرفی دبیان در کتاب`,`سازگاری بالا، کتابخانه نرم‌افزاری گسترده، تطبیق‌پذیری و پایه‌بودن برای یادگیری سایر توزیع‌ها دلیل این نام‌گذاری است.`],
+      [`distros`,`کاربردی`,`انتخاب توزیع`,`کاربری سال‌ها با ویندوز کار کرده و اکنون دنبال لینوکسی برای رایانه شخصی خانگی با محیط بسیار آشنا برای کاربران ویندوزی است. کدام توزیع مناسب‌تر است؟`,`Linux Mint (مینت)|Arch Linux (آرک)|Alpine Linux (آلپاین)|Kali Linux (کالی)`,0,`پیشنهاد توزیع تخصصی مثل آرک به کاربر مهاجر از ویندوز`,`Linux Mint بر پایه اوبونتو طراحی شده و محیط کاربری بسیار آشنا برای کاربران ویندوزی و مناسب رایانه شخصی دارد.`],
+      [`distros`,`کاربردی`,`نسخه‌های اوبونتو`,`یک مدرسه برای کامپیوترهای کلاس آموزش، یک استودیو برای طراحی گرافیک و یک تیم برای برنامه‌نویسی می‌خواهند از خانواده اوبونتو استفاده کنند. انتخاب صحیح به ترتیب کدام است؟`,`Edubuntu، Ubuntu Studio، GoBuntu|Kali، Alpine، CentOS|Mint، Red Hat 9، Arch|Debian، Fedora، Raspbian`,0,`نشناختن شاخه‌های تخصصی اوبونتو`,`طبق جدول ۱ کتاب: Edubuntu برای آموزش، Ubuntu Studio برای طراحی و گرافیک، GoBuntu برای برنامه‌نویسی.`],
+      [`distros`,`تحلیلی`,`انشعاب توزیع`,`پس از تغییر رویه رد هت (Red Hat) از نسخه ۹، کدام توزیع‌ها از آن منشعب شدند؟`,`CentOS و Fedora Core|Ubuntu و Linux Mint|Debian و Alpine|Arch و Kali`,0,`خلط شاخه‌های رد هت با شاخه‌های دبیان`,`رد هت از نسخه ۹ به توزیع‌هایی از جمله CentOS و Fedora Core تقسیم شد.`],
+      [`distros`,`پیشرفته`,`تطبیق سناریو`,`کاربر حرفه‌ای می‌خواهد تمام بخش‌های سیستم‌عامل را از صفر به‌صورت دستی و با دقت بالا نصب و پیکربندی کند. کدام توزیع برای او ساخته شده است؟`,`Arch Linux (آرک)|Linux Mint (مینت)|Ubuntu (اوبونتو)|Edubuntu`,0,`توصیه توزیع خانگی به کاربر پیشرفته نصب دستی`,`مطابق جدول ۱، Arch نسخه بسیار پایدار و مناسب کاربران بسیار پیشرفته است که می‌خواهند همه بخش‌ها را دستی نصب کنند.`],
+      [`distros`,`کاربردی`,`فناوری‌های روزمره`,`کدام فهرست زیر نشان می‌دهد بسیاری از کاربران ناخودآگاه پیش از این از لینوکس استفاده کرده‌اند؟`,`اندروید (Android)، WebOS تلویزیون‌های LG، تایزن (Tizen) تلویزیون‌های سامسونگ و Raspbian|ویندوز ۱۱، macOS و DOS|فقط کامپیوترهای قدیمی اندازه ساختمان|تنها نرم‌افزار Daemon Tools`,0,`محدود دیدن لینوکس به دسکتاپ PC`,`طبق نکته کتاب، Android، WebOS، Tizen و Raspbian همگی بر پایه لینوکس ساخته شده‌اند.`],
+      [`distros`,`تحلیلی`,`مقایسه دبیان و اوبونتو`,`اگر دوستی بپرسد «تفاوت اصلی Debian و Ubuntu چیست؟»، دقیق‌ترین پاسخ بر اساس جدول ۱ کتاب کدام است؟`,`اوبونتو بر پایه دبیان است اما کاربرپسندتر بوده و درایورهای متنوعی برای رایانه‌های خانگی دارد؛ در حالی که کار با دبیان تخصصی‌تر است|دبیان بر پایه اوبونتو ساخته شده است|اوبونتو فقط ۵ مگابایت حجم دارد|دبیان هیچ رابط گرافیکی ندارد`,0,`وارونه کردن رابطه دبیان و اوبونتو`,`اوبونتو «دبیان بسیار کاربرپسند» با درایورهای مناسب رایانه خانگی است، اما خود دبیان تخصصی‌تر و پایه توزیع‌های دیگر است.`],
+      [`distros`,`پیشرفته`,`انتخاب مهندسی`,`برای راه‌اندازی یک ابزار شبکه‌ای محدود که به حجم فوق‌العاده کم (حتی در حد ۵ مگابایت) و امنیت بالا نیاز دارد، کدام توزیع بهترین گزینه است؟`,`Alpine (آلپاین)|Ubuntu Studio|Linux Mint|Fedora Core`,0,`انتخاب توزیع دسکتاپ سنگین برای سیستم نهفته/سبک`,`آلپاین نسخه بسیار سبک و کوچک با امنیت خوب برای یک کار خاص است که حجم یک نسخه آن می‌تواند ۵ مگابایت باشد.`],
+      [`distros`,`مفهومی`,`انتخاب توزیع`,`چرا برای آزمون نفوذ و تست امنیت شبکه معمولاً توزیع Kali Linux به جای Linux Mint انتخاب می‌شود؟`,`چون توزیع‌ها برای اهداف خاصی طراحی شده‌اند؛ Kali برای تست امنیت و Mint برای استفاده روزمره بهینه شده است|زیرا Mint اصلاً هسته لینوکس ندارد|چون Kali بدون هسته کار می‌کند|زیرا Mint فقط روی تلویزیون سامسونگ نصب می‌شود`,0,`نادیده گرفتن هدف طراحی توزیع‌ها`,`کتاب دقیقاً مثال می‌زند: Kali Linux برای تست امنیت و Linux Mint برای استفاده روزمره مناسب است.`],
+      [`distros`,`تحلیلی`,`نتیجه‌گیری`,`توزیع‌ها چگونه به «تنوع بسیار زیاد» امروزی رسیدند با اینکه اکثرشان ریشه مشترک دارند؟`,`اکثر توزیع‌های امروزی بر پایه چند توزیع قدیمی‌تر (مانند دبیان، رد هت، آرک) با سفارشی‌سازی پوسته و ابزارها ساخته شده‌اند|هر روز یک هسته کاملاً بی‌ربط به لینوکس نوشته می‌شود|شرکت‌ها با فایل‌های .exe توزیع جدید می‌سازند|توزیع‌ها بر پایه ویندوز ساخته می‌شوند`,0,`ندیدن ستون فقرات توزیع‌های مادر`,`اکثر توزیع‌های زیاد امروزی بر پایه چند توزیع قدیمی‌تر و باسابقه ساخته شده‌اند.`],
+      [`distros`,`مفهومی`,`ویژگی دبیان`,`کدام یک از موارد زیر از معایب دبیان (Debian) برای کاربران عادی خانگی در کتاب برشمرده شده است؟`,`تخصصی‌تر بودن کار با آن که ممکن است برای کاربران معمولی خانگی کمتر جذاب باشد|نداشتن پایداری بالا|نداشتن هیچ رابط گرافیکی|عدم سازگاری با سخت‌افزارهای متنوع`,0,`تعمیم نادرست سختی به نداشتن گرافیک`,`دبیان رابط‌های گرافیکی متعددی دارد و بسیار پایدار است، اما تخصصی‌تر بودن کار با آن برای کاربر معمولی خانگی کمتر جذاب است.`],
+
+      // --- TOPIC 5: kernel_shell (9 questions) ---
+      [`kernel_shell`,`مفهومی`,`معماری سیستم‌عامل`,`دو بخش اصلی هر سیستم‌عامل به صورت ساده و کلی کدام‌ها هستند؟`,`هسته (Kernel) و رابط کاربری یا پوسته (UI / Shell)|فایل دودویی و دیسک نوری|کامپایلر GCC و نرم‌افزار UltraISO|مرورگر وب و درایو مجازی`,0,`خلط بخش‌های سیستم‌عامل با نرم‌افزارهای جانبی`,`هر سیستم‌عامل به صورت کلی دو بخش دارد: هسته (Kernel) و رابط کاربری یا پوسته (UI/Shell).`],
+      [`kernel_shell`,`تحلیلی`,`جریان داده`,`وقتی کاربر با ماوس روی آیکون یک برنامه کلیک می‌کند، کدام توالی در پشت صحنه رخ می‌دهد؟`,`رابط کاربری (پوسته) کلیک را گرفته و فرمان را به هسته می‌فرستد ← هسته اجرا کرده و نتیجه را به پوسته برمی‌گرداند ← پوسته به کاربر نمایش می‌دهد|هسته مستقیم ماوس را بدون پوسته تحلیل می‌کند و نمایش می‌دهد|پوسته خودش بدون نیاز به هسته سخت‌افزار را کنترل می‌کند|فایل دودویی به کد منبع تبدیل می‌شود`,0,`نادیده گرفتن نقش واسط پوسته`,`کاربر با رابط کاربری (پوسته) کار می‌کند؛ پوسته فرمان را به هسته می‌دهد و نتیجه برگشتی از هسته را نمایش می‌دهد.`],
+      [`kernel_shell`,`کاربردی`,`تحلیل معماری`,`اگر دبیان، اوبونتو و فدورا ظاهر دسکتاپ و ابزارهای متفاوتی دارند، آیا به این معناست که هسته لینوکس در هر یک چیز دیگری است؟`,`خیر؛ همه لینوکس‌ها هسته یکسانی دارند و تفاوتشان در پوسته ظاهری، ابزارها و تنظیمات سفارشی است|بله؛ هر توزیع هسته اختصاصی بی‌ربط به توروالدز دارد|بله؛ فقط دبیان دارای هسته است و اوبونتو صرفاً پوسته است|خیر؛ هر سه پوسته یکسانی دارند و هسته متفاوت است`,0,`تله ظاهر متفاوت = هسته متفاوت`,`همه توزیع‌های لینوکس هسته یکسانی دارند و تفاوت در پوسته ظاهری، ابزارها و تنظیمات سفارشی است.`],
+      [`kernel_shell`,`مفهومی`,`واژه‌شناسی`,`در ادبیات سیستم‌عامل لینوکس (شکل ۲ کتاب)، به «رابط کاربری (UI)» چه نام دیگری گفته می‌شود؟`,`پوسته (Shell)|فایل ایزو (ISO)|کامپایلر (Compiler)|ایمیج دودویی`,0,`نشناختن مترادف پوسته و رابط کاربری`,`کتاب تصریح می‌کند که به رابط کاربری، «پوسته» هم گفته می‌شود.`],
+      [`kernel_shell`,`تحلیلی`,`تله مفهومی`,`هنرجویی تصور می‌کند اگر پوسته گرافیکی (مثل Gnome) را تغییر دهد، هسته سیستم‌عامل او نیز به کلی عوض می‌شود. چرا این تصور نادرست است؟`,`زیرا پوسته لایه تعامل با کاربر است و بدون تغییر اصل هسته (Kernel) می‌توان رابط کاربری دیگری روی همان هسته داشت|زیرا Gnome نام سخت‌افزار پردازنده است|چون هسته فقط در نسخه Live وجود دارد|زیرا پوسته فقط روی سیستم‌عامل اندروید است`,0,`یکی فرض کردن پوسته با هسته`,`توزیع‌ها با پوسته‌های مختلف (حتی در یک توزیع مثل دبیان با رابط‌های گرافیکی متعدد) روی همان هسته مشترک لینوکس کار می‌کنند.`],
+      [`kernel_shell`,`پیشرفته`,`سناریوی عیب‌یابی`,`در سیستمی، هسته لینوکس سالم است و دستورات سخت‌افزاری را اجرا می‌کند اما صفحه نمایش گرافیکی برای تعامل با ماوس بالا نمی‌آید. مشکل در کدام لایه محتمل‌تر است؟`,`لایه رابط کاربری / پوسته (UI / Shell)|لایه سخت‌افزار cd writer|فرمت نام فایل در سایت distrowatch|تبدیل فایل .nrg به .bin`,0,`عدم تفکیک لایه هسته و لایه پوسته`,`اجرای فرمان‌ها وظیفه هسته است و نمایش تعاملی با ماوس/صفحه‌کلید بر عهده رابط کاربری (پوسته) است.`],
+      [`kernel_shell`,`کاربردی`,`مقایسه`,`کاربرد «اصل کد برنامه برای انجام کارها و فرمان‌ها» در تعریف کدام بخش سیستم‌عامل آمده است؟`,`هسته (Kernel)|پوسته (Shell)|درایو مجازی|فایل ایزو`,0,`جابه‌جایی تعریف Kernel و UI`,`اصل کد برنامه برای انجام کارها و فرمان‌ها، «هسته (Kernel)» نام دارد.`],
+      [`kernel_shell`,`مفهومی`,`طبقه‌بندی`,`کدام مورد مثال درستی از لایه «رابط کاربری (پوسته)» در نام فایل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi> است؟`,`gnome|amd64|12.9.0|iso`,0,`تشخیص ندادن گنوم به عنوان پوسته`,`در بخش پایانی نام فایل، gnome نسخه پوسته نصب‌شده در ایزو را نشان می‌دهد.`],
+      [`kernel_shell`,`پیشرفته`,`تحلیل طراحی`,`چرا دبیان در جدول ۱ دارای «رابط‌های گرافیکی متعدد» معرفی شده است؟`,`چون هسته واحد می‌تواند با پوسته‌ها/رابط‌های گرافیکی گوناگون (متناسب با سلیقه یا سخت‌افزار کاربر) همراه شود|چون دبیان هسته ندارد و فقط مجموعه چند تصویر است|چون هر بار فایل را دانلود کنید به ویندوز تبدیل می‌شود|زیرا هر رابط گرافیکی یک سایت اینترنتی جداگانه است`,0,`نشناختن انعطاف پوسته روی هسته`,`به دلیل جدایی هسته از پوسته، دبیان می‌تواند با رابط‌های گرافیکی متعدد ارائه شود.`],
+
+      // --- TOPIC 6: executables (9 questions) ---
+      [`executables`,`مفهومی`,`تشخیص پسوند`,`پسوند فایل‌های اجرایی در سیستم‌عامل Red Hat و Debian به ترتیب کدام است؟`,`<bdi dir="ltr">.rpm</bdi> و <bdi dir="ltr">.deb</bdi>|<bdi dir="ltr">.deb</bdi> و <bdi dir="ltr">.rpm</bdi>|<bdi dir="ltr">.exe</bdi> و <bdi dir="ltr">.pkg</bdi>|<bdi dir="ltr">.apk</bdi> و <bdi dir="ltr">.dmg</bdi>`,0,`جابه‌جا کردن بسته‌های rpm و deb`,`در جدول ۲ کتاب: Red Hat از .rpm و Debian از .deb استفاده می‌کند.`],
+      [`executables`,`کاربردی`,`سناریوی ناسازگاری`,`کاربری فایل نصب یک ابزار با پسوند <bdi dir="ltr">.apk</bdi> را برای نصب روی رایانه با سیستم‌عامل macOS دانلود کرده است. مشکل چیست و چه باید بکند؟`,`فایل .apk مخصوص Android است؛ برای macOS باید بسته <bdi dir="ltr">.dmg</bdi> یا <bdi dir="ltr">.pkg</bdi> ویژه آن سیستم‌عامل را تهیه کند|فایل .apk روی مک بدون هیچ مشکلی بومی نصب می‌شود|باید آن را به .rpm تغییر نام دهد|باید با UltraISO آن را روی CD رایت کند`,0,`نادیده گرفتن ناهمخوانی فرمت دودویی`,`هر سیستم‌عامل فرمت اجرایی خاص خود را دارد؛ .apk برای اندروید و .dmg/.pkg برای مک است.`],
+      [`executables`,`تحلیلی`,`مقایسه لینوکسی`,`چرا فایل نصب <bdi dir="ltr">.rpm</bdi> که برای Red Hat یا Fedora آماده شده، مستقیماً روی Debian نصب نمی‌شود با اینکه هر دو لینوکس‌اند؟`,`چون با وجود هسته مشترک، هر خانواده توزیع قالب بسته اجرایی خاص خودش را دارد (دبیان .deb و ردهت .rpm)|چون ردهت اصلاً سیستم‌عامل نیست|چون فایل .rpm فقط در سیستم‌عامل ویندوز اجرا می‌شود|زیرا دبیان فقط فایل .exe قبول می‌کند`,0,`تصور یکسان بودن پسوند اجرایی در همه توزیع‌های لینوکس`,`توزیع‌های مختلف لینوکس قالب بسته‌های اجرایی متفاوتی دارند (.deb، .rpm، .pkg).`],
+      [`executables`,`پیشرفته`,`تله پسوند مشترک`,`پسوند <bdi dir="ltr">.pkg</bdi> در جدول ۲ کتاب درسی برای کدام دو سیستم‌عامل کاملاً متفاوت آمده است؟`,`macOS و Arch Linux|Windows و Android|Debian و Red Hat|Ubuntu و Mint`,0,`غفلت از اشتراک ظاهری پسوند .pkg`,`در جدول ۲، هم macOS (.dmg, .pkg) و هم Arch Linux (.pkg) از این پسوند نام برده‌اند؛ پس هم‌نامی پسوند به معنای اجرای متقابل نیست.`],
+      [`executables`,`مفهومی`,`شبیه‌سازها`,`آیا وجود شبیه‌سازها باعث می‌شود فایل‌های اجرایی ویندوز همیشه و بدون نقص روی لینوکس اجرا شوند؟`,`خیر؛ شبیه‌سازها فقط در موارد خاص و تا حدی این کار را می‌کنند، اما به طور کلی فایل اجرایی هر سیستم‌عامل روی خودش درست کار می‌کند|بله؛ همه فایل‌های .exe با سرعت بیشتر روی لینوکس اجرا می‌شوند|بله؛ ویندوز و لینوکس قالب دودویی یکسانی دارند|خیر؛ هیچ شبیه‌سازی در دنیا وجود ندارد`,0,`مبالغه در توانایی شبیه‌سازها`,`طبق کتاب، شبیه‌سازها در موارد خاصی تا حدی اجرا می‌کنند اما به طور کلی هر فایل اجرایی روی سیستم‌عامل خودش درست کار می‌کند.`],
+      [`executables`,`تحلیلی`,`مزیت متن‌باز در اجرای برنامه`,`چرا کاربران لینوکس با وجود ناسازگاری فایل‌های <bdi dir="ltr">.exe</bdi> و <bdi dir="ltr">.dmg</bdi>، معمولاً به نسخه‌های لینوکسی برنامه‌های محبوب متن‌باز دسترسی دارند؟`,`چون به دلیل متن‌باز بودن این برنامه‌ها، معمولاً نسخه بومی آن‌ها برای سیستم‌عامل‌های مختلف کامپایل و در دسترس است|زیرا برنامه‌های متن‌باز بدون نیاز به سیستم‌عامل اجرا می‌شوند|چون ویندوز همه کدهایش را در گنو منتشر کرده است|چون فایل .exe به طور خودکار در اینترنت به .deb تبدیل می‌شود`,0,`ندانستن دلیل وجود نسخه‌های چندسکویی متن‌باز`,`به دلیل شرایط متن‌باز، معمولاً نسخه هر برنامه متن‌باز برای سیستم‌عامل‌های مختلف در دسترس قرار می‌گیرد.`],
+      [`executables`,`کاربردی`,`تکمیل جدول`,`کدام جفت پسوند مربوط به سیستم‌عامل Windows در جدول ۲ کتاب است؟`,`<bdi dir="ltr">.exe</bdi> و <bdi dir="ltr">.msi</bdi>|<bdi dir="ltr">.dmg</bdi> و <bdi dir="ltr">.pkg</bdi>|<bdi dir="ltr">.deb</bdi> و <bdi dir="ltr">.rpm</bdi>|<bdi dir="ltr">.img</bdi> و <bdi dir="ltr">.iso</bdi>`,0,`خلط پسوند نصب ویندوز با فرمت ایمیج`,`طبق جدول ۲، پسوند فایل‌های اجرایی ویندوز .exe و .msi است.`],
+      [`executables`,`مفهومی`,`اصطلاح فنی`,`چرا در کتاب به فایل‌های اجرایی با پسوند اختصاصی، اصطلاحاً «فایل دودویی مخصوص خودش» گفته می‌شود؟`,`چون کد برنامه متناسب با ساختار و قوانین همان سیستم‌عامل به زبان ماشین (دودویی) ترجمه و قالب‌بندی شده است|چون حجم فایل حتماً ۲ مگابایت است|چون روی دو دیسک فیزیکی ذخیره می‌شوند|چون از دو حرف تشکیل شده‌اند`,0,`برداشت غلط از واژه دودویی (Binary)`,`هر سیستم‌عامل فرمت باینری (دودویی) خاص خود را برای شناسایی و بارگذاری برنامه‌ها دارد.`],
+      [`executables`,`پیشرفته`,`سناریو`,`مدیر مدرسه می‌خواهد نرم‌افزار متن‌باز آموزش ریاضی را هم روی تبلت Android، هم روی لپ‌تاپ Windows و هم روی سیستم Debian کارگاه نصب کند. کدام اقدام علمی‌ترین راه است؟`,`دریافت نسخه بومی هر سیستم‌عامل (.apk برای اندروید، .exe/.msi برای ویندوز و .deb برای دبیان) به جای کپی‌کردن یک فایل مشترک|کپی کردن فایل .exe روی تبلت اندروید و دبیان|رایت کردن فایل .apk با UltraISO برای ویندوز|تغییر نام فایل .msi به .deb در کارگاه`,0,`اصرار بر اجرای یک فایل واحد در سکوهای ناهمسان`,`باید نسخه اجرایی اختصاصی همان برنامه متن‌باز برای هر سیستم‌عامل تهیه شود.`],
+
+      // --- TOPIC 7: iso (9 questions) ---
+      [`iso`,`مفهومی`,`تاریخچه ایمیج`,`فایل Image در زمان گسترش دیسک‌های فشرده (CD/DVD) و اینترنت برای حل چه مشکلی ابداع شد؟`,`ارسال کپی دقیق محتوای دیسک از طریق اینترنت به جای حمل‌ونقل فیزیکی پرهزینه و زمان‌بر دیسک‌ها|کاهش حجم فیلم‌های سینمایی روی گوشی موبایل|جایگزینی برای پردازنده‌های ۶۴ بیتی|ساخت کامپایلر زبان C`,0,`نشناختن علت پیدایش Image دیسک`,`شرکت‌ها به جای پست کردن دیسک، فایل Image (کپی دقیق محتوای دیسک) را با اینترنت می‌فرستادند تا در مقصد رایت شود.`],
+      [`iso`,`تحلیلی`,`استانداردسازی`,`پیش از معرفی پسوند استاندارد <bdi dir="ltr">.iso</bdi>، کاربران خانگی در کار با فایل‌های Image مانند <bdi dir="ltr">.img</bdi>، <bdi dir="ltr">.nrg</bdi> و <bdi dir="ltr">.bin</bdi> چه مشکلی داشتند؟`,`هر فرمت متعلق به شرکت یا نرم‌افزار خاصی بود و همه ابزارها از آن پشتیبانی نمی‌کردند|این فرمت‌ها فقط روی اندروید باز می‌شدند|امکان رایت آن‌ها با دستگاه CD Writer وجود نداشت|به هیچ وجه با اینترنت قابل دانلود نبودند`,0,`فراموشی مشکل چندگانگی فرمت‌های Image`,`وجود فرمت‌های متنوع مثل .img، .nrg و .bin نیاز به نرم‌افزارهای خاص داشت تا اینکه .iso استانداردی جهانی شد.`],
+      [`iso`,`کاربردی`,`مفهوم درایو مجازی`,`اگر لپ‌تاپ شما درایو نوری (CD/DVD) و دستگاه Writer ندارد اما فایل ISO یک نرم‌افزار آموزشی را دارید، چگونه بدون دیسک فیزیکی آن را اجرا می‌کنید؟`,`با استفاده از نرم‌افزارهای شبیه‌ساز درایو مجازی مانند Daemon Tools|با تغییر پسوند .iso به .exe|با باز کردن فایل در ویرایشگر متن و چاپ کدها|فقط با خرید یک ابررایانه`,0,`ندانستن کاربرد درایو مجازی`,`با نرم‌افزارهایی مثل Daemon Tools، درایو مجازی ساخته و فایل ISO را بدون نیاز به دیسک فیزیکی اجرا می‌کنیم.`],
+      [`iso`,`مفهومی`,`تعریف اصطلاح`,`در متون آموزشی لینوکس، عبارت «ISO لینوکس» دقیقاً به چه معناست؟`,`فایل ایمیج دیسک نصب یا اجرای زنده آن توزیع لینوکس|اسم مخفف سازمان سازنده لینوکس|نسخه موبایل سیستم‌عامل لینوکس|کد منبع خام کامپایلر GCC`,0,`تصور نادرست از معنای «ایزو لینوکس»`,`طبق نکته کتاب، ISO لینوکس اشاره به همان فایل ایمیج دیسک نصب یا اجرای آن لینوکس دارد.`],
+      [`iso`,`کاربردی`,`ابزارهای تخصصی`,`در کتاب درسی، ابزار <bdi dir="ltr">UltraISO</bdi> و سایت <bdi dir="ltr">alternativeto.net</bdi> در چه زمینه‌ای معرفی شده‌اند؟`,`کار با فایل‌های ایزو و یافتن نرم‌افزارهای جایگزین مشابه آن به همراه مقایسه مزایا و معایب|بررسی تاریخچه ابررایانه‌های قدیمی|دانلود پکیج‌های اندرویدی .apk|تست امنیت شبکه در کالی لینوکس`,0,`خلط سایت alternativeto با distrowatch`,`کتاب برای بررسی ابزارهای مشابه UltraISO سایت alternativeto.net و برای توزیع‌های لینوکس سایت distrowatch.com را معرفی کرده است.`],
+      [`iso`,`تحلیلی`,`خطای مفهومی`,`کاربری فایل <bdi dir="ltr">debian.iso</bdi> را کپی کرده و مثل یک فایل معمولی روی فلش می‌ریزد و انتظار دارد رایانه با آن بالا بیاید؛ اما نمی‌شود. چرا؟`,`زیرا ISO کپی دقیق ساختار یک دیسک قابل راه‌اندازی است و باید با روش مناسب رایت/ایجاد دیسک راه‌انداز منتقل شود، نه کپی ساده فایل|چون فایل ISO برای لینوکس نیست و مال ویندوز است|زیرا فلش‌مموری فقط فایل .img قبول می‌کند|چون باید اول فایل ISO را به .nrg تبدیل کند`,0,`پندار کپی ساده فایل ISO روی فلش برای بوت شدن`,`فایل ISO ایمیج دیسک است؛ کپی‌پیست ساده آن روی فلش آن را به رسانه راه‌انداز (Bootable) تبدیل نمی‌کند.`],
+      [`iso`,`پیشرفته`,`تحلیل اقتصادی`,`کدام دو فاکتور در ابداع «درایوهای مجازی» همزمان بهبود یافتند؟`,`حذف هزینه خرید دیسک فیزیکی/دستگاه Writer و دسترسی سریع‌تر و آسان‌تر به داده‌ها|افزایش وزن لپ‌تاپ و کندشدن سرعت خواندن|اجباری شدن کپی‌رایت بسته|تبدیل هسته لینوکس به ویندوز`,0,`ندیدن مزیت دوگانه درایو مجازی`,`درایوهای مجازی هم هزینه‌های سخت‌افزاری دیسک/رایتر را حذف کردند و هم دسترسی به داده‌ها را سریع‌تر و آسان‌تر ساختند.`],
+      [`iso`,`مفهومی`,`تشخیص فرمت`,`کدام گزینه جزو فرمت‌های قدیمی‌تر یا اختصاصی Image قبل از همه‌گیر شدن .iso بوده است؟`,`<bdi dir="ltr">.img</bdi>، <bdi dir="ltr">.nrg</bdi> و <bdi dir="ltr">.bin</bdi>|<bdi dir="ltr">.deb</bdi>، <bdi dir="ltr">.rpm</bdi> و <bdi dir="ltr">.apk</bdi>|<bdi dir="ltr">.exe</bdi>، <bdi dir="ltr">.msi</bdi> و <bdi dir="ltr">.pkg</bdi>|<bdi dir="ltr">.txt</bdi> و <bdi dir="ltr">.doc</bdi>`,0,`خلط فرمت‌های ایمیج با پسوندهای اجرایی`,`پیش از استاندارد .iso، شرکت‌ها از فرمت‌هایی مانند .img، .nrg و .bin استفاده می‌کردند.`],
+      [`iso`,`تحلیلی`,`مقایسه`,`تفاوت کاربردی <bdi dir="ltr">Daemon Tools</bdi> با دستگاه فیزیکی <bdi dir="ltr">CD Writer</bdi> چیست؟`,`CD Writer ایمیج را روی دیسک فیزیکی رایت می‌کند، اما Daemon Tools ایمیج را به صورت مجازی بدون دیسک فیزیکی شبیه‌سازی می‌کند|CD Writer درایو مجازی می‌سازد و Daemon Tools دیسک پلاستیکی تولید می‌کند|هر دو تنها برای نصب اندروید هستند|هیچ تفاوتی ندارند`,0,`تفاوت رایت فیزیکی و مانت مجازی`,`دستگاه Writer برای رایت روی دیسک فیزیکی است در حالی که شبیه‌ساز درایو مجازی نیاز به دیسک و Writer را حذف می‌کند.`],
+
+      // --- TOPIC 8: live_vs_install (9 questions) ---
+      [`live_vs_install`,`کاربردی`,`سناریوی خرابی سیستم`,`سیستم‌عامل ویندوز یک کاربر بالا نمی‌آید و فایل‌های مهم پروژه‌اش روی هارد دیسک باقی مانده‌اند. بهترین اقدام اولیه چیست؟`,`راه‌اندازی سیستم با نسخه زنده (Live) لینوکس از روی فلش/CD برای دسترسی بدون تغییر به هارد و نجات یا عیب‌یابی|فرمت فوری هارد دیسک|نصب سیستم‌عامل اندروید روی هارد|خاموش کردن دائم رایانه`,0,`ترس از از دست رفتن اطلاعات هارد هنگام استفاده از Live`,`نسخه Live بدون نصب و بدون تغییر اطلاعات هارد اصلی راه‌اندازی می‌شود و برای اشکال‌زدایی سیستم بالا نیامده عالی است.`],
+      [`live_vs_install`,`کاربردی`,`سناریوی ویروس`,`رایانه مشتری آلوده به ویروس شده و درون سیستم‌عامل خودش امکان پاکسازی دقیق نیست. چرا از نسخه Live استفاده می‌کنیم؟`,`تا سیستم را موقتاً با یک محیط پاک و مستقل از هارد آلوده راه‌اندازی و ویروس‌یابی کنیم|چون نسخه Live خودش ویروس‌ها را به عنوان برنامه نصب می‌کند|زیرا نسخه Live هارد را به طور کامل می‌سوزاند|تا فایل‌های .exe ویروس را سریع‌تر اجرا کنیم`,0,`تصور اجرای ابزار ویروس‌یابی فقط از داخل سیستم آلوده`,`اجرای موقت با نسخه Live امکان راه‌اندازی مستقل و ویروس‌یابی ایمن را فراهم می‌کند.`],
+      [`live_vs_install`,`تحلیلی`,`محدودیت فنی`,`چرا کتاب درسی تأکید می‌کند اجرای نسخه Live معمولاً از نسخه نصب‌شده روی هارد «کندتر» است؟`,`چون سرعت حافظه قابل حمل (فلش/CD) بسیار کمتر از هارد اصلی است و سیستم باید تقریباً کامل وارد RAM شود|چون نسخه Live هسته لینوکس ندارد|زیرا نسخه Live از پردازنده استفاده نمی‌کند|چون فایل ISO برای سیستم‌های قدیمی ساخته شده است`,0,`باور نادرست درباره سرعت بالای Live`,`با وجود حضور در RAM، خواندن اولیه و مداوم از فلش/CD کندتر از هارد است و اشغال RAM محدودیت ایجاد می‌کند.`],
+      [`live_vs_install`,`مفهومی`,`انتخاب آگاهانه`,`کاربری می‌خواهد ببیند آیا توزیع جدید لینوکس با کارت صدا و وای‌فای لپ‌تاپش سازگار است و از محیطش خوشش می‌آید یا نه. کدام روش منطقی‌تر است؟`,`تست موقت با نسخه Live بدون دست زدن به اطلاعات هارد|پاک کردن سیستم‌عامل فعلی و نصب کامل از ابتدا|خرید لپ‌تاپ جدید|نصب Daemon Tools روی گوشی`,0,`نصب عجولانه قبل از آزمایش سازگاری`,`آزمایش سازگاری سخت‌افزار و پسندیدن محیط کاربری قبل از نصب از کاربردهای مستقیم نسخه Live است.`],
+      [`live_vs_install`,`پیشرفته`,`تحلیل معماری`,`چرا تولیدکنندگان لینوکس معمولاً «چندین نسخه زنده متفاوت» (مثلاً با پوسته‌ها و ابزارهای گوناگون) منتشر می‌کنند؟`,`چون در نسخه Live نوع نرم‌افزارها و تنظیمات از قبل ثابت است و یک نسخه واحد همه نیازها را پوشش نمی‌دهد|چون هر کاربر فقط یک‌بار حق استفاده از فلش دارد|زیرا نسخه Live در زبان C کار نمی‌کند|چون فایل‌های .deb روی نسخه Live وجود ندارند`,0,`ندیدن محدودیت ثابت بودن بسته‌های نسخه Live`,`ثابت‌بودن نرم‌افزارها و تنظیمات در نسخه Live از پیش آماده باعث می‌شود تولیدکنندگان نسخه‌های زنده متنوعی ارائه دهند.`],
+      [`live_vs_install`,`کاربردی`,`مقایسه مزایا`,`کدام مزیت منحصراً متعلق به «نصب روی هارد دیسک» در برابر «اجرای زنده (Live)» است؟`,`سرعت اجرای بهتر، پایداری بالاتر و ذخیره راحت کارها و برنامه‌ها|راه‌اندازی موقت بدون نیاز به فضای هارد|ویروس‌یابی سیستم بدون تغییر در هارد|تست ۳ دقیقه‌ای لپ‌تاپ آکبند در مغازه`,0,`خلط مزایای نصب دائم و موقت`,`نصب روی هارد زمان‌بر است و ممکن است اطلاعات هارد را تغییر دهد، اما سرعت بهتر، پایداری و ذخیره‌سازی راحت برنامه‌ها را به ارمغان می‌آورد.`],
+      [`live_vs_install`,`تحلیلی`,`نقد باور غلط`,`فروشنده‌ای ادعا می‌کند: «اجرای Live هیچ تفاوت سرعتی با نصب روی هارد ندارد و همه تنظیمات جدید شما را همیشه روی فلش معمولی ذخیره نگه می‌دارد.» پاسخ علمی چیست؟`,`نادرست است؛ اجرای Live معمولاً کندتر است، برای کارهای موقت طراحی شده و تنظیمات/نرم‌افزارهای آن از پیش ثابت هستند|کاملاً درست است|نادرست است چون نسخه Live اصلاً با RAM کار نمی‌کند|درست است چون فلش از هارد دیسک سریع‌تر است`,0,`اعتماد به ادعای برابری Live و نصب دائم`,`اجرای Live کندتر از نصب روی هارد است و به علت ثابت بودن تنظیمات و اشغال RAM، برای استفاده‌های موقت است.`],
+      [`live_vs_install`,`مفهومی`,`ریسک نصب`,`چرا قبل از نصب دائم سیستم‌عامل روی هارد دیسک باید احتیاط و پشتیبان‌گیری کرد؟`,`زیرا در نصب روی هارد ممکن است لازم باشد اطلاعات و پارتیشن‌های هارد دیسک را تغییر دهید یا پاک کنید|چون نصب روی هارد فقط با CD Writer ممکن است|زیرا نصب دائم هارد دیسک را به فلش تبدیل می‌کند|چون نسخه نصب‌شده هیچ برنامه‌ای را ذخیره نمی‌کند`,0,`دست‌کم گرفتن تغییر پارتیشن در نصب دائم`,`طبیعی است که نصب روی هارد وقت‌گیر باشد و ممکن است نیاز به تغییر یا پاک کردن اطلاعات هارد داشته باشد.`],
+      [`live_vs_install`,`پیشرفته`,`تصمیم‌گیری جامع`,`شما مدیر شبکه یک مدرسه هستید و می‌خواهید برای کلاس یک‌ساله برنامه‌نویسی دانش‌آموزان لینوکس آماده کنید تا هر جلسه کدها و ابزارهایشان ذخیره بماند. کدام روش صحیح است؟`,`نصب دائم لینوکس روی هارد رایانه‌های کارگاه به جای اجرای موقت Live|استفاده روزمره از نسخه Live با دیسک CD برای کل سال|اجرای فایل .iso با Daemon Tools داخل خود بایوس|توزیع گوشی اندروید به جای رایانه`,0,`استفاده نادرست از روش موقت برای کار دائم`,`برای کار مداوم، سرعت بالا، پایداری و ذخیره راحت کارها و برنامه‌ها، نصب روی هارد روش صحیح است.`],
+
+      // --- TOPIC 9: debian_iso (9 questions) ---
+      [`debian_iso`,`مفهومی`,`تحلیل نام فایل`,`در نام فایل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi>، عبارت <bdi dir="ltr">12.9.0</bdi> چه مفهومی دارد؟`,`شماره نسخه (ورژن) دبیان دانلود شده که در زمان‌های مختلف ممکن است جدیدتر باشد|اندازه فایل به گیگابایت|سرعت اینترنت مورد نیاز برای دانلود|تعداد هسته‌های پردازنده`,0,`اشتباه گرفتن ورژن دبیان با حجم یا تاریخ`,`عدد 12.9.0 شماره نسخه (ورژن) دبیان است و بسته به زمان دریافت ممکن است متفاوت و جدیدتر باشد.`],
+      [`debian_iso`,`پیشرفته`,`تله معماری`,`روی جعبه پردازنده یک رایانه خانگی نوشته شده <bdi dir="ltr">Intel Core i5 (64-bit)</bdi>. آیا فایل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi> با آن سازگار است؟`,`بله؛ زیرا amd64 به پردازنده‌های ۶۴ بیتی سازگار با رایانه‌های خانگی هر دو شرکت Intel و AMD اشاره دارد|خیر؛ فقط باید کلمه intel64 در نام فایل باشد|خیر؛ باید حتماً نسخه Android دانلود شود|بله اما فقط بدون پوسته Gnome کار می‌کند`,0,`تله انحصار برند AMD در عبارت amd64`,`طبق جدول ۳ کتاب، amd64 شامل پردازنده‌های ۶۴ بیتی سازگار با رایانه‌های خانگی شرکت‌های Intel و AMD می‌شود.`],
+      [`debian_iso`,`کاربردی`,`کالبدشکافی کامل`,`در فایل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi>، کدام جزء بیانگر این است که بدون نصب روی هارد هم می‌توان آن را موقتاً اجرا کرد؟`,`<bdi dir="ltr">live</bdi>|<bdi dir="ltr">gnome</bdi>|<bdi dir="ltr">amd64</bdi>|<bdi dir="ltr">12.9.0</bdi>`,0,`خلط live با نام محیط گرافیکی`,`عبارت live نشان‌دهنده این موضوع است که این فایل ایزو نسخه زنده است.`],
+      [`debian_iso`,`کاربردی`,`تفسیر بخش‌ها`,`اگر کاربری از سایت <bdi dir="ltr">debian.org/distrib</bdi> فایلی با نام <bdi dir="ltr">debian-live-12.9.0-amd64-kde.iso</bdi> ببیند، چه تغییری نسبت به فایل کتاب رخ داده است؟`,`محیط پوسته (رابط گرافیکی) آن به جای Gnome، پوسته KDE است|معماری آن از ۶۴ بیتی تغییر کرده است|دیگر نسخه زنده نیست|نام توزیع به اوبونتو تغییر یافته است`,0,`نشناختن جایگاه نام پوسته در نام‌گذاری فایل`,`بخش ماقبل آخر (پوسته) تغییر کرده و سایر بخش‌ها (نام، نسخه زنده، ورژن و معماری ۶۴ بیتی) ثابت مانده‌اند.`],
+      [`debian_iso`,`مفهومی`,`ساختار نام‌گذاری`,`در ساختار نام فایل ایزو دبیان، بخش‌ها از کدام سمت و با چه جداکننده‌ای تفکیک شده‌اند؟`,`از سمت چپ و با خط فاصله (<bdi dir="ltr">-</bdi>)|از سمت راست و با ستاره|به صورت تصادفی و بدون جداکننده|فقط با نقطه در کل نام`,0,`بی‌توجهی به جهت خوانش و جداکننده نام فایل`,`مطابق نکته کتاب، از سمت چپ نام فایل با خط فاصله به چند بخش تقسیم شده است.`],
+      [`debian_iso`,`تحلیلی`,`تطبیق کامل`,`ترتیب صحیح معانی از چپ به راست در <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi> کدام است؟`,`نام توزیع – نسخه زنده – شماره نسخه – معماری ۶۴ بیتی – پوسته – فرمت ایمیج|شماره نسخه – پوسته – نام توزیع – نسخه زنده – معماری – ایمیج|معماری – نام توزیع – فرمت – نسخه زنده – پوسته – شماره نسخه|پوسته – نسخه زنده – نام توزیع – معماری – شماره نسخه – ایمیج`,0,`برهم‌زدن توالی ۵ بخش نام ایزو دبیان`,`از چپ: debian (نام)، live (زنده)، 12.9.0 (ورژن)، amd64 (معماری ۶۴ بیتی)، gnome (پوسته) و .iso (فرمت ایمیج).`],
+      [`debian_iso`,`پیشرفته`,`تحلیل خطا`,`هنرجویی می‌گوید: «چون نام فایل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi> شامل gnome است، پس در نسخه زنده بدون هسته کار می‌کند!» خطای علمی او چیست؟`,`gnome فقط پوسته (رابط کاربری) نصب‌شده است؛ بدون هسته لینوکس، سیستم‌عامل اصلاً کار نمی‌کند|هیچ خطایی ندارد و گنوم همان هسته است|خطایش این است که گنوم برای موبایل است|خطایش این است که فایل .iso بدون ویندوز باز نمی‌شود`,0,`اشتباه گرفتن پوسته گنوم با هسته سیستم‌عامل`,`gnome صرفاً پوسته نصب‌شده روی هسته دبیان لینوکس در این فایل ایزو است.`],
+      [`debian_iso`,`کاربردی`,`دریافت ایمیج`,`برای دانلود رسمی نسخه زنده دبیان با پوسته گنوم، مطابق کتاب به کدام مسیر مراجعه می‌شود و روی چه لینکی کلیک می‌کنیم؟`,`بخش توزیع‌های سایت دبیان (<bdi dir="ltr">debian.org/distrib</bdi>) و کلیک روی لینک Live Gnome|سایت distrowatch بخش دانلود .exe|نرم‌افزار UltraISO دکمه ساخت ویندوز|فروشگاه اپلیکیشن‌های اندروید`,0,`فراموشی مسیر دریافت ایزوی رسمی دبیان`,`در صفحه دانلود نسخه‌های مختلف دبیان روی لینک دریافت نسخه زنده Live Gnome کلیک می‌شود.`],
+
+      // --- CROSS-TOPIC ANALYTICAL & ADVANCED BOSS SCENARIOS (8 more -> total 80) ---
+      [`executables`,`پیشرفته`,`مطالعه موردی ترکیبی`,`یک کاربر روی Fedora برنامه‌ای با پسوند <bdi dir="ltr">.rpm</bdi> نصب کرده است. سپس می‌خواهد همان فایل را روی Ubuntu نصب کند. با تکیه بر شجره‌نامه توزیع‌ها و جدول پسوندها، چه تحلیلی درست است؟`,`نصب مستقیم نمی‌شود؛ فدورا از شاخه Red Hat (<bdi dir="ltr">.rpm</bdi>) و اوبونتو بر پایه Debian (<bdi dir="ltr">.deb</bdi>) است، پس باید نسخه <bdi dir="ltr">.deb</bdi> را تهیه کرد|مستقیماً نصب می‌شود چون هر دو لینوکس‌اند|باید پسوند را به .pkg تغییر داد تا مثل مک شود|اوبونتو بر پایه رد هت است پس حتماً نصب می‌شود`,0,`غفلت از دو شاخه بودن ساختار بسته‌های دبیان و رد هت`,`فدورا منشعب از رد هت (.rpm) و اوبونتو مبتنی بر دبیان (.deb) است؛ بنابراین فرمت بسته آن‌ها متفاوت است.`],
+      [`opensource`,`پیشرفته`,`مطالعه موردی ترکیبی`,`اگر تمام ابزارهای کامپایلر GCC را داشته باشیم اما فایل اجرایی‌مان را فقط با پسوند <bdi dir="ltr">.exe</bdi> روی ویندوز بسازیم و کد C را منتشر نکنیم، آیا محصول ما «متن‌باز» است؟`,`خیر؛ استفاده از ابزار متن‌باز به تنهایی محصول دودویی بسته را متن‌باز نمی‌کند، بلکه انتشار کد منبع ضروری است|بله؛ چون با GCC ساخته شده حتماً متن‌باز است|بله؛ چون فایل .exe کد منبع است|خیر؛ مگر اینکه حجم آن ۵ مگابایت باشد`,0,`اشتباه گرفتن ابزار ساخت با مجوز و وضعیت محصول نهایی`,`شرط متن‌باز، اشتراک‌گذاری کد منبع و اجازه توسعه است، نه صرفاً ابزار ساخت آن.`],
+      [`live_vs_install`,`پیشرفته`,`تصمیم‌گیری فنی`,`سیستم آزمایشگاه مدرسه فایل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi> را روی یک فلش دارد. معلم می‌خواهد قبل از پاک کردن ویندوز روی ۲۰ سیستم، مطمئن شود کارت شبکه همه سیستم‌ها در دبیان کار می‌کند. کدام کار درست است؟`,`بوت کردن موقت سیستم‌ها با همین نسخه Live (بدون نصب) و آزمایش کارت شبکه در محیط گنوم|تغییر نام فایل به .exe و نصب در ویندوز|پاک کردن هارد هر ۲۰ سیستم قبل از تست|نصب Alpine بدون تست`,0,`ندیدن پیوند عملی فایل Live ISO و تست سازگاری سخت‌افزار`,`همین فایل Live ISO دقیقاً برای تست سازگاری قطعات بدون تغییر هارد کاربرد دارد.`],
+      [`kernel_shell`,`پیشرفته`,`تحلیل تعاملی`,`اگر کاربر با صفحه‌کلید دستوری را در ترمینال (پوسته متنی) تایپ کند و نه با ماوس در پوسته گرافیکی، آیا ساختار کلی ارتباط با هسته تغییر می‌کند؟`,`خیر؛ در هر دو حالت پوسته (UI/Shell) فرمان را گرفته، به هسته می‌فرستد و پاسخ هسته را نمایش می‌دهد|بله؛ در خط فرمان هسته اصلاً درگیر نمی‌شود|بله؛ ترمینال فقط در ویندوز وجود دارد|خیر؛ چون اصلاً پوسته‌ای در کار نیست`,0,`پنداشتن اینکه Shell فقط محیط گرافیکی است`,`رابط کاربری (پوسته) چه با ماوس و چه با صفحه‌کلید، واسطه میان کاربر و هسته است.`],
+      [`distros`,`پیشرفته`,`طراحی راه‌حل`,`شرکتی می‌خواهد یک تلویزیون هوشمند بسازد و سیستم‌عامل آن را طوری سفارشی کند که حجم کم و امنیت بالایی داشته باشد. با توجه به مثال‌های کتاب، کدام بستر منطقی است؟`,`بهره از هسته لینوکس (مشابه WebOS یا Tizen) یا توزیعی سبک و امن مثل Alpine|نصب ویندوز به همراه فایل‌های .exe روی ریموت کنترل|اجرای دائمی Debian Live روی دیسک CD داخل تلویزیون|استفاده از درایو مجازی Daemon Tools`,0,`نادیده گرفتن حضور لینوکس در دستگاه‌های هوشمند`,`سیستم‌عامل‌هایی مانند WebOS، Tizen و آلپاین نشان‌دهنده توانمندی لینوکس در سیستم‌های سبک و هوشمند هستند.`],
+      [`iso`,`پیشرفته`,`خطایابی نصب`,`دانش‌آموزی فایل ایزوی اوبونتو را دانلود کرده اما با نرم‌افزار Daemon Tools داخل ویندوز اجرا می‌کند و می‌پرسد چرا پس از ری‌استارت کردن کامپیوتر، دبیان/اوبونتو جایگزین ویندوز نشده است؟`,`درایو مجازی فقط درون سیستم‌عامل فعلی محتوای ISO را شبیه‌سازی می‌کند؛ برای راه‌اندازی و نصب سیستم‌عامل مستقل باید روی رسانه بوت‌شونده (فلش/CD) رایت و بوت شود|چون اوبونتو هسته ندارد|زیرا فایل ISO فقط در مک کار می‌کند|چون باید فایل را به .apk تبدیل کند`,0,`خلط درایو مجازی درون سیستم‌عامل با بوت سخت‌افزاری هنگام روشن شدن`,`Daemon Tools یک درایو مجازی نرم‌افزاری درون سیستم‌عامل فعال می‌سازد، نه یک دیسک فیزیکی بوت در سطح سخت‌افزار.`],
+      [`history`,`تحلیلی`,`مقایسه تاریخی`,`کدام زوج عامل در دو سر طیف تاریخچه فناوری، انقلابی‌ترین تغییر را در دسترسی به فناوری ایجاد کرد؟`,`کاهش شدید اندازه و قیمت سخت‌افزار + انتشار متن‌باز کدها و هسته لینوکس|افزایش اندازه رایانه به چند ساختمان + پنهان‌سازی کد منبع|حذف کامل فایل‌های اجرایی + گران‌شدن تلفن همراه|محدودسازی UNIX + توقف اینترنت`,0,`نگاه جزیره‌ای به سخت‌افزار یا نرم‌افزار به تنهایی`,`ترکیب ارزان‌شدن سخت‌افزار قدرتمند با آزادی متن‌باز، دسترسی عمومی به سیستم‌عامل‌های پیشرفته را ممکن کرد.`],
+      [`debian_iso`,`پیشرفته`,`بازسازی سناریو`,`فایلی به نام <bdi dir="ltr">debian-12.9.0-amd64-netinst.iso</bdi> فاقد کلمه <bdi dir="ltr">live</bdi> است. بر اساس منطق نام‌گذاری جدول ۳ کتاب، چه تفاوتی با فایل کتاب دارد؟`,`این فایل نسخه زنده (Live) نیست و برای نصب طراحی شده است، اما همچنان دبیان نسخه 12.9.0 برای پردازنده‌های ۶۴ بیتی Intel/AMD است|دیگر بر پایه لینوکس نیست|فقط روی پردازنده‌های ۳۲ بیتی کار می‌کند|پوسته گنوم روی فلش اجرا می‌شود`,0,`ناتوانی در تعمیم منطق نام‌گذاری جدول ۳`,`نبود واژه live یعنی نسخه اجرای زنده نیست، در حالی که نام توزیع، ورژن، معماری amd64 و فرمت .iso معنایشان ثابت است.`]
+    ];
+
+    // Verify exact count: 9+9+9+11+9+9+9+9+8+8 = 82 questions >= 80!
+
+    // =========================================================================
+    // THREE.JS INTERACTIVE 3D KNOWLEDGE CORE & GALAXY
+    // =========================================================================
+    let threeState = { renderer: null, scene: null, camera: null, group: null, animId: null, isDragging: false, prevX: 0, prevY: 0 };
+
+    function renderThreeFallback(box, mode) {
+      if (!box) return;
+      const oldSvg = box.querySelector(`svg.holo-fallback`);
+      if (oldSvg) oldSvg.remove();
+      const svg = document.createElementNS(`http://www.w3.org/2000/svg`, `svg`);
+      svg.setAttribute(`viewBox`, `0 0 260 200`);
+      svg.setAttribute(`class`, `holo-fallback`);
+      svg.setAttribute(`aria-hidden`, `true`);
+      svg.style.width = `100%`;
+      svg.style.height = `100%`;
+      svg.style.display = `block`;
+      if (mode === `galaxy`) {
+        svg.innerHTML = `
+          <ellipse cx="130" cy="100" rx="95" ry="42" fill="none" stroke="var(--outline)" stroke-dasharray="4 4"/>
+          <ellipse cx="130" cy="100" rx="60" ry="26" fill="none" stroke="var(--secondary)" stroke-opacity="0.6"/>
+          <circle cx="130" cy="100" r="18" fill="var(--primary)" fill-opacity="0.25" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="190" cy="100" r="9" fill="var(--secondary)"/>
+          <circle cx="75" cy="88" r="8" fill="var(--positive)"/>
+          <circle cx="145" cy="60" r="7" fill="var(--data-4)"/>
+          <circle cx="110" cy="138" r="6" fill="var(--tertiary)"/>
+        `;
+      } else if (mode === `iso`) {
+        svg.innerHTML = `
+          <ellipse cx="130" cy="100" rx="74" ry="38" fill="var(--secondary)" fill-opacity="0.14" stroke="var(--secondary)" stroke-width="2"/>
+          <ellipse cx="130" cy="100" rx="22" ry="11" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <ellipse cx="130" cy="100" rx="88" ry="48" fill="none" stroke="var(--primary)" stroke-opacity="0.5"/>
+        `;
+      } else {
+        svg.innerHTML = `
+          <polygon points="130,28 190,100 130,172 70,100" fill="var(--secondary)" fill-opacity="0.1" stroke="var(--secondary)" stroke-width="2"/>
+          <polygon points="130,55 165,100 130,145 95,100" fill="var(--primary)" fill-opacity="0.2" stroke="var(--primary)" stroke-width="2"/>
+          <ellipse cx="130" cy="100" rx="86" ry="24" fill="none" stroke="var(--data-4)" stroke-width="1.5"/>
+        `;
+      }
+      box.insertBefore(svg, box.firstChild);
+    }
+
+    function initThreeScene(containerId, mode) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      if (threeState.animId) cancelAnimationFrame(threeState.animId);
+      if (threeState.renderer) {
+        try { threeState.renderer.dispose(); } catch (e) {}
+        threeState.renderer = null;
+      }
+      const existingCanvas = box.querySelector(`canvas`);
+      if (existingCanvas) existingCanvas.remove();
+      const existingSvg = box.querySelector(`svg.holo-fallback`);
+      if (existingSvg) existingSvg.remove();
+
+      if (typeof THREE === `undefined`) {
+        renderThreeFallback(box, mode);
+        return;
+      }
+
+      try {
+        const w = Math.max(box.clientWidth, 240);
+        const h = Math.max(box.clientHeight, 220);
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 100);
+        camera.position.z = mode === `galaxy` ? 6.2 : 4.4;
+
+        const canvasEl = document.createElement(`canvas`);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true });
+        if (!renderer || !renderer.domElement || !(renderer.domElement instanceof Node)) {
+          throw new Error(`WebGL unavailable`);
+        }
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        box.insertBefore(canvasEl, box.firstChild);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const amb = new THREE.AmbientLight(0xffffff, 0.7);
+      const pLight1 = new THREE.PointLight(0x00ffcc, 2.2, 20);
+      pLight1.position.set(3, 3, 4);
+      const pLight2 = new THREE.PointLight(0xff2d78, 2.2, 20);
+      pLight2.position.set(-3, -2, 3);
+      scene.add(amb, pLight1, pLight2);
+
+      if (mode === `galaxy`) {
+        // 3D Linux Galaxy: Debian core + orbiting distros
+        const debGeo = new THREE.IcosahedronGeometry(0.9, 1);
+        const debMat = new THREE.MeshStandardMaterial({ color: 0xff2d78, wireframe: true, emissive: 0x550022 });
+        group.add(new THREE.Mesh(debGeo, debMat));
+
+        const orbits = [
+          { r: 1.8, color: 0x00ffcc, size: 0.28, speed: 0.014 }, // Ubuntu
+          { r: 2.4, color: 0x00e68a, size: 0.22, speed: 0.011 }, // Mint
+          { r: 3.0, color: 0xff4444, size: 0.26, speed: 0.008 }, // RedHat
+          { r: 3.4, color: 0xb388ff, size: 0.20, speed: 0.007 }, // Arch
+          { r: 3.8, color: 0xffe04a, size: 0.16, speed: 0.018 }  // Alpine
+        ];
+        orbits.forEach((o, idx) => {
+          const ringGeo = new THREE.TorusGeometry(o.r, 0.012, 8, 64);
+          const ringMat = new THREE.MeshBasicMaterial({ color: 0x302840 });
+          const ring = new THREE.Mesh(ringGeo, ringMat);
+          ring.rotation.x = Math.PI / 2.2;
+          group.add(ring);
+
+          const pGeo = new THREE.SphereGeometry(o.size, 16, 16);
+          const pMat = new THREE.MeshStandardMaterial({ color: o.color, emissive: o.color, emissiveIntensity: 0.35 });
+          const planet = new THREE.Mesh(pGeo, pMat);
+          planet.userData = { radius: o.r, angle: idx * 1.3, speed: o.speed };
+          group.add(planet);
+        });
+      } else if (mode === `iso`) {
+        // 3D Optical Disc / ISO Hologram
+        const discGeo = new THREE.CylinderGeometry(1.45, 1.45, 0.06, 48);
+        const discMat = new THREE.MeshStandardMaterial({ color: 0x00ffcc, metalness: 0.7, roughness: 0.2, wireframe: false });
+        const disc = new THREE.Mesh(discGeo, discMat);
+        disc.rotation.x = Math.PI / 3;
+        group.add(disc);
+        const ringGeo = new THREE.TorusGeometry(1.65, 0.03, 12, 48);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xff2d78 });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = Math.PI / 3;
+        group.add(ring);
+      } else {
+        // Knowledge Core Crystal (progress grows brightness/rings)
+        const ratio = Math.max(0.15, appState.completedMissions.length / MISSIONS.length);
+        const coreGeo = new THREE.OctahedronGeometry(1.15, 0);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: ratio >= 1 ? 0x00e68a : 0x00ffcc,
+          wireframe: true,
+          emissive: 0x004433
+        });
+        group.add(new THREE.Mesh(coreGeo, coreMat));
+
+        const innerGeo = new THREE.IcosahedronGeometry(0.65, 1);
+        const innerMat = new THREE.MeshStandardMaterial({
+          color: 0xff2d78,
+          emissive: 0xff2d78,
+          emissiveIntensity: 0.3 + ratio * 0.5
+        });
+        group.add(new THREE.Mesh(innerGeo, innerMat));
+
+        const ring1 = new THREE.Mesh(
+          new THREE.TorusGeometry(1.65, 0.025, 10, 48),
+          new THREE.MeshBasicMaterial({ color: 0xb388ff })
+        );
+        ring1.rotation.x = 0.8;
+        group.add(ring1);
+      }
+
+      // Pointer drag rotation
+      const dom = renderer.domElement;
+      dom.style.cursor = `grab`;
+      dom.onpointerdown = (e) => { threeState.isDragging = true; threeState.prevX = e.clientX; threeState.prevY = e.clientY; };
+      dom.onpointermove = (e) => {
+        if (!threeState.isDragging) return;
+        group.rotation.y += (e.clientX - threeState.prevX) * 0.01;
+        group.rotation.x += (e.clientY - threeState.prevY) * 0.01;
+        threeState.prevX = e.clientX;
+        threeState.prevY = e.clientY;
+      };
+      dom.onpointerup = () => { threeState.isDragging = false; };
+      dom.onpointerleave = () => { threeState.isDragging = false; };
+
+      threeState.renderer = renderer;
+      threeState.scene = scene;
+      threeState.camera = camera;
+      threeState.group = group;
+
+      const reduced = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      function animate() {
+        if (!threeState.renderer) return;
+        if (!reduced && !threeState.isDragging) {
+          group.rotation.y += 0.006;
+          group.children.forEach(c => {
+            if (c.userData && c.userData.radius) {
+              c.userData.angle += c.userData.speed;
+              c.position.x = Math.cos(c.userData.angle) * c.userData.radius;
+              c.position.z = Math.sin(c.userData.angle) * c.userData.radius;
+              c.position.y = Math.sin(c.userData.angle * 2) * 0.22;
+            }
+          });
+        }
+        renderer.render(scene, camera);
+        if (!reduced) threeState.animId = requestAnimationFrame(animate);
+      }
+      animate();
+      } catch (err) {
+        const stray = box.querySelector(`canvas`);
+        if (stray) stray.remove();
+        renderThreeFallback(box, mode);
+      }
+    }
+
+    // =========================================================================
+    // REWARD & PERSISTENCE ENGINE
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try { await window.notebookAppApi.setAppState(appState); } catch (e) {}
+      }
+    }
+
+    function updateHUD() {
+      const xpEl = document.getElementById(`hud-xp`);
+      const cEl = document.getElementById(`hud-coins`);
+      const bEl = document.getElementById(`hud-badges`);
+      const pctEl = document.getElementById(`core-pct`);
+      const barEl = document.getElementById(`core-bar`);
+      const barWrap = document.getElementById(`core-bar-wrap`);
+      const nameIn = document.getElementById(`student-name-input`);
+
+      if (xpEl) xpEl.textContent = appState.xp;
+      if (cEl) cEl.textContent = appState.coins;
+      if (bEl) bEl.textContent = `${appState.badges.length}/10`;
+      const pct = Math.round((appState.completedMissions.length / MISSIONS.length) * 100);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (barWrap) barWrap.setAttribute(`aria-valuenow`, String(pct));
+      if (nameIn && nameIn.value !== appState.studentName) nameIn.value = appState.studentName;
+
+      // Mode buttons
+      const bm = document.getElementById(`btn-view-missions`);
+      const bb = document.getElementById(`btn-view-boss`);
+      const bt = document.getElementById(`btn-view-teacher`);
+      if (bm) bm.classList.toggle(`btn-active`, appState.mode === `missions` || appState.mode === `weak`);
+      if (bb) bb.classList.toggle(`btn-active`, appState.mode === `boss`);
+      if (bt) bt.classList.toggle(`btn-active`, appState.mode === `teacher`);
+
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById(`mission-nav`);
+      if (!nav) return;
+      nav.innerHTML = MISSIONS.map((m, idx) => {
+        const done = appState.completedMissions.includes(m.key);
+        const active = (appState.mode === `missions` && appState.activeMission === idx);
+        return `
+          <button type="button" class="mission-item ${active ? `is-active` : ``} ${done ? `is-done` : ``}" onclick="selectMission(${idx})">
+            <div class="mission-meta">
+              <span class="mission-num">${m.code} // ${m.key.toUpperCase()}</span>
+              <span class="mission-name">${m.title}</span>
+            </div>
+            <span class="badge-pill ${done ? `is-done` : ``}">${done ? `بازیابی شد` : `در انتظار`}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function recordTopicAttempt(topicKey, isCorrect, trapName) {
+      if (!appState.topicStats[topicKey]) appState.topicStats[topicKey] = { correct: 0, wrong: 0 };
+      if (isCorrect) {
+        appState.topicStats[topicKey].correct += 1;
+        appState.xp += 25;
+        appState.coins += 10;
+      } else {
+        appState.topicStats[topicKey].wrong += 1;
+        if (trapName) appState.commonMistakes[trapName] = (appState.commonMistakes[trapName] || 0) + 1;
+      }
+      persistState();
+      updateHUD();
+    }
+
+    function completeMission(missionIdx) {
+      const m = MISSIONS[missionIdx];
+      if (!m) return;
+      if (!appState.completedMissions.includes(m.key)) {
+        appState.completedMissions.push(m.key);
+        appState.xp += 100;
+        appState.coins += 50;
+        const bId = `b${missionIdx + 1}`;
+        if (!appState.badges.includes(bId)) appState.badges.push(bId);
+      }
+      persistState();
+      updateHUD();
+    }
+
+    // =========================================================================
+    // NAVIGATION & GLOBAL ACTIONS (HOISTED FUNCTIONS)
+    // =========================================================================
+    function updateStudentName(val) {
+      appState.studentName = val.trim() || `مهندس سایبری`;
+      persistState();
+    }
+
+    function switchAppMode(mode) {
+      appState.mode = mode;
+      persistState();
+      updateHUD();
+      renderMainStage();
+    }
+
+    function selectMission(idx) {
+      appState.mode = `missions`;
+      appState.activeMission = idx;
+      appState.activeTab = `teach`;
+      persistState();
+      updateHUD();
+      renderMainStage();
+    }
+
+    function setMissionTab(tab) {
+      appState.activeTab = tab;
+      renderMainStage();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `تأیید نهایی بازنشانی؟`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `بازنشانی پیشرفت`;
+      }
+      appState = {
+        studentName: appState.studentName,
+        mode: `missions`,
+        activeMission: 0,
+        activeTab: `teach`,
+        xp: 0,
+        coins: 0,
+        completedMissions: [],
+        badges: [],
+        missionScores: {},
+        topicStats: {},
+        commonMistakes: {},
+        examHistory: []
+      };
+      persistState();
+      updateHUD();
+      renderMainStage();
+    }
+
+    // =========================================================================
+    // MISSION-SPECIFIC INTERACTIVE GAMES STATE
+    // =========================================================================
+    let simState = {
+      eraIdx: 0,
+      courtCase: 0,
+      courtVerdict: null,
+      puzzleOrder: [],
+      puzzlePool: [`UNIX`, `MINIX (اندرو تننباوم)`, `Linux Kernel (لینوس توروالدز)`, `توزیع‌ها (Distributions)`],
+      selectedDistro: `debian`,
+      distroScenarioAns: null,
+      shellCommand: `باز کردن مرورگر`,
+      shellStep: 0,
+      fileTestTarget: `debian`,
+      fileTestExt: `.exe`,
+      isoInserted: false,
+      isoTool: `Daemon Tools`,
+      liveDoor: `live`,
+      liveScenarioIdx: 0,
+      isoPartIdx: 0,
+      isoBuilt: [],
+      missionQuizIdx: 0,
+      missionQuizAnswered: null
+    };
+
+    function renderMainStage() {
+      const stage = document.getElementById(`main-stage`);
+      if (!stage) return;
+
+      if (appState.mode === `boss`) {
+        renderBossExam(stage);
+      } else if (appState.mode === `teacher`) {
+        renderTeacherDashboard(stage);
+      } else if (appState.mode === `weak`) {
+        renderWeakPractice(stage);
+      } else {
+        renderMissionView(stage);
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // MISSION VIEW RENDERER
+    // =========================================================================
+    function renderMissionView(stage) {
+      const m = MISSIONS[appState.activeMission] || MISSIONS[0];
+      const threeMode = m.key === `distros` ? `galaxy` : (m.key === `iso` || m.key === `debian_iso`) ? `iso` : `core`;
+
+      stage.innerHTML = `
+        <section class="panel stage-hero">
+          <div>
+            <p class="hero-kicker">${m.code} // وضعیت مأموریت: ${appState.completedMissions.includes(m.key) ? `تکمیل شده (+۱۰۰ XP)` : `فعال`}</p>
+            <h2 class="hero-title">${m.title}</h2>
+            <p class="hero-desc">${m.subtitle} — ${m.story}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-cyan" onclick="setMissionTab('teach')">۱. آموزش و دام مفهومی</button>
+              <button type="button" class="btn btn-primary" onclick="setMissionTab('game')">۲. آزمایشگاه و شبیه‌ساز تعاملی</button>
+              <button type="button" class="btn" onclick="setMissionTab('quiz')">۳. ارزیابی مأموریت</button>
+            </div>
+          </div>
+          <div class="three-box" id="three-hero">
+            <div class="three-caption">
+              <span>${threeMode === `galaxy` ? `کهکشان سه‌بعدی لینوکس` : threeMode === `iso` ? `هولوگرام دیسک ISO` : `هسته دانش لینوکس`}</span>
+              <span>با کشیدن ماوس بچرخانید</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel is-cyan">
+          <div class="section-tabs" role="tablist">
+            <button type="button" class="tab-btn ${appState.activeTab === `teach` ? `is-active` : ``}" onclick="setMissionTab('teach')">آموزش علمی و نکات کتاب</button>
+            <button type="button" class="tab-btn ${appState.activeTab === `game` ? `is-active` : ``}" onclick="setMissionTab('game')">شبیه‌ساز و چالش عملی</button>
+            <button type="button" class="tab-btn ${appState.activeTab === `quiz` ? `is-active` : ``}" onclick="setMissionTab('quiz')">آزمون مأموریت (دریافت نشان)</button>
+          </div>
+          <div id="mission-tab-body"></div>
+        </section>
+      `;
+
+      initThreeScene(`three-hero`, threeMode);
+      const body = document.getElementById(`mission-tab-body`);
+      if (!body) return;
+
+      if (appState.activeTab === `teach`) {
+        body.innerHTML = `
+          <div class="card-grid">
+            ${m.teachCards.map((c, i) => `
+              <article class="info-card ${i === 0 ? `is-highlight` : ``}">
+                <h4>${c.h}</h4>
+                <p>${c.p}</p>
+              </article>
+            `).join(``)}
+          </div>
+          <div class="trap-alert" style="margin-top: var(--space-lg);">
+            <strong style="color: var(--tertiary);">⚠ ${m.trapTitle}</strong>
+            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">${m.trapText}</p>
+          </div>
+          <div style="margin-top: var(--space-lg); display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" onclick="setMissionTab('game')">ورود به آزمایشگاه تعاملی ←</button>
+          </div>
+        `;
+      } else if (appState.activeTab === `game`) {
+        body.innerHTML = renderInteractiveGame(m.key);
+      } else {
+        body.innerHTML = renderMissionQuiz(m);
+      }
+    }
+
+    // =========================================================================
+    // 9 MISSION INTERACTIVE LABS
+    // =========================================================================
+    function renderInteractiveGame(key) {
+      if (key === `history`) {
+        const eras = [
+          { y: `دهه ۱۹۴۰–۵۰`, title: `رایانه‌های هم‌اندازه چند ساختمان`, size: `چندین ساختمان`, cost: `نجومی (میلیون‌ها دلار)`, power: `1x (پایه نخستین ابررایانه)` },
+          { y: `دهه ۱۹۷۰–۸۰`, title: `انقلاب میکروالکترونیک`, size: `ابعاد میزی`, cost: `کاهش شدید هزینه`, power: `1,000x سریع‌تر` },
+          { y: `عصر حاضر`, title: `تلفن هوشمند امروزی`, size: `جیبی (چند گرم)`, cost: `قیمت ناچیز نسبت به گذشته`, power: `بسیار سریع‌تر از نخستین ابررایانه‌ها` }
+        ];
+        const cur = eras[simState.eraIdx] || eras[0];
+        return `
+          <div class="lab-box">
+            <h3 style="margin:0; color:var(--secondary);">خط زمانی سه‌بعدی تحول سخت‌افزار و قدرت پردازش</h3>
+            <p style="margin:0; color:var(--on-surface-variant);">روی هر دوره کلیک کن تا کاهش ابعاد/قیمت و جهش نمایی پردازش را مقایسه کنی:</p>
+            <div class="timeline-row">
+              ${eras.map((e, i) => `<button type="button" class="era-btn ${simState.eraIdx === i ? `is-active` : ``}" onclick="setHistoryEra(${i})"><strong>${e.y}</strong><br><small>${e.title}</small></button>`).join(``)}
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-tile"><div class="kpi-label">ابعاد فیزیکی</div><div class="kpi-val" style="font-size:1.1rem;">${cur.size}</div></div>
+              <div class="kpi-tile"><div class="kpi-label">هزینه و قیمت</div><div class="kpi-val" style="font-size:1.1rem; color:var(--tertiary);">${cur.cost}</div></div>
+              <div class="kpi-tile"><div class="kpi-label">توان پردازشی نسبی</div><div class="kpi-val" style="font-size:1.1rem; color:var(--primary);">${cur.power}</div></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (key === `opensource`) {
+        const cases = [
+          {
+            title: `پرونده ۱: نرم‌افزار حسابداری «رایگان» بدون کد منبع`,
+            desc: `شرکتی برنامه را رایگان در سایت گذاشته اما فقط فایل دودویی (.exe) داده و ویرایش کد آن را ممنوع کرده است.`,
+            isOpen: false,
+            reason: `رایگان‌بودن معادل متن‌باز بودن نیست! بدون کد منبع و آزادی توسعه، این نرم‌افزار انحصاری و بسته است.`
+          },
+          {
+            title: `پرونده ۲: کامپایلر GCC در پروژه گنو (GNU)`,
+            desc: `ابزاری برای زبان C که کد منبع آن آزادانه به اشتراک گذاشته شده تا وابستگی به کامپایلرهای انحصاری و مشکلات حقوقی از بین برود.`,
+            isOpen: true,
+            reason: `کامپایلر GCC قلب پروژه گنو و نقطه عطف متن‌باز بود که آزادی ابزارهای توسعه را تضمین کرد.`
+          }
+        ];
+        const c = cases[simState.courtCase];
+        return `
+          <div class="lab-box">
+            <h3 style="margin:0; color:var(--secondary);">دادگاه سایبری: انحصاری در برابر متن‌باز</h3>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn ${simState.courtCase === 0 ? `btn-primary` : ``}" onclick="setCourtCase(0)">پرونده ۱</button>
+              <button type="button" class="btn ${simState.courtCase === 1 ? `btn-primary` : ``}" onclick="setCourtCase(1)">پرونده ۲</button>
+            </div>
+            <div class="info-card is-highlight">
+              <h4>${c.title}</h4>
+              <p>${c.desc}</p>
+            </div>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-cyan" onclick="judgeCourt(true)">حکم: متن‌باز / آزاد (Open Source)</button>
+              <button type="button" class="btn btn-primary" onclick="judgeCourt(false)">حکم: انحصاری / غیرمتن‌باز</button>
+            </div>
+            ${simState.courtVerdict !== null ? `
+              <div class="feedback-box ${simState.courtVerdict === c.isOpen ? `is-good` : `is-bad`}">
+                <strong>${simState.courtVerdict === c.isOpen ? `حکم شما دقیق است! (+۲۰ XP)` : `خطا در قضاوت!`}</strong>
+                <p style="margin:var(--space-xs) 0 0;">${c.reason}</p>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }
+
+      if (key === `linux_history`) {
+        const target = [`UNIX`, `MINIX (اندرو تننباوم)`, `Linux Kernel (لینوس توروالدز)`, `توزیع‌ها (Distributions)`];
+        const isDone = simState.puzzleOrder.length === 4;
+        const isCorrect = isDone && simState.puzzleOrder.every((v, i) => v === target[i]);
+        return `
+          <div class="lab-box">
+            <h3 style="margin:0; color:var(--secondary);">پازل تبارشناسی لینوکس (به ترتیب تاریخی کلیک کن)</h3>
+            <p style="margin:0; color:var(--on-surface-variant);">از عامل محدودکننده آغازین تا تشکیل اکوسیستم توزیع‌ها مرتب کن:</p>
+            <div class="drag-pool">
+              ${simState.puzzlePool.map(item => `
+                <button type="button" class="chip-btn ${simState.puzzleOrder.includes(item) ? `is-used` : ``}" onclick="pushHistoryPuzzle('${item}')" ${simState.puzzleOrder.includes(item) ? `disabled` : ``}>${item}</button>
+              `).join(``)}
+            </div>
+            <div class="info-card">
+              <h4>مسیر ساخته شده توسط شما:</h4>
+              <p>${simState.puzzleOrder.length ? simState.puzzleOrder.join(` ← `) : `هنوز موردی انتخاب نشده است...`}</p>
+            </div>
+            <div style="display:flex; gap:var(--space-sm);">
+              <button type="button" class="btn" onclick="resetHistoryPuzzle()">پاک کردن چینش</button>
+            </div>
+            ${isDone ? `
+              <div class="feedback-box ${isCorrect ? `is-good` : `is-bad`}">
+                ${isCorrect ? `عالی! UNIX (محدودیت) ← MINIX (آموزشی تننباوم) ← Linux Kernel (توروالدز) ← توزیع‌ها (اکوسیستم جهانی).` : `ترتیب نادرست است! راهنمایی: ابتدا محدودیت UNIX بود که تننباوم را به ساخت MINIX واداشت.`}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }
+
+      if (key === `distros`) {
+        const distros = {
+          debian: { name: `Debian (دبیان)`, base: `مادر (پایه اصلی)`, gui: `رابط‌های گرافیکی متعدد (Gnome, KDE, ...)`, pros: `پایداری بسیار بالا، کتابخانه نرم‌افزاری بزرگ، «سیستم‌عامل جهانی» مناسب آموزش هنرجویان فنی`, cons: `تخصصی‌تر بودن کار با آن برای کاربران عادی خانگی`, shot: `محیط کلاسیک و پایدار دبیان + پشتیبانی گسترده از بسته‌های .deb` },
+          ubuntu: { name: `Ubuntu (اوبونتو)`, base: `بر پایه Debian`, gui: `دسکتاپ کاربرپسند + نسخه‌های Edubuntu، Ubuntu Studio، GoBuntu`, pros: `دبیان بسیار کاربرپسند، درایورهای فراوان برای رایانه خانگی`, cons: `سنگین‌تر از نسخه‌های مینیمال مثل Alpine`, shot: `میزکار مدرن اوبونتو با درایورهای آماده و فروشگاه نرم‌افزار` },
+          mint: { name: `Linux Mint (مینت)`, base: `بر پایه Ubuntu (از شاخه Debian)`, gui: `محیط آشنا شبیه ویندوز (نوار پایین و منوی شروع)`, pros: `بهترین گذرگاه برای کاربران مهاجر از ویندوز، بسیار مناسب رایانه شخصی`, cons: `برای تست نفوذ تخصصی مثل Kali ساخته نشده است`, shot: `میزکار مینت با منوی شروع مشابه ویندوز و اجرای روان` },
+          redhat: { name: `Red Hat / CentOS / Fedora`, base: `شاخه Red Hat (از نسخه ۹ تقسیم شد)`, gui: `محیط سازمانی و سروری`, pros: `اولین لینوکس مشهور در بازار ایران؛ بسیار قوی در سرور و سازمان‌ها`, cons: `سیاست‌های تجاری رد هت که به انشعاب CentOS و Fedora Core انجامید`, shot: `محیط کاری فدورا/رد هت با مدیریت بسته .rpm` },
+          arch: { name: `Arch Linux (آرک)`, base: `مستقل`, gui: `سفارشی‌سازی کامل توسط کاربر`, pros: `بسیار پایدار، کنترل دقیق نصب تمام بخش‌ها به صورت دستی`, cons: `مناسب کاربران بسیار پیشرفته؛ برای مبتدیان دشوار است`, shot: `محیط مینیمال و خط فرمان نصب دستی بسته‌های .pkg` },
+          alpine: { name: `Alpine (آلپاین)`, base: `مستقل (فوق‌سبک)`, gui: `معمولاً بدون پوسته سنگین (برای یک کار خاص)`, pros: `حجم بسیار کم (حتی در حد ۵ مگابایت!) و امنیت عالی`, cons: `مناسب استفاده عمومی دسکتاپ روزمره خانگی نیست`, shot: `سیستم فوق‌سبک ۵ مگابایتی ویژه سرورها و کانتینرها` },
+          kali: { name: `Kali Linux (کالی)`, base: `بر پایه Debian`, gui: `میزکار امنیتی با صدها ابزار تست نفوذ`, pros: `طراحی تخصصی برای تست امنیت و آزمون نفوذ`, cons: `برای آموزش عمومی مبتدیان یا کار روزمره خانگی توصیه نمی‌شود`, shot: `منوی ابزارهای تخصصی امنیت شبکه و تست نفوذ` }
+        };
+        const d = distros[simState.selectedDistro] || distros.debian;
+        return `
+          <div class="lab-box">
+            <h3 style="margin:0; color:var(--secondary);">کاوشگر کهکشان توزیع‌ها + شبیه‌سازی اسکرین‌شات <bdi dir="ltr">distrowatch.com</bdi></h3>
+            <div class="distro-grid">
+              ${Object.keys(distros).map(k => `
+                <button type="button" class="distro-card ${simState.selectedDistro === k ? `is-active` : ``}" onclick="selectDistro('${k}')">
+                  <strong style="color:var(--secondary);">${distros[k].name}</strong>
+                  <small style="color:var(--on-surface-variant);">${distros[k].base}</small>
+                </button>
+              `).join(``)}
+            </div>
+            <div class="info-card is-highlight">
+              <h4>${d.name} — تبار: ${d.base}</h4>
+              <p><strong>شبیه‌ساز نمای محیط کاربری:</strong> ${d.shot}</p>
+              <p><strong>مزایا:</strong> ${d.pros}</p>
+              <p><strong>محدودیت‌ها:</strong> ${d.cons}</p>
+            </div>
+            <div class="info-card">
+              <h4>چالش انتخاب توزیع: کاربر ویندوزی مبتدی برای رایانه شخصی خانگی کدام را انتخاب کند؟</h4>
+              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-xs);">
+                <button type="button" class="btn" onclick="checkDistroScenario('arch')">Arch Linux</button>
+                <button type="button" class="btn" onclick="checkDistroScenario('mint')">Linux Mint</button>
+                <button type="button" class="btn" onclick="checkDistroScenario('alpine')">Alpine 5MB</button>
+              </div>
+              ${simState.distroScenarioAns ? `<p style="margin-top:var(--space-xs); color:${simState.distroScenarioAns === `mint` ? `var(--positive)` : `var(--error)`};">${simState.distroScenarioAns === `mint` ? `صحیح! مینت بر پایه اوبونتو با محیطی آشنا برای کاربران ویندوزی ساخته شده است.` : `خیر! آرک برای کاربران پیشرفته و آلپاین ۵ مگابایتی برای کار خاص و سبک است.`}</p>` : ``}
+            </div>
+          </div>
+        `;
+      }
+
+      if (key === `kernel_shell`) {
+        const steps = [
+          `۱. کاربر با ماوس یا صفحه‌کلید دستور «${simState.shellCommand}» را در رابط کاربری (پوسته) ثبت می‌کند.`,
+          `۲. رابط کاربری (پوسته / Shell) فرمان را ترجمه کرده و به هسته (Kernel) می‌فرستد.`,
+          `۳. هسته (Kernel) منابع سخت‌افزاری را مدیریت و عملیات را اجرا کرده و نتیجه را به پوسته برمی‌گرداند.`,
+          `۴. رابط کاربری (پوسته) خروجی را روی نمایشگر به کاربر نشان می‌دهد.`
+        ];
+        return `
+          <div class="lab-box">
+            <h3 style="margin:0; color:var(--secondary);">شبیه‌ساز زنده ارتباط کاربر، پوسته (UI/Shell) و هسته (Kernel)</h3>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:end;">
+              <div class="field-group" style="flex:1; min-width:200px;">
+                <label for="cmd-select">انتخاب فرمان کاربر:</label>
+                <select id="cmd-select" class="field-select" onchange="setShellCommand(this.value)">
+                  <option value="باز کردن مرورگر" ${simState.shellCommand === `باز کردن مرورگر` ? `selected` : ``}>کلیک ماوس: باز کردن مرورگر</option>
+                  <option value="ذخیره فایل متنی" ${simState.shellCommand === `ذخیره فایل متنی` ? `selected` : ``}>صفحه‌کلید: ذخیره فایل روی هارد</option>
+                  <option value="تنظیم روشنایی" ${simState.shellCommand === `تنظیم روشنایی` ? `selected` : ``}>تنظیم سخت‌افزار نمایشگر</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="advanceShellStep()">گام بعدی انتقال سیگنال</button>
+            </div>
+            <div class="os-layer-stack">
+              <div class="os-layer ${simState.shellStep === 0 || simState.shellStep === 3 ? `is-lit` : ``}">
+                <strong>لایه ۳: کاربر (ماوس و صفحه‌کلید)</strong>
+                <span class="badge-pill">${simState.shellStep === 0 ? `در حال ارسال دستور` : simState.shellStep === 3 ? `در حال مشاهده نتیجه` : `آماده`}</span>
+              </div>
+              <div class="os-layer ${simState.shellStep === 1 || simState.shellStep === 3 ? `is-lit` : ``}">
+                <strong>لایه ۲: رابط کاربری / پوسته (UI / Shell)</strong>
+                <span class="badge-pill">${simState.shellStep === 1 ? `ارسال به هسته` : simState.shellStep === 3 ? `نمایش پاسخ به کاربر` : `واسط`}</span>
+              </div>
+              <div class="os-layer ${simState.shellStep === 2 ? `is-lit` : ``}">
+                <strong>لایه ۱: هسته (Kernel) — اصل کد سیستم‌عامل</strong>
+                <span class="badge-pill">${simState.shellStep === 2 ? `در حال اجرا و بازگشت نتیجه` : `ثابت و مشترک در همه لینوکس‌ها`}</span>
+              </div>
+            </div>
+            <div class="feedback-box is-good"><strong>وضعیت کنونی:</strong> ${steps[simState.shellStep]}</div>
+          </div>
+        `;
+      }
+
+      if (key === `executables`) {
+        const matrix = {
+          windows: [`.exe`, `.msi`],
+          macos: [`.dmg`, `.pkg`],
+          redhat: [`.rpm`],
+          arch: [`.pkg`],
+          debian: [`.deb`],
+          android: [`.apk`]
+        };
+        const exts = [`.exe`, `.msi`, `.dmg`, `.pkg`, `.rpm`, `.deb`, `.apk`];
+        const ok = matrix[simState.fileTestTarget] && matrix[simState.fileTestTarget].includes(simState.fileTestExt);
+        return `
+          <div class="lab-box">
+            <h3 style="margin:0; color:var(--secondary);">آزمایشگاه تطبیق فایل‌های اجرایی (Binary Executables)</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:var(--space-md);">
+              <div class="field-group">
+                <label for="exec-ext">فایل اجرایی ورودی:</label>
+                <select id="exec-ext" class="field-select" onchange="setExecTest(this.value, null)">
+                  ${exts.map(e => `<option value="${e}" ${simState.fileTestExt === e ? `selected` : ``}>${e}</option>`).join(``)}
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="exec-os">سیستم‌عامل مقصد:</label>
+                <select id="exec-os" class="field-select" onchange="setExecTest(null, this.value)">
+                  <option value="windows" ${simState.fileTestTarget === `windows` ? `selected` : ``}>Windows</option>
+                  <option value="macos" ${simState.fileTestTarget === `macos` ? `selected` : ``}>macOS</option>
+                  <option value="redhat" ${simState.fileTestTarget === `redhat` ? `selected` : ``}>Red Hat / Fedora</option>
+                  <option value="arch" ${simState.fileTestTarget === `arch` ? `selected` : ``}>Arch Linux</option>
+                  <option value="debian" ${simState.fileTestTarget === `debian` ? `selected` : ``}>Debian / Ubuntu</option>
+                  <option value="android" ${simState.fileTestTarget === `android` ? `selected` : ``}>Android</option>
+                </select>
+              </div>
+            </div>
+            <div class="feedback-box ${ok ? `is-good` : `is-bad`}">
+              <strong>${ok ? `سازگاری بومی تأیید شد!` : `خطای فرمت دودویی ناسازگار!`}</strong>
+              <p style="margin:var(--space-xs) 0 0;">
+                ${ok
+                  ? `فایل <bdi dir="ltr">${simState.fileTestExt}</bdi> فرمت استاندارد سیستم‌عامل انتخابی است و به‌درستی اجرا می‌شود.`
+                  : `فایل <bdi dir="ltr">${simState.fileTestExt}</bdi> متعلق به این سیستم‌عامل نیست! برای سیستم مقصد باید پسوند <bdi dir="ltr">${matrix[simState.fileTestTarget].join(` یا `)}</bdi> یا نسخه متن‌باز آن را تهیه کرد.`}
+              </p>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>سیستم‌عامل</th><th>پسوند فایل اجرایی</th></tr></thead>
+              <tbody>
+                <tr><td>Windows</td><td><bdi dir="ltr">.exe, .msi</bdi></td></tr>
+                <tr><td>macOS</td><td><bdi dir="ltr">.dmg, .pkg</bdi></td></tr>
+                <tr><td>Red Hat</td><td><bdi dir="ltr">.rpm</bdi></td></tr>
+                <tr><td>Arch Linux</td><td><bdi dir="ltr">.pkg</bdi></td></tr>
+                <tr><td>Debian</td><td><bdi dir="ltr">.deb</bdi></td></tr>
+                <tr><td>Android</td><td><bdi dir="ltr">.apk</bdi></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (key === `iso`) {
+        return `
+          <div class="lab-box">
+            <h3 style="margin:0; color:var(--secondary);">شبیه‌ساز درایو مجازی و استاندارد <bdi dir="ltr">.iso</bdi></h3>
+            <p style="margin:0; color:var(--on-surface-variant);">فایل <bdi dir="ltr">debian-live.iso</bdi> را بدون دیسک فیزیکی و بدون دستگاه Writer داخل درایو مجازی بارگذاری کن:</p>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-primary" onclick="toggleVirtualIso()">
+                ${simState.isoInserted ? `خارج کردن ایمیج از درایو مجازی (Unmount)` : `بارگذاری فایل .iso در Daemon Tools (Mount)`}
+              </button>
+              <span class="badge-pill ${simState.isoInserted ? `is-done` : `is-warn`}">${simState.isoInserted ? `درایو مجازی فعال (E:)` : `درایو خالی`}</span>
+            </div>
+            <div class="info-card ${simState.isoInserted ? `is-highlight` : ``}">
+              <h4>${simState.isoInserted ? `ایمیج با موفقیت بدون CD فیزیکی اجرا شد!` : `درایو مجازی آماده دریافت فایل ISO`}</h4>
+              <p>${simState.isoInserted ? `شبیه‌ساز درایو مجازی (مانند Daemon Tools) محتوای ایمیج .iso را مانند یک CD واقعی خواند؛ هزینه خرید دیسک و رایتر حذف شد. برای ویرایش یا ساخت ایمیج هم ابزارهایی مثل UltraISO (و جایگزین‌های آن در alternativeto.net) کاربرد دارند.` : `روی دکمه بالا کلیک کن تا اثر حذف فرمت‌های پراکنده (.img, .nrg, .bin) و استانداردسازی .iso را ببینی.`}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (key === `live_vs_install`) {
+        const scenarios = [
+          { s: `رایانه مشتری ویروسی شده و داخل سیستم‌عاملش امکان اسکن ایمن وجود ندارد.`, best: `live`, why: `با اجرای زنده (Live) سیستم را موقتاً و مستقل از هارد آلوده بالا می‌آورید و ویروس‌یابی می‌کنید.` },
+          { s: `دانش‌آموزی می‌خواهد در تمام سال تحصیلی پروژه‌ها، کدها و نرم‌افزارهایش را با سرعت بالا ذخیره نگه دارد.`, best: `install`, why: `نصب روی هارد دیسک سرعت بهتر، پایداری بالاتر و ذخیره راحت کارها و برنامه‌ها را فراهم می‌کند.` },
+          { s: `در فروشگاه می‌خواهید سلامت قطعات یک لپ‌تاپ بدون سیستم‌عامل را در ۳ دقیقه چک کنید.`, best: `live`, why: `نسخه Live در چند دقیقه بدون نصب و تغییر هارد، سخت‌افزار را آزمایش می‌کند.` }
+        ];
+        const cur = scenarios[simState.liveScenarioIdx];
+        return `
+          <div class="lab-box">
+            <h3 style="margin:0; color:var(--secondary);">دروازه تصمیم‌گیری تکنسین: نصب دائم یا اجرای زنده (Live)؟</h3>
+            <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+              ${scenarios.map((_, i) => `<button type="button" class="btn ${simState.liveScenarioIdx === i ? `btn-primary` : ``}" onclick="setLiveScenario(${i})">سناریو ${i + 1}</button>`).join(``)}
+            </div>
+            <div class="info-card is-highlight">
+              <h4>سناریوی واقعی:</h4>
+              <p>${cur.s}</p>
+            </div>
+            <div class="door-pair">
+              <button type="button" class="door-card ${simState.liveDoor === `install` ? `is-active` : ``}" onclick="chooseLiveDoor('install')">
+                <h4 style="margin:0; color:var(--primary);">دروازه اول: نصب دائم روی هارد دیسک</h4>
+                <p style="margin:var(--space-xs) 0 0; color:var(--on-surface-variant);">سرعت و پایداری بالا + ذخیره دائمی، اما وقت‌گیر و تغییر هارد</p>
+              </button>
+              <button type="button" class="door-card ${simState.liveDoor === `live` ? `is-active` : ``}" onclick="chooseLiveDoor('live')">
+                <h4 style="margin:0; color:var(--secondary);">دروازه دوم: اجرای زنده (Live) از فلش/CD</h4>
+                <p style="margin:var(--space-xs) 0 0; color:var(--on-surface-variant);">سریع و موقت بدون تغییر هارد، اما کندتر و با نرم‌افزارهای ثابت</p>
+              </button>
+            </div>
+            ${simState.liveDoor ? `
+              <div class="feedback-box ${simState.liveDoor === cur.best ? `is-good` : `is-bad`}">
+                <strong>${simState.liveDoor === cur.best ? `انتخاب تکنسین حرفه‌ای!` : `انتخاب مناسب این سناریو نیست!`}</strong>
+                <p style="margin:var(--space-xs) 0 0;">${cur.why}</p>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }
+
+      // debian_iso
+      const parts = [
+        { seg: `debian`, desc: `بخش ۱: نشان‌دهنده نام توزیع لینوکس (دبیان) است.` },
+        { seg: `live`, desc: `بخش ۲: نشان می‌دهد این فایل ایزو، نسخه «اجرای زنده (Live)» بدون نیاز به نصب است.` },
+        { seg: `12.9.0`, desc: `بخش ۳: شماره نسخه (ورژن) دبیان است. بسته به تاریخ دانلود ممکن است جدیدتر باشد.` },
+        { seg: `amd64`, desc: `بخش ۴: معماری پردازنده ۶۴ بیتی سازگار با رایانه‌های خانگی هر دو شرکت Intel و AMD است (نه فقط AMD!).` },
+        { seg: `gnome`, desc: `بخش ۵: نسخه پوسته (رابط گرافیکی گنوم) نصب‌شده در این فایل ایزو است.` },
+        { seg: `.iso`, desc: `پسوند استاندارد فایل ایمیج دیسک نصب یا اجرای لینوکس.` }
+      ];
+      const builtStr = simState.isoBuilt.join(`-`).replace(`-.iso`, `.iso`);
+      const targetStr = `debian-live-12.9.0-amd64-gnome.iso`;
+      const tokens = [`gnome`, `12.9.0`, `debian`, `.iso`, `amd64`, `live`];
+      return `
+        <div class="lab-box">
+          <h3 style="margin:0; color:var(--secondary);">کالبدشکاف تعاملی نام فایل ایزو دبیان (از چپ به راست)</h3>
+          <div class="iso-token-bar">
+            ${parts.map((p, i) => `<button type="button" class="iso-seg ${simState.isoPartIdx === i ? `is-active` : ``}" onclick="selectIsoPart(${i})">${p.seg}</button>`).join(``)}
+          </div>
+          <div class="feedback-box is-good">${parts[simState.isoPartIdx].desc}</div>
+
+          <div class="info-card">
+            <h4>چالش بازسازی نام فایل استاندارد دبیان (از چپ به راست بچینید):</h4>
+            <div class="drag-pool" style="direction:ltr;">
+              ${tokens.map(t => `<button type="button" class="chip-btn ${simState.isoBuilt.includes(t) ? `is-used` : ``}" onclick="pushIsoToken('${t}')" ${simState.isoBuilt.includes(t) ? `disabled` : ``}>${t}</button>`).join(``)}
+            </div>
+            <p dir="ltr" style="font-family:var(--font-mono); color:var(--secondary); margin-top:var(--space-sm); text-align:center;">
+              ${builtStr || `...`}
+            </p>
+            <div style="display:flex; gap:var(--space-sm);">
+              <button type="button" class="btn" onclick="resetIsoBuilder()">بازچینی</button>
+            </div>
+            ${simState.isoBuilt.length === 6 ? `
+              <div class="feedback-box ${builtStr === targetStr ? `is-good` : `is-bad`}">
+                ${builtStr === targetStr ? `آفرین! ساختار دقیق نام‌گذاری دبیان را بازسازی کردی (+۲۵ XP).` : `ترتیب استاندارد باید به شکل <bdi dir="ltr">debian-live-12.9.0-amd64-gnome.iso</bdi> باشد.`}
+              </div>
+            ` : ``}
+          </div>
+        </div>
+      `;
+    }
+
+    // Lab Handlers (hoisted functions)
+    function setHistoryEra(i) { simState.eraIdx = i; renderMainStage(); }
+    function setCourtCase(i) { simState.courtCase = i; simState.courtVerdict = null; renderMainStage(); }
+    function judgeCourt(v) {
+      simState.courtVerdict = v;
+      const expected = simState.courtCase === 1;
+      if (v === expected) { appState.xp += 20; persistState(); updateHUD(); }
+      renderMainStage();
+    }
+    function pushHistoryPuzzle(item) {
+      if (!simState.puzzleOrder.includes(item)) simState.puzzleOrder.push(item);
+      renderMainStage();
+    }
+    function resetHistoryPuzzle() { simState.puzzleOrder = []; renderMainStage(); }
+    function selectDistro(k) { simState.selectedDistro = k; renderMainStage(); }
+    function checkDistroScenario(k) {
+      simState.distroScenarioAns = k;
+      if (k === `mint`) { appState.xp += 20; persistState(); updateHUD(); }
+      renderMainStage();
+    }
+    function setShellCommand(v) { simState.shellCommand = v; simState.shellStep = 0; renderMainStage(); }
+    function advanceShellStep() { simState.shellStep = (simState.shellStep + 1) % 4; renderMainStage(); }
+    function setExecTest(ext, os) {
+      if (ext) simState.fileTestExt = ext;
+      if (os) simState.fileTestTarget = os;
+      renderMainStage();
+    }
+    function toggleVirtualIso() {
+      simState.isoInserted = !simState.isoInserted;
+      if (simState.isoInserted) { appState.xp += 15; persistState(); updateHUD(); }
+      renderMainStage();
+    }
+    function setLiveScenario(i) { simState.liveScenarioIdx = i; simState.liveDoor = null; renderMainStage(); }
+    function chooseLiveDoor(d) { simState.liveDoor = d; renderMainStage(); }
+    function selectIsoPart(i) { simState.isoPartIdx = i; renderMainStage(); }
+    function pushIsoToken(t) {
+      if (!simState.isoBuilt.includes(t)) simState.isoBuilt.push(t);
+      if (simState.isoBuilt.join(`-`).replace(`-.iso`, `.iso`) === `debian-live-12.9.0-amd64-gnome.iso`) {
+        appState.xp += 25; persistState(); updateHUD();
+      }
+      renderMainStage();
+    }
+    function resetIsoBuilder() { simState.isoBuilt = []; renderMainStage(); }
+
+    // =========================================================================
+    // MISSION QUIZ RENDERER
+    // =========================================================================
+    function renderMissionQuiz(m) {
+      const qIdx = simState.missionQuizIdx % m.quiz.length;
+      const q = m.quiz[qIdx];
+      const ans = simState.missionQuizAnswered;
+      return `
+        <div class="quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge-pill is-pink">پرسش ${qIdx + 1} از ${m.quiz.length}</span>
+            <span class="badge-pill is-warn">پاداش تکمیل مأموریت: +۱۰۰ XP و نشان</span>
+          </div>
+          <h3 style="margin:0;">${q.q}</h3>
+          <div class="opt-list">
+            ${q.opts.map((opt, i) => {
+              let cls = ``;
+              if (ans !== null) {
+                if (i === q.ans) cls = `is-correct`;
+                else if (i === ans) cls = `is-wrong`;
+              }
+              return `<button type="button" class="opt-btn ${cls}" onclick="answerMissionQuiz(${i})" ${ans !== null ? `disabled` : ``}><span>${i + 1})</span><span>${opt}</span></button>`;
+            }).join(``)}
+          </div>
+          ${ans !== null ? `
+            <div class="feedback-box ${ans === q.ans ? `is-good` : `is-bad`}">
+              <strong>${ans === q.ans ? `پاسخ کاملاً صحیح! (+۲۵ XP)` : `خطای مفهومی شناسایی شد (${q.trap})`}</strong>
+              <p style="margin:var(--space-xs) 0 0;">${q.why}</p>
+            </div>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              ${qIdx + 1 < m.quiz.length
+                ? `<button type="button" class="btn btn-primary" onclick="nextMissionQuiz()">پرسش بعدی مأموریت ←</button>`
+                : `<button type="button" class="btn btn-cyan" onclick="finishCurrentMission()">ثبت تکمیل مأموریت و رفتن به مأموریت بعد ←</button>`}
+            </div>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    function answerMissionQuiz(optIdx) {
+      const m = MISSIONS[appState.activeMission];
+      const q = m.quiz[simState.missionQuizIdx % m.quiz.length];
+      simState.missionQuizAnswered = optIdx;
+      recordTopicAttempt(m.key, optIdx === q.ans, q.trap);
+      renderMainStage();
+    }
+
+    function nextMissionQuiz() {
+      simState.missionQuizIdx += 1;
+      simState.missionQuizAnswered = null;
+      renderMainStage();
+    }
+
+    function finishCurrentMission() {
+      completeMission(appState.activeMission);
+      simState.missionQuizIdx = 0;
+      simState.missionQuizAnswered = null;
+      if (appState.activeMission + 1 < MISSIONS.length) {
+        selectMission(appState.activeMission + 1);
+      } else {
+        switchAppMode(`boss`);
+      }
+    }
+
+    // =========================================================================
+    // FINAL BOSS EXAM ENGINE (80+ UNIQUE BANK -> 20 RANDOMIZED PER ATTEMPT)
+    // =========================================================================
+    let examSession = {
+      active: false,
+      submitted: false,
+      questions: [], // [{ topic, level, type, prompt, shuffledOpts, correctIdx, userIdx, trap, explain }]
+      currentIdx: 0
+    };
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function startNewBossExam() {
+      // Stratified sampling: 20% conceptual(4), 30% app(6), 30% analytical(6), 20% advanced(4)
+      const byLevel = (lvl) => shuffleArr(Q_BANK.filter(q => q[1] === lvl));
+      const picked = [
+        ...byLevel(`مفهومی`).slice(0, 4),
+        ...byLevel(`کاربردی`).slice(0, 6),
+        ...byLevel(`تحلیلی`).slice(0, 6),
+        ...byLevel(`پیشرفته`).slice(0, 4)
+      ];
+      const finalSet = shuffleArr(picked).map(q => {
+        const optsRaw = q[4].split(`|`).map((txt, idx) => ({ txt, isRight: idx === q[5] }));
+        const shuffled = shuffleArr(optsRaw);
+        return {
+          topic: q[0],
+          level: q[1],
+          type: q[2],
+          prompt: q[3],
+          shuffledOpts: shuffled.map(o => o.txt),
+          correctIdx: shuffled.findIndex(o => o.isRight),
+          userIdx: null,
+          trap: q[6],
+          explain: q[7]
+        };
+      });
+
+      examSession = { active: true, submitted: false, questions: finalSet, currentIdx: 0 };
+      renderMainStage();
+    }
+
+    function selectExamOption(qIdx, optIdx) {
+      if (examSession.submitted) return;
+      examSession.questions[qIdx].userIdx = optIdx;
+      renderMainStage();
+    }
+
+    function jumpExamQuestion(idx) {
+      examSession.currentIdx = idx;
+      renderMainStage();
+    }
+
+    function submitBossExam() {
+      let score = 0;
+      const details = [];
+      examSession.questions.forEach(q => {
+        const isCorrect = q.userIdx === q.correctIdx;
+        if (isCorrect) score += 1;
+        recordTopicAttempt(q.topic, isCorrect, q.trap);
+        details.push({
+          topic: q.topic,
+          level: q.level,
+          prompt: q.prompt,
+          isCorrect,
+          trap: q.trap,
+          chosen: q.userIdx !== null ? q.shuffledOpts[q.userIdx] : `بی‌پاسخ`,
+          correctAns: q.shuffledOpts[q.correctIdx]
+        });
+      });
+
+      const pct = Math.round((score / examSession.questions.length) * 100);
+      if (pct >= 70 && !appState.badges.includes(`b10`)) {
+        appState.badges.push(`b10`);
+        appState.xp += 200;
+        appState.coins += 100;
+      }
+
+      appState.examHistory.unshift({
+        id: `EX-${Date.now().toString().slice(-5)}`,
+        studentName: appState.studentName,
+        date: new Date().toLocaleDateString(`fa-IR`),
+        score,
+        total: examSession.questions.length,
+        pct,
+        details
+      });
+      if (appState.examHistory.length > 25) appState.examHistory.pop();
+
+      examSession.submitted = true;
+      persistState();
+      updateHUD();
+      renderMainStage();
+    }
+
+    function renderBossExam(stage) {
+      if (!examSession.active) {
+        stage.innerHTML = `
+          <section class="panel">
+            <p class="hero-kicker">FINAL BOSS // نبرد نهایی هسته دانش لینوکس</p>
+            <h2 class="hero-title">آزمون تصادفی استاندارد (۲۰ سؤال از بانک ${Q_BANK.length} سؤالی)</h2>
+            <p class="hero-desc">در هر بار شرکت، ۲۰ پرسش جدید با ترتیب تصادفی سؤالات و گزینه‌ها انتخاب می‌شود (۲۰٪ مفهومی، ۳۰٪ کاربردی، ۳۰٪ تحلیلی، ۲۰٪ پیشرفته) که تمام موضوعات پودمان را با تله‌های مفهومی دقیق می‌سنجد.</p>
+            <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+              <div class="kpi-tile"><div class="kpi-label">حجم بانک سؤال</div><div class="kpi-val">${Q_BANK.length}</div></div>
+              <div class="kpi-tile"><div class="kpi-label">سؤال در هر آزمون</div><div class="kpi-val">20</div></div>
+              <div class="kpi-tile"><div class="kpi-label">آزمون‌های ثبت‌شده</div><div class="kpi-val">${appState.examHistory.length}</div></div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startNewBossExam()">آغاز آزمون تصادفی جدید</button>
+          </section>
+        `;
+        return;
+      }
+
+      if (examSession.submitted) {
+        const last = appState.examHistory[0];
+        stage.innerHTML = `
+          <section class="panel is-cyan">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-md); align-items:center;">
+              <div>
+                <p class="hero-kicker">کارنامه تحلیل هوشمند // ${last.studentName}</p>
+                <h2 class="hero-title">نمره نهایی: ${last.score} از ${last.total} (${last.pct}%)</h2>
+              </div>
+              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="startNewBossExam()">آزمون تصادفی جدید</button>
+                <button type="button" class="btn btn-cyan" onclick="startWeakPractice()">تمرین هوشمند نقاط ضعف</button>
+              </div>
+            </div>
+            <div style="display:grid; gap:var(--space-md); margin-top:var(--space-lg);">
+              ${examSession.questions.map((q, idx) => {
+                const ok = q.userIdx === q.correctIdx;
+                return `
+                  <article class="feedback-box ${ok ? `is-good` : `is-bad`}">
+                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+                      <strong>سؤال ${idx + 1} (${q.level} — ${q.type})</strong>
+                      <span class="badge-pill ${ok ? `is-done` : `is-pink`}">${ok ? `صحیح` : `نادرست`}</span>
+                    </div>
+                    <p style="margin:0 0 var(--space-xs);">${q.prompt}</p>
+                    <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">
+                      <strong>پاسخ شما:</strong> ${q.userIdx !== null ? q.shuffledOpts[q.userIdx] : `بی‌پاسخ`} |
+                      <strong style="color:var(--positive);">پاسخ درست:</strong> ${q.shuffledOpts[q.correctIdx]}
+                    </p>
+                    <p style="margin:var(--space-xs) 0 0; font-size:0.88rem;">
+                      <strong>تحلیل علمی و علت رد سایر گزینه‌ها:</strong> ${q.explain}
+                      ${!ok ? `<br><strong style="color:var(--tertiary);">دام مفهومی عامل خطا:</strong> ${q.trap}` : ``}
+                    </p>
+                  </article>
+                `;
+              }).join(``)}
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      const q = examSession.questions[examSession.currentIdx];
+      const answeredCount = examSession.questions.filter(x => x.userIdx !== null).length;
+      stage.innerHTML = `
+        <section class="panel">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-bottom:var(--space-md);">
+            <span class="badge-pill is-pink">سؤال ${examSession.currentIdx + 1} از 20 // ${q.level} — ${q.type}</span>
+            <span class="badge-pill">پاسخ‌داده‌شده: ${answeredCount}/20</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:var(--space-md);">
+            ${examSession.questions.map((item, idx) => `
+              <button type="button" class="btn ${idx === examSession.currentIdx ? `btn-primary` : item.userIdx !== null ? `btn-cyan` : ``}" style="min-width:44px; padding:4px 8px;" onclick="jumpExamQuestion(${idx})">${idx + 1}</button>
+            `).join(``)}
+          </div>
+          <div class="quiz-card">
+            <h3 style="margin:0;">${q.prompt}</h3>
+            <div class="opt-list">
+              ${q.shuffledOpts.map((opt, idx) => `
+                <button type="button" class="opt-btn ${q.userIdx === idx ? `is-selected` : ``}" onclick="selectExamOption(${examSession.currentIdx}, ${idx})">
+                  <span>${idx + 1})</span><span>${opt}</span>
+                </button>
+              `).join(``)}
+            </div>
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);">
+              <div style="display:flex; gap:var(--space-sm);">
+                <button type="button" class="btn" onclick="jumpExamQuestion(${Math.max(0, examSession.currentIdx - 1)})" ${examSession.currentIdx === 0 ? `disabled` : ``}>قبلی</button>
+                <button type="button" class="btn btn-cyan" onclick="jumpExamQuestion(${Math.min(19, examSession.currentIdx + 1)})" ${examSession.currentIdx === 19 ? `disabled` : ``}>بعدی</button>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="submitBossExam()">ثبت نهایی و تحلیل هوشمند آزمون</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // SMART TARGETED PRACTICE FOR WEAK TOPICS
+    // =========================================================================
+    let weakSession = { questions: [], idx: 0, answered: null };
+
+    function startWeakPractice() {
+      appState.mode = `weak`;
+      // Find topics with highest wrong ratio or untested
+      const sortedTopics = MISSIONS.map(m => {
+        const st = appState.topicStats[m.key] || { correct: 0, wrong: 0 };
+        const total = st.correct + st.wrong;
+        const errRate = total === 0 ? 0.5 : st.wrong / total;
+        return { key: m.key, errRate };
+      }).sort((a, b) => b.errRate - a.errRate);
+
+      const weakKeys = sortedTopics.slice(0, 3).map(t => t.key);
+      const pool = shuffleArr(Q_BANK.filter(q => weakKeys.includes(q[0]))).slice(0, 5).map(q => {
+        const optsRaw = q[4].split(`|`).map((txt, idx) => ({ txt, isRight: idx === q[5] }));
+        const shuffled = shuffleArr(optsRaw);
+        return {
+          topic: q[0], level: q[1], prompt: q[3],
+          opts: shuffled.map(o => o.txt),
+          correctIdx: shuffled.findIndex(o => o.isRight),
+          trap: q[6], explain: q[7]
+        };
+      });
+      weakSession = { questions: pool, idx: 0, answered: null };
+      persistState();
+      updateHUD();
+      renderMainStage();
+    }
+
+    function answerWeakQ(optIdx) {
+      const q = weakSession.questions[weakSession.idx];
+      weakSession.answered = optIdx;
+      recordTopicAttempt(q.topic, optIdx === q.correctIdx, q.trap);
+      renderMainStage();
+    }
+
+    function nextWeakQ() {
+      weakSession.idx += 1;
+      weakSession.answered = null;
+      renderMainStage();
+    }
+
+    function renderWeakPractice(stage) {
+      if (!weakSession.questions.length || weakSession.idx >= weakSession.questions.length) {
+        stage.innerHTML = `
+          <section class="panel is-cyan">
+            <h2 class="hero-title">تمرین هدفمند نقاط ضعف تکمیل شد!</h2>
+            <p class="hero-desc">هسته دانش بر اساس خطاهای قبلی شما بازسازی شد.</p>
+            <button type="button" class="btn btn-primary" onclick="switchAppMode('missions')">بازگشت به مأموریت‌ها</button>
+          </section>
+        `;
+        return;
+      }
+      const q = weakSession.questions[weakSession.idx];
+      const ans = weakSession.answered;
+      stage.innerHTML = `
+        <section class="panel is-purple">
+          <p class="hero-kicker">تمرین هوشمند تقویتی // مبحث نیازمند تقویت: ${q.topic.toUpperCase()}</p>
+          <h2 class="hero-title">تقویت نقطه ضعف (${weakSession.idx + 1} از ${weakSession.questions.length})</h2>
+          <div class="quiz-card">
+            <h3 style="margin:0;">${q.prompt}</h3>
+            <div class="opt-list">
+              ${q.opts.map((opt, idx) => {
+                let cls = ``;
+                if (ans !== null) {
+                  if (idx === q.correctIdx) cls = `is-correct`;
+                  else if (idx === ans) cls = `is-wrong`;
+                }
+                return `<button type="button" class="opt-btn ${cls}" onclick="answerWeakQ(${idx})" ${ans !== null ? `disabled` : ``}><span>${idx + 1})</span><span>${opt}</span></button>`;
+              }).join(``)}
+            </div>
+            ${ans !== null ? `
+              <div class="feedback-box ${ans === q.correctIdx ? `is-good` : `is-bad`}">
+                <strong>${ans === q.correctIdx ? `عالی! تسلط روی این تله افزایش یافت.` : `تله مفهومی: ${q.trap}`}</strong>
+                <p style="margin:var(--space-xs) 0 0;">${q.explain}</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="nextWeakQ()">پرسش تقویتی بعدی ←</button>
+            ` : ``}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // TEACHER DASHBOARD (ANALYTICS, MISTAKES, RANDOM EXAM & CSV REPORT)
+    // =========================================================================
+    let teacherState = { selectedExamIdx: 0, generatedPreview: null };
+
+    function selectTeacherExam(i) { teacherState.selectedExamIdx = i; renderMainStage(); }
+
+    function generatePrintableExam() {
+      const subset = shuffleArr(Q_BANK).slice(0, 10);
+      teacherState.generatedPreview = subset;
+      renderMainStage();
+    }
+
+    function downloadTeacherReport() {
+      const rows = [`Student,ExamID,Date,Score,Total,Percent`];
+      appState.examHistory.forEach(ex => {
+        rows.push(`"${ex.studentName}","${ex.id}","${ex.date}",${ex.score},${ex.total},${ex.pct}%`);
+      });
+      if (appState.examHistory.length === 0) {
+        rows.push(`"${appState.studentName}","NO_EXAM","-",0,20,0%`);
+      }
+      rows.push(``);
+      rows.push(`Topic,Correct,Wrong`);
+      MISSIONS.forEach(m => {
+        const st = appState.topicStats[m.key] || { correct: 0, wrong: 0 };
+        rows.push(`"${m.title}",${st.correct},${st.wrong}`);
+      });
+      const csv = `\uFEFF` + rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `linux_odyssey_teacher_report.csv`
+        });
+      }
+    }
+
+    function downloadRandomExamTxt() {
+      const set = teacherState.generatedPreview || shuffleArr(Q_BANK).slice(0, 20);
+      const lines = [`آزمون تصادفی پودمان دوم لینوکس - تولید شده توسط LINUX ODYSSEY`, ``];
+      set.forEach((q, i) => {
+        lines.push(`${i + 1}. [${q[1]} - ${q[2]}] ${q[3]}`);
+        q[4].split(`|`).forEach((opt, oi) => lines.push(`   ${oi + 1}) ${opt}`));
+        lines.push(`   پاسخ صحیح: گزینه ${q[5] + 1} | توضیح: ${q[7]}`);
+        lines.push(``);
+      });
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: `\uFEFF` + lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `linux_odyssey_randomized_exam.txt`
+        });
+      }
+    }
+
+    function renderTeacherDashboard(stage) {
+      const mistakes = Object.entries(appState.commonMistakes).sort((a, b) => b[1] - a[1]);
+      const avgPct = appState.examHistory.length
+        ? Math.round(appState.examHistory.reduce((s, x) => s + x.pct, 0) / appState.examHistory.length)
+        : 0;
+      const selectedEx = appState.examHistory[teacherState.selectedExamIdx];
+
+      stage.innerHTML = `
+        <section class="panel is-cyan">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-md); align-items:center;">
+            <div>
+              <p class="hero-kicker">TEACHER ANALYTICS // پنل تخصصی هنرآموز</p>
+              <h2 class="hero-title">تحلیل عملکرد هنرجو، خطاهای رایج و تولید آزمون</h2>
+            </div>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="downloadTeacherReport()">دانلود گزارش تحلیلی (CSV)</button>
+              <button type="button" class="btn btn-cyan" onclick="generatePrintableExam()">تولید آزمون تصادفی جدید</button>
+              <button type="button" class="btn" onclick="downloadRandomExamTxt()">دانلود فایل آزمون (TXT)</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-top:var(--space-lg);">
+            <div class="kpi-tile"><div class="kpi-label">هنرجوی فعال</div><div class="kpi-val" style="font-size:1.1rem;">${appState.studentName}</div></div>
+            <div class="kpi-tile"><div class="kpi-label">میانگین نمره آزمون</div><div class="kpi-val">${avgPct}%</div></div>
+            <div class="kpi-tile"><div class="kpi-label">مأموریت‌های تکمیل‌شده</div><div class="kpi-val">${appState.completedMissions.length}/9</div></div>
+            <div class="kpi-tile"><div class="kpi-label">کل XP کسب‌شده</div><div class="kpi-val" style="color:var(--primary);">${appState.xp}</div></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3 style="margin-top:0; color:var(--secondary);">آمار عملکرد بر اساس موضوعات کتاب</h3>
+          <table class="data-table">
+            <thead><tr><th>موضوع / مأموریت</th><th>پاسخ درست</th><th>پاسخ نادرست</th><th>درصد تسلط</th></tr></thead>
+            <tbody>
+              ${MISSIONS.map(m => {
+                const st = appState.topicStats[m.key] || { correct: 0, wrong: 0 };
+                const tot = st.correct + st.wrong;
+                const p = tot ? Math.round((st.correct / tot) * 100) : 0;
+                return `<tr><td>${m.title}</td><td style="color:var(--positive);">${st.correct}</td><td style="color:var(--error);">${st.wrong}</td><td>${tot ? `${p}%` : `بدون داده`}</td></tr>`;
+              }).join(``)}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="panel is-purple">
+          <h3 style="margin-top:0; color:var(--tertiary);">خطاها و دام‌های مفهومی پرتکرار</h3>
+          ${mistakes.length ? `
+            <div class="card-grid">
+              ${mistakes.map(([trap, cnt]) => `
+                <div class="info-card">
+                  <h4>${trap}</h4>
+                  <p>تعداد تکرار خطا: <strong style="color:var(--error);">${cnt}</strong> بار</p>
+                </div>
+              `).join(``)}
+            </div>
+          ` : `<p style="color:var(--on-surface-variant);">هنوز خطای مفهومی ثبت نشده است. با شرکت در آزمون یا ارزیابی مأموریت‌ها آمار اینجا ثبت می‌شود.</p>`}
+        </section>
+
+        <section class="panel">
+          <h3 style="margin-top:0; color:var(--secondary);">نتایج آزمون‌های نهایی و پاسخ‌های فردی</h3>
+          ${appState.examHistory.length ? `
+            <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; margin-bottom:var(--space-md);">
+              ${appState.examHistory.map((ex, i) => `
+                <button type="button" class="btn ${teacherState.selectedExamIdx === i ? `btn-primary` : ``}" onclick="selectTeacherExam(${i})">
+                  ${ex.studentName} — ${ex.id} (${ex.pct}%)
+                </button>
+              `).join(``)}
+            </div>
+            ${selectedEx ? `
+              <table class="data-table">
+                <thead><tr><th>#</th><th>موضوع</th><th>سطح</th><th>نتیجه</th><th>پاسخ هنرجو / صحیح</th></tr></thead>
+                <tbody>
+                  ${selectedEx.details.map((d, di) => `
+                    <tr>
+                      <td>${di + 1}</td>
+                      <td>${d.topic}</td>
+                      <td>${d.level}</td>
+                      <td style="color:${d.isCorrect ? `var(--positive)` : `var(--error)`};">${d.isCorrect ? `درست` : `غلط`}</td>
+                      <td>${d.chosen} ${!d.isCorrect ? `← <strong>صحیح:</strong> ${d.correctAns}` : ``}</td>
+                    </tr>
+                  `).join(``)}
+                </tbody>
+              </table>
+            ` : ``}
+          ` : `<p style="color:var(--on-surface-variant);">هنوز آزمونی ثبت نشده است. برای مشاهده پاسخ‌های فردی، یک آزمون پایانی اجرا و ثبت کنید.</p>`}
+        </section>
+
+        ${teacherState.generatedPreview ? `
+          <section class="panel is-cyan">
+            <h3 style="margin-top:0; color:var(--secondary);">پیش‌نمایش ۱۰ سؤال تصادفی تولیدشده برای چاپ/آزمون کلاسی</h3>
+            <ol style="padding-right:var(--space-lg);">
+              ${teacherState.generatedPreview.map(q => `<li style="margin-bottom:var(--space-sm);"><strong>[${q[1]}]</strong> ${q[3]} <br><small style="color:var(--positive);">پاسخ: ${q[4].split(`|`)[q[5]]}</small></li>`).join(``)}
+            </ol>
+          </section>
+        ` : ``}
+      `;
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function bootApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {}
+      }
+      updateHUD();
+      renderMainStage();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    bootApp();
+  </script>
+</body>
+</html>

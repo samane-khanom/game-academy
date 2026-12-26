@@ -1,0 +1,121 @@
+{
+  "app": "GAME ACADEMY",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26T06:42:27.265Z",
+  "lessons": [
+    {
+      "id": "maintenance",
+      "title": "نگهداری سیستم‌های رایانه‌ای",
+      "shortTitle": "نگهداری سیستم‌ها",
+      "tagline": "سخت‌افزار، سیستم‌عامل و پایداری",
+      "description": "از قطعات و مونتاژ رایانه تا نصب سیستم‌عامل، عیب‌یابی، امنیت و پشتیبان‌گیری؛ مهارت‌های نگهداری را با بازی‌های تعاملی تمرین کن.",
+      "image": "assets/images/maintenance-hero.svg",
+      "icon": "cpu",
+      "theme": "maintenance",
+      "modules": [
+        {
+          "id": "maintenance-m1",
+          "slot": 1,
+          "empty": false,
+          "title": "سخت‌افزار و قطعات رایانه",
+          "description": "با مادربرد، پردازنده، حافظه‌ها و اجزای اصلی سیستم آشنا شو و جایگاه هر قطعه را روی رایانه بشناس.",
+          "icon": "cpu",
+          "games": []
+        },
+        {
+          "id": "maintenance-m2",
+          "slot": 2,
+          "empty": false,
+          "title": "مونتاژ و راه‌اندازی سیستم",
+          "description": "گام‌های اسمبل قطعات، اتصال کابل‌ها و آماده‌سازی سیستم برای نخستین روشن شدن را تمرین کن.",
+          "icon": "tools",
+          "games": []
+        },
+        {
+          "id": "maintenance-m3",
+          "slot": 3,
+          "empty": false,
+          "title": "نصب و پیکربندی سیستم‌عامل",
+          "description": "از پارتیشن‌بندی و نصب سیستم‌عامل تا نصب درایورها و تنظیمات ضروری پس از نصب.",
+          "icon": "monitor",
+          "games": []
+        },
+        {
+          "id": "maintenance-m4",
+          "slot": 4,
+          "empty": false,
+          "title": "عیب‌یابی و رفع مشکلات",
+          "description": "خطاهای رایج سخت‌افزاری و نرم‌افزاری را تشخیص بده و مسیر رسیدن به راه‌حل را تمرین کن.",
+          "icon": "wrench",
+          "games": []
+        },
+        {
+          "id": "maintenance-m5",
+          "slot": 5,
+          "empty": false,
+          "title": "امنیت و پشتیبان‌گیری داده‌ها",
+          "description": "از سیستم در برابر بدافزارها محافظت کن و برای داده‌های مهم، نسخه پشتیبان مطمئن بساز.",
+          "icon": "shield",
+          "games": []
+        }
+      ]
+    },
+    {
+      "id": "technical-knowledge",
+      "title": "دانش فنی پایه",
+      "shortTitle": "دانش فنی پایه",
+      "tagline": "مفاهیم پایه، شبکه و الگوریتم",
+      "description": "مفاهیم بنیادین فناوری اطلاعات، سیستم‌های رایانه‌ای، شبکه، امنیت فضای تبادل اطلاعات و الگوریتم را با تجربه‌های بازی‌گونه یاد بگیر.",
+      "image": "assets/images/technical-hero.svg",
+      "icon": "lightbulb",
+      "theme": "technical",
+      "modules": [
+        {
+          "id": "technical-knowledge-m1",
+          "slot": 1,
+          "empty": false,
+          "title": "سواد فناوری اطلاعات و ارتباطات",
+          "description": "مفاهیم پایه داده و اطلاعات، کاربرد فناوری اطلاعات و نقش آن در زندگی و یادگیری را بشناس.",
+          "icon": "globe",
+          "games": []
+        },
+        {
+          "id": "technical-knowledge-m2",
+          "slot": 2,
+          "empty": false,
+          "title": "سیستم‌های رایانه‌ای",
+          "description": "اجزای سخت‌افزاری و نرم‌افزاری، وظایف سیستم‌عامل و نحوه کارکرد یک سیستم رایانه‌ای را بررسی کن.",
+          "icon": "monitor",
+          "games": []
+        },
+        {
+          "id": "technical-knowledge-m3",
+          "slot": 3,
+          "empty": false,
+          "title": "شبکه‌های رایانه‌ای",
+          "description": "مفاهیم شبکه، تجهیزات ارتباطی، اشتراک منابع و آشنایی با خدمات شبکه را یاد بگیر.",
+          "icon": "network",
+          "games": []
+        },
+        {
+          "id": "technical-knowledge-m4",
+          "slot": 4,
+          "empty": false,
+          "title": "امنیت فضای تبادل اطلاعات",
+          "description": "حفاظت از اطلاعات، رفتار امن در فضای مجازی و راه‌های مقابله با تهدیدهای رایج را تمرین کن.",
+          "icon": "lock",
+          "games": []
+        },
+        {
+          "id": "technical-knowledge-m5",
+          "slot": 5,
+          "empty": false,
+          "title": "الگوریتم و برنامه‌نویسی",
+          "description": "تفکر الگوریتمی، رسم فلوچارت و آشنایی با مفاهیم پایه برنامه‌نویسی را تجربه کن.",
+          "icon": "code",
+          "games": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <defs>
+    <radialGradient id="toolGlow" cx="0.5" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity=".3"/>
+      <stop offset=".55" stop-color="#ea580c" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#160f06" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="toolDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fcd34d" opacity=".18"/></pattern>
+    <linearGradient id="toolBox" x1="185" y1="225" x2="375" y2="345" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#f97316"/><stop offset="1" stop-color="#9a3412"/></linearGradient>
+    <linearGradient id="toolSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+  </defs>
+  <rect width="560" height="400" fill="url(#toolGlow)"/>
+  <rect x="22" y="22" width="516" height="356" rx="30" fill="url(#toolDots)"/>
+  <ellipse cx="280" cy="240" rx="235" ry="100" stroke="#f59e0b" stroke-opacity=".24" stroke-width="1.6" stroke-dasharray="5 10"/>
+  <ellipse cx="280" cy="366" rx="190" ry="20" fill="#020617" opacity=".55"/>
+  <g fill="#f59e0b">
+    <circle cx="280" cy="185" r="54"/>
+    <rect x="268" y="118" width="24" height="26" rx="5"/>
+    <rect x="268" y="226" width="24" height="26" rx="5"/>
+    <rect x="213" y="173" width="26" height="24" rx="5"/>
+    <rect x="321" y="173" width="26" height="24" rx="5"/>
+    <rect x="228" y="128" width="24" height="24" rx="5" transform="rotate(45 240 140)"/>
+    <rect x="308" y="128" width="24" height="24" rx="5" transform="rotate(-45 320 140)"/>
+    <rect x="228" y="218" width="24" height="24" rx="5" transform="rotate(-45 240 230)"/>
+    <rect x="308" y="218" width="24" height="24" rx="5" transform="rotate(45 320 230)"/>
+  </g>
+  <circle cx="280" cy="185" r="26" fill="#431407"/>
+  <g transform="rotate(-24 280 205)">
+    <path d="M255 150a34 34 0 1 0 34 48l74 74a16 16 0 0 0 23-23l-74-74a34 34 0 0 0-57-25Z" fill="url(#toolSteel)"/>
+    <circle cx="278" cy="183" r="17" fill="#431407"/>
+  </g>
+  <path d="M225 225h110c12 0 22 10 22 22v18H203v-18c0-12 10-22 22-22Z" fill="#7c2d12"/>
+  <path d="M232 232h96" stroke="#fdba74" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+  <rect x="185" y="258" width="190" height="88" rx="18" fill="url(#toolBox)"/>
+  <rect x="205" y="282" width="150" height="14" rx="7" fill="#431407" opacity=".55"/>
+  <rect x="255" y="292" width="50" height="28" rx="9" fill="#fef3c7"/>
+  <circle cx="280" cy="306" r="7" fill="#9a3412"/>
+</svg>

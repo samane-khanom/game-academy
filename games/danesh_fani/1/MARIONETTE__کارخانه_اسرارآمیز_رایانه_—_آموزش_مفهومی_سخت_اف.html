@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>MARIONETTE: کارخانه اسرارآمیز رایانه — آموزش مفهومی سخت‌افزار</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus workshop stock) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --surface-pure: #fbf8f3;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #136f3a;
+      --on-positive: #ffffff;
+      --positive-container: #d8f3e3;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Data & hardware palette tokens */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+      --pcb-green: #185c37;
+      --pcb-dark: #1f2421;
+      --copper-gold: #c98a1c;
+      --steel-gray: #6b7280;
+      --steel-light: #cbd5e1;
+      --wood-warm: #c79458;
+      --wood-dark: #7c5228;
+
+      /* Fonts (Persian first, Latin geometric & mono fallback) */
+      --font-headline: 'Vazirmatn', 'Space Grotesk', sans-serif;
+      --font-body: 'Vazirmatn', 'Inter', sans-serif;
+      --font-label: 'Vazirmatn', 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Vazirmatn', monospace;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 3vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Shape (Bauhaus geometry) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-sm);
+      box-decoration-break: clone;
+      border-bottom: var(--border-thick);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .kicker--green {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+      line-height: 1.65;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: var(--space-sm) 0 var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Bauhaus Containers & Buttons */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--paper {
+      background: var(--surface-pure);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block--dark {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .block--positive {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn--positive {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .btn--sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: var(--space-xl) 0;
+    }
+
+    /* Section opening with rotating single accent */
+    .zone-section {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .zone-section[data-accent="red"] { --accent: var(--secondary); }
+    .zone-section[data-accent="yellow"] { --accent: var(--primary-container); }
+    .zone-section[data-accent="blue"] { --accent: var(--tertiary); }
+    .zone-section[data-accent="black"] { --accent: var(--primary); }
+
+    .zone-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .zone-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-high);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .zone-status-pill.is-restored {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Hero asymmetric grid */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .stat-tile {
+      border: var(--border-thick);
+      background: var(--surface-pure);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .stat-tile__val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      margin-top: var(--space-xs);
+    }
+
+    /* Three.js Marionette Stage */
+    .stage-frame {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--pcb-dark);
+      color: var(--on-primary);
+      display: grid;
+      grid-template-rows: auto minmax(380px, 440px) auto;
+    }
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--border-thick);
+    }
+    #marionette-stage-canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      display: block;
+      cursor: pointer;
+    }
+    .puppet-roster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--border-thick);
+      color: var(--on-surface);
+    }
+    .dialogue-box {
+      border: var(--border-thick);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Factory 9-Zone Map Bar */
+    .factory-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .map-node {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      text-align: right;
+      padding: var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-pure);
+      box-shadow: var(--offset-shadow-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .map-node:hover {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+    }
+    .map-node.is-done {
+      background: var(--positive-container);
+    }
+    .map-node__num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Adaptive grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .grid-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Interactive Blueprint Diagram (Zone 01) */
+    .blueprint-board {
+      border: var(--border-thick);
+      background: var(--surface-pure);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow);
+    }
+    .blueprint-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .slot-btn {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-pure);
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 44px;
+    }
+    .slot-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .slot-btn.is-filled {
+      background: var(--positive-container);
+    }
+
+    /* Feedback banners */
+    .feedback-box {
+      padding: var(--space-md);
+      border: var(--border-medium);
+      margin-top: var(--space-md);
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-ok {
+      background: var(--positive-container);
+      color: var(--on-surface);
+      border-color: var(--positive);
+    }
+    .feedback-box.is-err {
+      background: var(--surface-container-high);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Hardware Photo-Illustration Cards & Loupe Inspector */
+    .hw-card {
+      border: var(--border-thick);
+      background: var(--surface-pure);
+      box-shadow: var(--offset-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hw-visual-box {
+      background: var(--surface-container);
+      border-bottom: var(--border-medium);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      position: relative;
+    }
+    .hw-body {
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hw-inspector-drawer {
+      border: var(--border-thick);
+      background: var(--surface-pure);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: none;
+    }
+    .hw-inspector-drawer.is-open {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .zoom-stage {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: var(--space-md);
+    }
+    .zoom-stage svg {
+      transition: transform var(--dur-short) var(--ease-out);
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Digital Pen Canvas Studio (Zone 02) */
+    .pen-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .canvas-stage {
+      position: relative;
+      border: var(--border-thick);
+      background: var(--surface-pure);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    #pen-pad-canvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .pen-radial-menu {
+      position: absolute;
+      display: none;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm);
+      z-index: 10;
+      min-width: 170px;
+    }
+    .pen-radial-menu.is-open { display: grid; gap: var(--space-xs); }
+
+    /* Motherboard hotspots (Zone 03) */
+    .mobo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .hotspot-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Tables (Bauhaus rule) */
+    .bauhaus-table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-pure);
+    }
+    table.bauhaus-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    table.bauhaus-table th {
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+    table.bauhaus-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Bit toggles (Zone 05) */
+    .bit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      direction: ltr;
+      justify-content: center;
+    }
+    .bit-btn {
+      width: 48px;
+      height: 54px;
+      border: var(--border-thick);
+      background: var(--surface-pure);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bit-btn.is-one {
+      background: var(--primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Form labels above inputs */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .bauhaus-input, .bauhaus-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .bauhaus-select {
+      padding-left: var(--space-xl);
+    }
+
+    /* Certificate */
+    .certificate-frame {
+      border: var(--rule-heavy);
+      background: var(--surface-pure);
+      padding: var(--space-xl);
+      box-shadow: var(--offset-shadow);
+      position: relative;
+    }
+    .certificate-inner {
+      border: var(--border-medium);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Responsive mobile breakpoint */
+    @media (max-width: 780px) {
+      .hero-layout,
+      .grid-asym,
+      .pen-studio-grid,
+      .mobo-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO & 3D MARIONETTE THEATER -->
+    <header class="hero-layout">
+      <div>
+        <span class="kicker kicker--yellow">پودمان اول سخت‌افزار و معماری رایانه</span>
+        <h1 class="title">
+          کارخانه اسرارآمیز <mark>MARIONETTE</mark>: بازسازی نخ‌های رایانه
+        </h1>
+        <p class="lede">
+          تمام نخ‌های مکانیکی بین بخش‌های اصلی رایانه در این کارخانه قطع شده است. همراه با عروسک مهندس <strong>«مستر مارو»</strong> وارد ۹ منطقه کارگاه شوید، قطعات واقعی را بازرسی کنید، دام‌های مفهومی را بشناسید و سیستم‌ها را از نو راه‌اندازی کنید.
+        </p>
+
+        <div class="dialogue-box" id="master-maro-brief">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <strong id="puppet-speaker-name">مستر مارو (مهندس سخت‌افزار و راهنمای کارخانه)</strong>
+            <span class="kicker" id="puppet-speaker-badge">آماده مأموریت</span>
+          </div>
+          <p id="puppet-speaker-text" style="margin: var(--space-sm) 0 0;">
+            خوش آمدی مهندس تازه‌کار! چرخ‌دنده‌های کارخانه متوقف شده‌اند چون نخ ارتباطی ورودی، پردازش، حافظه و خروجی پاره شده است. روی هر عروسک در صحنه سه‌بعدی کلیک کن تا نخ‌هایش را بکشی و نقشش را بشناسی، سپس از منطقه ۱ شروع کن!
+          </p>
+        </div>
+
+        <div class="hero-stats-row">
+          <div class="stat-tile">
+            <div class="kicker">مأموریت‌های تکمیل‌شده</div>
+            <div class="stat-tile__val" id="hud-missions-count">۰ از ۱۸</div>
+          </div>
+          <div class="stat-tile">
+            <div class="kicker kicker--blue">مناطق فعال‌شده</div>
+            <div class="stat-tile__val" id="hud-zones-count">۰ از ۹</div>
+          </div>
+          <div class="stat-tile">
+            <div class="kicker kicker--green">درجه مهارت مهندسی</div>
+            <div class="stat-tile__val" id="hud-rank-label">کارآموز کارگاه</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-lg);">
+          <a href="#zone-01" class="btn btn--primary" style="text-decoration:none;">
+            <i data-lucide="play"></i>
+            شروع از منطقه ۱: نقشه رایانه
+          </a>
+          <button type="button" class="btn" onclick="pullAllFactoryStrings()">
+            <i data-lucide="sparkles"></i>
+            تست رشته‌های عروسکی
+          </button>
+          <button type="button" class="btn" id="reset-progress-btn" onclick="resetAllProgress(this)">
+            <i data-lucide="rotate-ccw"></i>
+            بازنشانی پیشرفت
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Puppet Theater -->
+      <section class="stage-frame" aria-label="صحنه سه‌بعدی تئاتر عروسکی کارخانه رایانه">
+        <div class="stage-topbar">
+          <strong style="font-size:var(--label-size);">صحنه تئاتر مکانیکی ۳ بعدی (Interactive WebGL)</strong>
+          <span class="mono" style="font-size:var(--label-size);" id="stage-active-info">۶ عروسک مفصلی آماده</span>
+        </div>
+        <canvas id="marionette-stage-canvas"></canvas>
+        <div class="puppet-roster" role="group" aria-label="انتخاب عروسک روی صحنه">
+          <button type="button" class="btn btn--sm is-active" onclick="selectPuppet(0)" id="puppet-btn-0">مستر مارو (مهندس)</button>
+          <button type="button" class="btn btn--sm" onclick="selectPuppet(1)" id="puppet-btn-1">آشپز پردازنده (CPU)</button>
+          <button type="button" class="btn btn--sm" onclick="selectPuppet(2)" id="puppet-btn-2">پیک حافظه (RAM)</button>
+          <button type="button" class="btn btn--sm" onclick="selectPuppet(3)" id="puppet-btn-3">مدیر مادربرد</button>
+          <button type="button" class="btn btn--sm" onclick="selectPuppet(4)" id="puppet-btn-4">هنرمند گرافیک (GPU)</button>
+          <button type="button" class="btn btn--sm" onclick="selectPuppet(5)" id="puppet-btn-5">تعمیرکار عیب‌یاب</button>
+        </div>
+      </section>
+    </header>
+
+    <!-- 9-ZONE FACTORY MAP -->
+    <section class="block" aria-label="نقشه ۹ منطقه کارخانه">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+        <div>
+          <span class="kicker">نقشه ۹ منطقه کارخانه</span>
+          <h2 class="subhead" style="margin-top:var(--space-xs); margin-bottom:0;">برای حرکت سریع بین بخش‌ها روی هر منطقه کلیک کنید</h2>
+        </div>
+        <span class="mono" style="font-size:var(--label-size);" id="map-progress-pct">پیشرفت کل: ۰٪</span>
+      </div>
+      <div class="factory-map-grid" id="factory-map-grid"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 01: THE COMPUTER BLUEPRINT                                        -->
+    <!-- ===================================================================== -->
+    <section id="zone-01" class="zone-section" data-accent="blue">
+      <div class="zone-header">
+        <div>
+          <span class="kicker kicker--blue">ZONE 01 — معماری اصلی رایانه</span>
+          <h2 class="section-title">نقشه بنیادین: چهار رکن جداناپذیر هر سیستم رایانه‌ای</h2>
+          <p class="lede">
+            در نمای گرافیکی یک سیستم رایانه‌ای، سه بخش اصلی <strong>ورودی</strong>، <strong>پردازش</strong> و <strong>خروجی</strong> قرار دارند؛ اما <strong>حافظه</strong> نیز جزء جداناپذیر سیستم است که <strong>ارتباط مستقیم دوطرفه با واحد پردازش</strong> دارد.
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-01">وضعیت منطقه ۱: در انتظار بازسازی</div>
+      </div>
+
+      <!-- Mission 1.1: Blueprint Reconstruction -->
+      <article class="blueprint-board">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="kicker kicker--yellow">مأموریت ۱-۱</span>
+            <h3 class="subhead" style="margin:var(--space-xs) 0 0;">بازسازی نقشه رایانه و اتصال نخ‌های مکانیکی</h3>
+          </div>
+          <button type="button" class="btn btn--sm" onclick="resetZ1Blueprint()">بازچینی نقشه</button>
+        </div>
+        <p style="margin-top:0;">ابتدا یکی از قطعات پایین را انتخاب کنید، سپس روی جایگاه درست آن در دیاگرام کلیک کنید تا نخ ارتباطی آن متصل شود:</p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);" id="z1-palette">
+          <button type="button" class="btn btn--sm" data-part="input" onclick="pickZ1Part('input')">بخش ورودی (Input)</button>
+          <button type="button" class="btn btn--sm" data-part="processing" onclick="pickZ1Part('processing')">واحد پردازش (CPU)</button>
+          <button type="button" class="btn btn--sm" data-part="memory" onclick="pickZ1Part('memory')">واحد حافظه (Memory)</button>
+          <button type="button" class="btn btn--sm" data-part="output" onclick="pickZ1Part('output')">بخش خروجی (Output)</button>
+        </div>
+
+        <div class="blueprint-svg-wrap">
+          <svg viewBox="0 0 760 290" width="100%" aria-label="دیاگرام معماری رایانه">
+            <!-- Animated string paths -->
+            <line id="z1-wire-in-cpu" x1="185" y1="90" x2="295" y2="90" stroke="var(--data-context)" stroke-width="5" stroke-dasharray="8 6"/>
+            <line id="z1-wire-cpu-out" x1="465" y1="90" x2="575" y2="90" stroke="var(--data-context)" stroke-width="5" stroke-dasharray="8 6"/>
+            <line id="z1-wire-cpu-mem" x1="380" y1="135" x2="380" y2="195" stroke="var(--data-context)" stroke-width="5" stroke-dasharray="8 6"/>
+
+            <!-- Arrows -->
+            <polygon points="295,90 282,82 282,98" fill="var(--outline)"/>
+            <polygon points="575,90 562,82 562,98" fill="var(--outline)"/>
+            <polygon points="380,195 372,182 388,182" fill="var(--outline)"/>
+            <polygon points="380,135 372,148 388,148" fill="var(--outline)"/>
+
+            <!-- Slot A: Input -->
+            <g onclick="placeZ1Slot('slot-in')" style="cursor:pointer;">
+              <rect id="rect-slot-in" x="25" y="45" width="160" height="90" fill="var(--surface-pure)" stroke="var(--outline)" stroke-width="3"/>
+              <text id="lbl-slot-in" x="105" y="96" text-anchor="middle" font-weight="700" font-size="15" fill="var(--on-surface)">جایگاه ۱ (کلیک کنید)</text>
+            </g>
+
+            <!-- Slot B: Processing -->
+            <g onclick="placeZ1Slot('slot-cpu')" style="cursor:pointer;">
+              <rect id="rect-slot-cpu" x="295" y="45" width="170" height="90" fill="var(--surface-pure)" stroke="var(--outline)" stroke-width="3"/>
+              <text id="lbl-slot-cpu" x="380" y="96" text-anchor="middle" font-weight="700" font-size="15" fill="var(--on-surface)">جایگاه ۲ (کلیک کنید)</text>
+            </g>
+
+            <!-- Slot C: Output -->
+            <g onclick="placeZ1Slot('slot-out')" style="cursor:pointer;">
+              <rect id="rect-slot-out" x="575" y="45" width="160" height="90" fill="var(--surface-pure)" stroke="var(--outline)" stroke-width="3"/>
+              <text id="lbl-slot-out" x="655" y="96" text-anchor="middle" font-weight="700" font-size="15" fill="var(--on-surface)">جایگاه ۳ (کلیک کنید)</text>
+            </g>
+
+            <!-- Slot D: Memory -->
+            <g onclick="placeZ1Slot('slot-mem')" style="cursor:pointer;">
+              <rect id="rect-slot-mem" x="295" y="195" width="170" height="75" fill="var(--surface-pure)" stroke="var(--outline)" stroke-width="3"/>
+              <text id="lbl-slot-mem" x="380" y="238" text-anchor="middle" font-weight="700" font-size="15" fill="var(--on-surface)">جایگاه ۴ (کلیک کنید)</text>
+            </g>
+          </svg>
+        </div>
+        <div class="feedback-box" id="z1-m1-feedback"></div>
+      </article>
+
+      <!-- Mission 1.2 & 1.3 -->
+      <div class="grid-2">
+        <!-- Mission 1.2: Story of Data 25 + 15 -->
+        <article class="block block--paper">
+          <span class="kicker kicker--yellow">مأموریت ۱-۲</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">داستان یک داده: محاسبه <bdi dir="ltr">25 + 15</bdi></h3>
+          <p>کاربر با صفحه‌کلید عدد <bdi dir="ltr">25</bdi> را وارد می‌کند و رایانه حاصل جمع آن با عدد <bdi dir="ltr">15</bdi> را نمایش می‌دهد. در هر گام، نقش صحیح را انتخاب کنید تا بسته داده به مقصد برسد:</p>
+
+          <div class="block" style="background:var(--surface-container-high); margin-bottom:var(--space-md);">
+            <div class="mono" style="font-size:var(--label-size);" id="z1-data-step-badge">گام ۱ از ۴</div>
+            <p id="z1-data-prompt" style="font-weight:700; margin:var(--space-xs) 0 0;">
+              کاربر اعداد ۲۵ و ۱۵ و علامت جمع را روی صفحه‌کلید می‌زند. این اطلاعات از کدام بخش وارد سیستم می‌شوند؟
+            </p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);" id="z1-data-choices">
+            <button type="button" class="btn btn--sm" onclick="answerZ1Data('input')">بخش ورودی</button>
+            <button type="button" class="btn btn--sm" onclick="answerZ1Data('memory')">واحد حافظه</button>
+            <button type="button" class="btn btn--sm" onclick="answerZ1Data('processing')">واحد پردازش</button>
+            <button type="button" class="btn btn--sm" onclick="answerZ1Data('output')">بخش خروجی</button>
+          </div>
+          <div class="feedback-box" id="z1-m2-feedback"></div>
+        </article>
+
+        <!-- Mission 1.3: Conceptual Traps -->
+        <article class="block block--paper">
+          <span class="kicker">مأموریت ۱-۳ — تله مفهومی</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">چهار دام رایج امتحانی را خنثی کنید</h3>
+          <div style="display:grid; gap:var(--space-md);" id="z1-traps-list"></div>
+          <div class="feedback-box" id="z1-m3-feedback"></div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 02: INPUT PUPPET STUDIO                                          -->
+    <!-- ===================================================================== -->
+    <section id="zone-02" class="zone-section" data-accent="red">
+      <div class="zone-header">
+        <div>
+          <span class="kicker kicker--yellow">ZONE 02 — آزمایشگاه دستگاه‌های ورودی</span>
+          <h2 class="section-title">استودیوی ورودی‌ها: از صفحه‌کلید تا قلم نوری و اسکنر سه‌بعدی</h2>
+          <p class="lede">
+            دستگاه‌های ورودی ابزارهایی هستند که کاربر به کمک آن‌ها متن، تصویر، صدا، فیلم، حرکت یا فرمان کنترلی را به رایانه وارد می‌کند. روی «بازرسی دقیق» هر قطعه کلیک کنید تا جزئیات واقعی آن را بزرگ‌نمایی کنید.
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-02">وضعیت منطقه ۲: نیازمند کالیبراسیون</div>
+      </div>
+
+      <!-- Inline Hardware Loupe / Zoom Inspector -->
+      <aside class="hw-inspector-drawer" id="hw-inspector-drawer" aria-live="polite">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="kicker kicker--blue">بازرسی دقیق سخت‌افزار (نمای بزرگ‌نمایی)</span>
+            <h3 class="subhead" id="inspector-title" style="margin:var(--space-xs) 0 0;">قطعه انتخاب‌شده</h3>
+          </div>
+          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+            <button type="button" class="btn btn--sm" onclick="setInspectorZoom(1)">۱× عادی</button>
+            <button type="button" class="btn btn--sm" onclick="setInspectorZoom(1.45)">۱.۵× دقیق</button>
+            <button type="button" class="btn btn--sm" onclick="setInspectorZoom(1.9)">۲× میکروسکوپی</button>
+            <button type="button" class="btn btn--sm btn--primary" onclick="closeInspector()">بستن نمای بزرگ</button>
+          </div>
+        </div>
+        <div class="grid-asym">
+          <div class="zoom-stage" id="inspector-visual"></div>
+          <div class="block">
+            <h4 class="subhead">تحلیل فنی و اجزای قابل شناسایی</h4>
+            <p id="inspector-desc"></p>
+            <ul id="inspector-specs" style="padding-right:var(--space-lg); margin:0;"></ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Mission 2.1: Museum of Inputs -->
+      <article class="block block--paper">
+        <span class="kicker kicker--yellow">مأموریت ۲-۱ — موزه دستگاه‌های ورودی</span>
+        <h3 class="subhead" style="margin-top:var(--space-xs);">هر ۱۰ دستگاه ورودی را بر اساس نوع داده ورودی دسته‌بندی کنید</h3>
+        <p>نوع داده اصلی هر کارت را انتخاب کنید (متن، تصویر، صدا، حرکت، یا فرمان کنترلی) و جزئیات واقعی قطعات را بازرسی کنید:</p>
+        <div class="grid-3" id="z2-museum-grid"></div>
+        <div class="feedback-box" id="z2-m1-feedback"></div>
+      </article>
+
+      <!-- Mission 2.2: Content Studio Scenarios -->
+      <article class="block">
+        <span class="kicker kicker--blue">مأموریت ۲-۲ — استودیوی تولید محتوا</span>
+        <h3 class="subhead" style="margin-top:var(--space-xs);">برای ۵ سناریوی استودیو، دستگاه ورودی درست را انتخاب کنید</h3>
+        <div class="grid-2" id="z2-scenarios-grid"></div>
+        <div class="feedback-box" id="z2-m2-feedback"></div>
+      </article>
+
+      <!-- Mission 2.3: Digital Pen Simulator & 6 Applications -->
+      <article class="block block--paper">
+        <span class="kicker kicker--yellow">مأموریت ۲-۳ — آزمایشگاه تعاملی قلم نوری</span>
+        <h3 class="subhead" style="margin-top:var(--space-xs);">با پد لمسی و قلم نوری کار کنید و ۵ عملیات کلیدی را انجام دهید</h3>
+        <p>قلم نوری با ابعاد و وزن یک قلم واقعی روی پد مخصوص کار می‌کند و می‌تواند نقش <strong>پاک‌کن</strong> و <strong>کلیک راست ماوس</strong> را نیز ایفا کند.</p>
+
+        <div class="pen-studio-grid">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-sm);">
+              <button type="button" class="btn btn--sm is-active" id="pen-mode-draw" onclick="setPenMode('draw')">قلم طراحی</button>
+              <button type="button" class="btn btn--sm" id="pen-mode-erase" onclick="setPenMode('erase')">پاک‌کن قلم</button>
+              <button type="button" class="btn btn--sm" id="pen-mode-logo" onclick="setPenMode('logo')">الگوی لوگو</button>
+              <button type="button" class="btn btn--sm" id="pen-mode-arch" onclick="setPenMode('arch')">نقشه معماری</button>
+              <button type="button" class="btn btn--sm" onclick="triggerPenRightClick()">شبیه‌سازی کلیک راست قلم</button>
+              <button type="button" class="btn btn--sm" onclick="clearPenCanvas()">پاک‌کردن صفحه</button>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="pen-pad-canvas"></canvas>
+              <div class="pen-radial-menu" id="pen-radial-menu">
+                <strong style="font-size:var(--label-size);">منوی کلیک راست قلم نوری</strong>
+                <button type="button" class="btn btn--sm" onclick="applyPenColor('var(--primary)')">رنگ مشکی</button>
+                <button type="button" class="btn btn--sm" onclick="applyPenColor('var(--tertiary)')">رنگ آبی مهندسی</button>
+                <button type="button" class="btn btn--sm" onclick="applyPenColor('var(--secondary)')">رنگ قرمز طراحی</button>
+                <button type="button" class="btn btn--sm" onclick="closePenRadial()">بستن منو</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h4 class="subhead">چک‌لیست عملیات قلم نوری</h4>
+            <ul style="list-style:none; padding:0; margin:0; display:grid; gap:var(--space-xs);" id="pen-checklist">
+              <li id="pen-task-draw">⬜ ۱. رسم یک شکل آزاد روی پد</li>
+              <li id="pen-task-erase">⬜ ۲. پاک‌کردن قسمتی از طرح با پاک‌کن</li>
+              <li id="pen-task-rclick">⬜ ۳. اجرای عملکرد کلیک راست قلم</li>
+              <li id="pen-task-logo">⬜ ۴. فعال‌سازی و ترسیم روی الگوی لوگو</li>
+              <li id="pen-task-arch">⬜ ۵. فعال‌سازی شبکه و ترسیم مسیر معماری</li>
+            </ul>
+            <hr style="border:0; border-top:2px solid var(--outline); margin:var(--space-md) 0;">
+            <h4 class="subhead">تطبیق ۶ کاربرد اصلی قلم نوری</h4>
+            <div style="display:grid; gap:var(--space-sm);" id="pen-apps-quiz"></div>
+            <div class="feedback-box" id="z2-m3-feedback"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Visual Conceptual Trap Quiz -->
+      <article class="block">
+        <span class="kicker">آزمون تصویری تله مفهومی منطقه ۲</span>
+        <h3 class="subhead" style="margin-top:var(--space-xs);">تشخیص تفاوت دستگاه‌های ورودی مشابه</h3>
+        <div class="grid-3" id="z2-visual-trap-grid"></div>
+      </article>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 03: MOTHERBOARD COMMAND HALL                                     -->
+    <!-- ===================================================================== -->
+    <section id="zone-03" class="zone-section" data-accent="yellow">
+      <div class="zone-header">
+        <div>
+          <span class="kicker kicker--yellow">ZONE 03 — تالار فرمان مادربرد و درگاه‌ها</span>
+          <h2 class="section-title">برد اصلی (<bdi dir="ltr">MainBoard / MotherBoard</bdi>): ستون فقرات ارتباط قطعات</h2>
+          <p class="lede">
+            تمامی قطعات یا مستقیماً روی برد اصلی نصب می‌شوند یا با کابل به آن متصل می‌گردند. شکل، اندازه و چیدمان اجزای برد اصلی را <strong>فرم فاکتور</strong> می‌نامند و بخش‌های داخلی‌سازی‌شده روی خود برد را <bdi dir="ltr">Onboard</bdi> می‌گویند.
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-03">وضعیت منطقه ۳: نیازمند اتصال برد</div>
+      </div>
+
+      <div class="mobo-grid">
+        <article class="block block--paper">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 class="subhead" style="margin:0;">مأموریت ۳-۱: شناسایی ۷ بخش کلیدی برد اصلی (شکل ۳ کتاب)</h3>
+            <button type="button" class="btn btn--sm" onclick="openInspector('motherboard')">بزرگ‌نمایی برد اصلی</button>
+          </div>
+          <p id="mobo-target-prompt" class="block block--yellow" style="padding:var(--space-sm) var(--space-md); font-weight:700;">
+            هدف فعلی: روی شماره «۱ — سوکت پردازنده» روی تصویر برد اصلی کلیک کنید.
+          </p>
+          <div id="mobo-interactive-svg" style="margin-top:var(--space-md); border:var(--border-medium); background:var(--surface-container-low); padding:var(--space-sm);"></div>
+          <div class="feedback-box" id="z3-m1-feedback"></div>
+        </article>
+
+        <div style="display:grid; gap:var(--space-md);">
+          <article class="block block--paper">
+            <span class="kicker kicker--blue">مأموریت ۳-۲ — درگاه‌های استاندارد جهانی (شکل ۴)</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">هر درگاه را به تجهیز جانبی درست وصل کنید</h3>
+            <p style="font-size:var(--label-size); color:var(--on-surface-variant);">استاندارد درگاه‌ها ممکن است دهه‌ها تغییر نکند تا تجهیزات در سراسر جهان یکسان متصل شوند.</p>
+            <div style="display:grid; gap:var(--space-sm);" id="z3-ports-quiz"></div>
+            <div class="feedback-box" id="z3-m2-feedback"></div>
+          </article>
+
+          <article class="block">
+            <span class="kicker">نکته کلیدی <bdi dir="ltr">Onboard</bdi> و فرم فاکتور</span>
+            <p style="margin-bottom:0;">
+              امروزه اغلب مادربردها امکاناتی مثل <strong>کارت صدا</strong> و <strong>کارت شبکه</strong> را به‌صورت <bdi dir="ltr">Onboard</bdi> روی خود دارند و کاربر (به‌جز کاربری حرفه‌ای) بی‌نیاز از خرید جداگانه است. کیس‌ها نیز بر اساس <strong>فرم فاکتور</strong> برد اصلی ساخته می‌شوند.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 04: THE CHEF'S CPU KITCHEN & AI PROCESSORS                       -->
+    <!-- ===================================================================== -->
+    <section id="zone-04" class="zone-section" data-accent="black">
+      <div class="zone-header">
+        <div>
+          <span class="kicker">ZONE 04 — آشپزخانه پردازنده و پردازنده‌های هوش مصنوعی</span>
+          <h2 class="section-title">سرآشپز اصلی (<bdi dir="ltr">CPU</bdi>)، موتور پیکسل (<bdi dir="ltr">GPU</bdi>) و شتاب‌دهنده‌های <bdi dir="ltr">AI</bdi></h2>
+          <p class="lede">
+            پردازنده همچون <strong>«آشپز اصلی»</strong> دستورات نرم‌افزارها را به ترتیب اجرا می‌کند و مانند مغز انسان کلیه اجزای رایانه را هماهنگ و محاسبات ریاضی و منطقی را انجام می‌دهد.
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-04">وضعیت منطقه ۴: اجاق پردازنده خاموش</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Mission 4.1: CPU 5 Components -->
+        <article class="block block--paper">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="kicker kicker--yellow">مأموریت ۴-۱ — ساختار داخلی پردازنده (شکل ۵)</span>
+            <button type="button" class="btn btn--sm" onclick="openInspector('cpu')">بزرگ‌نمایی CPU</button>
+          </div>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">تطبیق ۵ بخش داخلی پردازنده با وظیفه آن‌ها</h3>
+          <div style="display:grid; gap:var(--space-sm);" id="z4-cpu-quiz"></div>
+          <div class="feedback-box" id="z4-m1-feedback"></div>
+        </article>
+
+        <!-- Mission 4.2: GPU Parallelism & AI Table 1 -->
+        <div style="display:grid; gap:var(--space-md);">
+          <article class="block block--paper">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span class="kicker kicker--blue">مأموریت ۴-۲ — پردازنده گرافیکی و پیکسل‌ها</span>
+              <button type="button" class="btn btn--sm" onclick="openInspector('gpu')">بزرگ‌نمایی کارت گرافیک</button>
+            </div>
+            <p style="margin-top:var(--space-xs);">هر تصویر از نقاط رنگی کوچکی به نام <strong>پیکسل</strong> تشکیل می‌شود. کارت گرافیک تصویر را به بخش‌های کوچک تقسیم کرده و با تعداد زیادی هسته همزمان پردازش می‌کند و روی حافظه اختصاصی پرسرعت خود (سریع‌تر از RAM اصلی) قرار می‌دهد.</p>
+            <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn--sm btn--primary" onclick="simulateGpuRender()">شبیه‌سازی رندر موازی پیکسل‌ها</button>
+              <span class="mono" id="gpu-sim-status" style="font-size:var(--label-size);">آماده رندر</span>
+            </div>
+            <div id="gpu-pixel-grid" style="display:grid; grid-template-columns:repeat(8, 1fr); gap:3px; margin-top:var(--space-sm); border:var(--border-medium); padding:var(--space-xs); background:var(--primary);"></div>
+          </article>
+
+          <article class="block">
+            <span class="kicker">پردازنده‌های هوش مصنوعی (جدول ۱ کتاب)</span>
+            <p style="font-size:var(--label-size); margin:var(--space-xs) 0;">پردازنده‌های معمولی برای کارهای AI کند و پرمصرف هستند؛ پردازنده‌های AI محاسبات ماتریسی و شبکه‌های عصبی را موازی، سریع‌تر و با انرژی کمتر انجام می‌دهند:</p>
+            <div style="display:grid; gap:var(--space-sm);" id="z4-ai-quiz"></div>
+            <div class="feedback-box" id="z4-m2-feedback"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 05: THE MEMORY VAULT (RAM & ROM/FIRMWARE)                        -->
+    <!-- ===================================================================== -->
+    <section id="zone-05" class="zone-section" data-accent="blue">
+      <div class="zone-header">
+        <div>
+          <span class="kicker kicker--blue">ZONE 05 — گنجینه حافظه اصلی (RAM) و ثابت‌افزار (ROM)</span>
+          <h2 class="section-title">میزکار موقت (<bdi dir="ltr">RAM</bdi>) در برابر حافظه فقط خواندنی (<bdi dir="ltr">ROM</bdi>)</h2>
+          <p class="lede">
+            <bdi dir="ltr">RAM</bdi> مانند یک <strong>میزکار بزرگ</strong> برای نگهداری موقت برنامه‌های درحال اجراست (نسل جدید دسکتاپ/لپ‌تاپ: <bdi dir="ltr">DDR5</bdi> و گرافیک اختصاصی: <bdi dir="ltr">GDDR7</bdi>). در مقابل، <bdi dir="ltr">ROM / EPROM / EEPROM</bdi> محل ذخیره دستورالعمل‌های راه‌اندازی اولیه و ثابت‌افزارها (<bdi dir="ltr">BIOS / UEFI</bdi>) است.
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-05">وضعیت منطقه ۵: رمزگشایی حافظه</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Mission 5.1: 8-bit Byte & Unit Ladder -->
+        <article class="block block--paper">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="kicker kicker--yellow">مأموریت ۵-۱ — آزمایشگاه بیت، بایت و واحدها</span>
+            <button type="button" class="btn btn--sm" onclick="openInspector('ram')">بزرگ‌نمایی ماژول RAM</button>
+          </div>
+          <p style="margin-top:var(--space-xs);">کوچک‌ترین واحد ذخیره اطلاعات <strong>بایت</strong> با <strong>۸ بیت</strong> (صفر یا یک) و <bdi dir="ltr">256</bdi> حالت است. بیت‌ها را تغییر دهید یا پیش‌تنظیم مثال کتاب را امتحان کنید:</p>
+
+          <div class="bit-row" id="bit-toggles"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md);">
+            <div class="mono" style="font-weight:700;">مقدار دودویی: <span id="byte-binary-out">01000001</span> | دهدهی: <span id="byte-dec-out">65</span> | نماد: <span id="byte-char-out">A</span></div>
+            <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+              <button type="button" class="btn btn--sm" onclick="loadBytePreset('01000001')">مثال کتاب: A</button>
+              <button type="button" class="btn btn--sm" onclick="loadBytePreset('00101000')">مثال کتاب: C</button>
+            </div>
+          </div>
+
+          <hr style="border:0; border-top:2px solid var(--outline); margin:var(--space-md) 0;">
+          <h4 class="subhead">تکمیل جدول پله‌ای واحدهای حافظه (مبنای <bdi dir="ltr">1024 = 2¹⁰</bdi>)</h4>
+          <div style="display:grid; gap:var(--space-sm);" id="z5-units-quiz"></div>
+          <div class="feedback-box" id="z5-m1-feedback"></div>
+        </article>
+
+        <!-- Mission 5.2: Firmware & BIOS/UEFI + RAM Workbench -->
+        <div style="display:grid; gap:var(--space-md);">
+          <article class="block block--paper">
+            <span class="kicker kicker--blue">شبیه‌ساز میزکار RAM</span>
+            <div class="field-group" style="margin-top:var(--space-xs);">
+              <label for="ram-desk-select" class="field-label">ظرفیت میزکار RAM را انتخاب کنید تا اجرای همزمان نرم‌افزارها را ببینید:</label>
+              <select id="ram-desk-select" class="bauhaus-select" onchange="updateRamDesk(this.value)">
+                <option value="4">۴ گیگابایت (اقتصادی - فضای بسیار محدود)</option>
+                <option value="8">۸ گیگابایت (اقتصادی - مناسب وب‌گردی و متن)</option>
+                <option value="16" selected>۱۶ گیگابایت (عمومی - چندوظیفگی روان)</option>
+                <option value="32">۳۲ گیگابایت (حرفه‌ای - رندرینگ و کارهای سنگین)</option>
+              </select>
+            </div>
+            <div id="ram-desk-status" class="block" style="margin-top:var(--space-sm); background:var(--surface-container-high);"></div>
+          </article>
+
+          <article class="block">
+            <span class="kicker">مأموریت ۵-۲ — ثابت‌افزار (<bdi dir="ltr">Firmware</bdi>) و <bdi dir="ltr">ROM</bdi></span>
+            <p style="font-size:var(--label-size); margin:var(--space-xs) 0;">ثابت‌افزار در دستگاه‌های گوناگون نقش حیاتی دارد و به‌روزرسانی آن باعث بهبود عملکرد، رفع مشکل، افزایش امنیت، قابلیت جدید و دوام می‌شود:</p>
+            <div style="display:grid; gap:var(--space-sm);" id="z5-firmware-quiz"></div>
+            <div class="feedback-box" id="z5-m2-feedback"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 06: STORAGE WAREHOUSE                                            -->
+    <!-- ===================================================================== -->
+    <section id="zone-06" class="zone-section" data-accent="red">
+      <div class="zone-header">
+        <div>
+          <span class="kicker kicker--yellow">ZONE 06 — انبار ذخیره‌سازی دائمی اطلاعات</span>
+          <h2 class="section-title">حافظه‌های ماندگار: از کارت پانچ تا <bdi dir="ltr">SSD M.2</bdi>، <bdi dir="ltr">NAS</bdi> و فضای ابری</h2>
+          <p class="lede">
+            برای نگهداری دائمی داده‌ها پس از قطع برق از حافظه‌های جانبی و دائمی استفاده می‌شود. تفاوت <bdi dir="ltr">HDD</bdi> (دارای قطعه متحرک و به‌صرفه)، <bdi dir="ltr">SSD</bdi> (سریع، بی‌صدا، بدون قطعه متحرک اما با محدودیت دفعات نوشتن)، دیسک نوری <bdi dir="ltr">Blu-ray 50GB</bdi> و <bdi dir="ltr">NAS</bdi> را بررسی کنید.
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-06">وضعیت منطقه ۶: انبار در انتظار مرتب‌سازی</div>
+      </div>
+
+      <div class="grid-3">
+        <article class="hw-card">
+          <div class="hw-visual-box" id="card-vis-hdd"></div>
+          <div class="hw-body">
+            <h3 class="subhead" style="margin:0;">هارد اکسترنال (<bdi dir="ltr">2.5" vs 3.5"</bdi>)</h3>
+            <p style="font-size:var(--label-size); margin:0;">مدل ۲/۵ اینچی با همان کابل USB تغذیه می‌شود؛ اما مدل ۳/۵ اینچی نیازمند آداپتور ۱۲ ولت جداگانه است. بهترین نسبت قیمت به حجم.</p>
+            <button type="button" class="btn btn--sm" onclick="openInspector('hdd')">بازرسی و بزرگ‌نمایی</button>
+          </div>
+        </article>
+        <article class="hw-card">
+          <div class="hw-visual-box" id="card-vis-ssd"></div>
+          <div class="hw-body">
+            <h3 class="subhead" style="margin:0;">حافظه <bdi dir="ltr">SSD (SATA & M.2)</bdi></h3>
+            <p style="font-size:var(--label-size); margin:0;">بدون قطعه متحرک، بی‌صدا و مقاوم در برابر ضربه. مدل <bdi dir="ltr">M.2</bdi> بدون کابل مستقیم روی برد اصلی نصب می‌شود. عمر نوشتن محدود و قیمت بایت بالاتر.</p>
+            <button type="button" class="btn btn--sm" onclick="openInspector('ssd')">بازرسی و بزرگ‌نمایی</button>
+          </div>
+        </article>
+        <article class="hw-card">
+          <div class="hw-visual-box" id="card-vis-flash"></div>
+          <div class="hw-body">
+            <h3 class="subhead" style="margin:0;">فلش، کارت حافظه، <bdi dir="ltr">Blu-ray</bdi> و <bdi dir="ltr">NAS</bdi></h3>
+            <p style="font-size:var(--label-size); margin:0;">فلش با USB، کارت حافظه (آسیب‌پذیرتر در موبایل)، <bdi dir="ltr">Blu-ray 50GB</bdi> برای فیلم/بازی و <bdi dir="ltr">NAS</bdi> متصل به مودم بدون نیاز به نمایشگر و کیبورد.</p>
+            <button type="button" class="btn btn--sm" onclick="openInspector('flash')">بازرسی و بزرگ‌نمایی</button>
+          </div>
+        </article>
+      </div>
+
+      <article class="block block--paper">
+        <span class="kicker kicker--blue">مأموریت ۶-۱ — عیب‌یابی پرونده‌های انبار ذخیره‌سازی</span>
+        <div class="grid-2" style="margin-top:var(--space-md);" id="z6-storage-quiz"></div>
+        <div class="feedback-box" id="z6-m1-feedback"></div>
+      </article>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 07: OUTPUT THEATER                                               -->
+    <!-- ===================================================================== -->
+    <section id="zone-07" class="zone-section" data-accent="yellow">
+      <div class="zone-header">
+        <div>
+          <span class="kicker kicker--yellow">ZONE 07 — تماشاخانه دستگاه‌های خروجی</span>
+          <h2 class="section-title">ارائه اطلاعات قابل درک: نمایشگر، صدا و ۷ خانواده چاپگرها</h2>
+          <p class="lede">
+            دستگاه‌های خروجی اطلاعات پردازش‌شده را به شکل متن، تصویر، صدا یا حتی لامسه/بویایی به انسان تحویل می‌دهند. نمایشگر مهم‌ترین دستگاه خروجی است؛ و چاپگرها در ۷ نوع تخصصی تولید می‌شوند.
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-07">وضعیت منطقه ۷: خط چاپ متوقف</div>
+      </div>
+
+      <article class="block block--paper">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <span class="kicker kicker--blue">مأموریت ۷-۱ — کارگاه جدول انواع چاپگرها (فعالیت کتاب)</span>
+            <h3 class="subhead" style="margin:var(--space-xs) 0 0;">ماده مصرفی و کاربرد هر نوع چاپگر را تکمیل کنید</h3>
+          </div>
+          <button type="button" class="btn btn--sm" onclick="openInspector('printer')">بزرگ‌نمایی چاپگر</button>
+        </div>
+
+        <div class="bauhaus-table-wrap" style="margin-top:var(--space-md);">
+          <table class="bauhaus-table">
+            <thead>
+              <tr>
+                <th>نوع چاپگر</th>
+                <th>ماده مصرفی صحیح</th>
+                <th>کاربرد شاخص</th>
+                <th>وضعیت</th>
+              </tr>
+            </thead>
+            <tbody id="z7-printers-tbody"></tbody>
+          </table>
+        </div>
+        <div class="feedback-box" id="z7-m1-feedback"></div>
+      </article>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 08: THE COMPUTER GALLERY                                         -->
+    <!-- ===================================================================== -->
+    <section id="zone-08" class="zone-section" data-accent="black">
+      <div class="zone-header">
+        <div>
+          <span class="kicker">ZONE 08 — تالار انواع رایانه‌ها و رده‌بندی قطعات</span>
+          <h2 class="section-title">از <bdi dir="ltr">Stick PC</bdi> و <bdi dir="ltr">Development Board</bdi> تا رایانه ابری و کوانتومی</h2>
+          <p class="lede">
+            امروزه رایانه‌ها در ۹ گروه شخصی و ۴ نسل تخصصی (پوشیدنی، تعبیه‌شده، ابری و کوانتومی) ساخته می‌شوند. رده‌بندی پردازنده‌های <bdi dir="ltr">Core i</bdi> و <bdi dir="ltr">Core Ultra</bdi>، حافظه اصلی و دائمی را کاوش کنید و معمای تشخیص نوع رایانه را حل کنید.
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-08">وضعیت منطقه ۸: تالار در حال بررسی</div>
+      </div>
+
+      <div class="grid-2">
+        <article class="block block--paper">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="kicker kicker--yellow">دانشنامه تعاملی انواع رایانه‌ها (۱۳ مدل)</span>
+            <button type="button" class="btn btn--sm" onclick="openInspector('minipc')">نمای واقعی Mini PC / لپ‌تاپ</button>
+          </div>
+          <div class="field-group" style="margin-top:var(--space-sm);">
+            <label for="computer-type-select" class="field-label">یک نوع رایانه را انتخاب کنید تا محدودیت خنک‌کننده، ارتقا و کاربرد آن را ببینید:</label>
+            <select id="computer-type-select" class="bauhaus-select" onchange="showComputerProfile(this.value)"></select>
+          </div>
+          <div id="computer-profile-card" class="block" style="margin-top:var(--space-md); background:var(--surface-container-high);"></div>
+        </article>
+
+        <article class="block block--paper">
+          <span class="kicker kicker--blue">مأموریت ۸-۱ — آزمون رده‌بندی و شناخت گونه‌ها</span>
+          <p style="font-size:var(--label-size); margin:var(--space-xs) 0;">بر اساس جداول ۲ تا ۶ کتاب درسی و ویژگی‌های پوشیدنی، تعبیه‌شده، ابری و کوانتومی (کیوبیت در برابر بیت) پاسخ دهید:</p>
+          <div style="display:grid; gap:var(--space-sm);" id="z8-computers-quiz"></div>
+          <div class="feedback-box" id="z8-m1-feedback"></div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 09: MASTER SYSTEM ARCHITECT — FINAL BOSS CHALLENGE               -->
+    <!-- ===================================================================== -->
+    <section id="zone-09" class="zone-section" data-accent="blue">
+      <div class="zone-header">
+        <div>
+          <span class="kicker kicker--green">ZONE 09 — چالش نهایی: طراحی سیستم رایانه‌ای</span>
+          <h2 class="section-title">مهندس ارشد کارخانه شوید و عنوان <bdi dir="ltr">MASTER OF COMPUTER HARDWARE</bdi> را بگیرید</h2>
+          <p class="lede">
+            مستر مارو آخرین سفارش واقعی مشتریان کارخانه را پیش روی شما گذاشته است. سیستم مناسب هر سفارش را طبق جداول استاندارد طراحی کنید تا کل کارخانه دوباره زنده شود!
+          </p>
+        </div>
+        <div class="zone-status-pill" id="status-zone-09">وضعیت منطقه ۹: چالش نهایی قفل نشده</div>
+      </div>
+
+      <article class="block block--paper">
+        <div class="grid-asym">
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="field-group">
+              <label for="architect-name-input" class="field-label">نام مهندس (برای درج روی گواهینامه نهایی):</label>
+              <input type="text" id="architect-name-input" class="bauhaus-input" placeholder="نام و نام خانوادگی خود را بنویسید..." oninput="updateStudentName(this.value)">
+            </div>
+
+            <div class="field-group">
+              <label for="boss-brief-select" class="field-label">انتخاب سفارش مشتری برای طراحی سیستم:</label>
+              <select id="boss-brief-select" class="bauhaus-select" onchange="loadBossBrief(this.value)">
+                <option value="design">سفارش ۱: استودیوی طراحی، مدل‌سازی سه‌بعدی و رندرینگ</option>
+                <option value="office">سفارش ۲: دفتر اداری با ساعت کاری بالا و مصرف فضای کم</option>
+                <option value="iot">سفارش ۳: آزمایشگاه دانش‌آموزی پروژه‌های اینترنت اشیا (IoT)</option>
+              </select>
+            </div>
+
+            <div id="boss-brief-desc" class="block block--yellow"></div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="cfg-form" class="field-label">نوع رایانه (شکل و فرم)</label>
+                <select id="cfg-form" class="bauhaus-select">
+                  <option value="desktop">رایانه رومیزی قدرتمند (Desktop PC)</option>
+                  <option value="minipc">رایانه کوچک (Mini PC / Stick PC)</option>
+                  <option value="devboard">برد توسعه (Development Board)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="cfg-cpu" class="field-label">رده پردازنده (جداول ۳ و ۴)</label>
+                <select id="cfg-cpu" class="bauhaus-select">
+                  <option value="eco">اقتصادی (Celeron / Pentium / Core i3)</option>
+                  <option value="pro">حرفه‌ای (Core i7 / i9 / Core Ultra 7-9)</option>
+                  <option value="mcu">میکروکنترلر ساده روی PCB</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="cfg-ram" class="field-label">ظرفیت حافظه اصلی (جدول ۵)</label>
+                <select id="cfg-ram" class="bauhaus-select">
+                  <option value="low">تا ۸ گیگابایت (اقتصادی)</option>
+                  <option value="high">۲۰ گیگابایت به بالا (حرفه‌ای)</option>
+                  <option value="embedded">حافظه اختصاصی محدود برد</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="cfg-gpu" class="field-label">واحد پردازش گرافیکی (جدول ۲)</label>
+                <select id="cfg-gpu" class="bauhaus-select">
+                  <option value="integrated">گرافیک مجتمع (Integrated Graphics)</option>
+                  <option value="dedicated">کارت گرافیک اختصاصی مخصوص رندرینگ + خنک‌کننده قوی</option>
+                  <option value="none">بدون نیاز به کارت گرافیک مجزا</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="cfg-storage" class="field-label">حافظه دائمی پیشنهادی</label>
+                <select id="cfg-storage" class="bauhaus-select">
+                  <option value="ssd_m2">SSD M.2 پرسرعت (نصب مستقیم روی برد)</option>
+                  <option value="ssd_sata">SSD معمولی / هارد اقتصادی</option>
+                  <option value="flash_onboard">حافظه فلش داخلی میکروکنترلر</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="cfg-input" class="field-label">تجهیز ورودی تخصصی</label>
+                <select id="cfg-input" class="bauhaus-select">
+                  <option value="pen_3d">قلم نوری و اسکنر سه‌بعدی</option>
+                  <option value="kb_mouse">صفحه‌کلید و ماوس استاندارد</option>
+                  <option value="sensor_io">ماژول‌ها و حسگرهای ورودی-خروجی</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--primary" onclick="evaluateBossBuild()">
+              <i data-lucide="cpu"></i>
+              ارزیابی و راه‌اندازی نهایی سیستم
+            </button>
+            <div class="feedback-box" id="z9-boss-feedback"></div>
+          </div>
+
+          <!-- Certificate & Final Celebration -->
+          <div class="certificate-frame" id="master-certificate">
+            <div class="certificate-inner">
+              <span class="kicker kicker--yellow" style="justify-self:start;">گواهینامه افتخار کارخانه</span>
+              <h3 class="section-title" style="margin:0; font-size:1.75rem;">
+                <bdi dir="ltr">MASTER OF COMPUTER HARDWARE</bdi>
+              </h3>
+              <p style="margin:0;">این نشان مهندسی به پاس بازسازی نخ‌های کارخانه، شناخت قطعات واقعی و طراحی دقیق سیستم رایانه‌ای اهدا می‌شود به:</p>
+              <div class="block block--yellow" style="padding:var(--space-sm) var(--space-md);">
+                <strong id="cert-student-name" style="font-size:1.25rem;">مهندس کارآموز</strong>
+              </div>
+              <div class="mono" style="font-size:var(--label-size);" id="cert-progress-summary">
+                سفارش‌های تأییدشده: ۰ از ۳ | مناطق فعال: ۰ از ۹
+              </div>
+              <div id="cert-status-badge" class="zone-status-pill">برای دریافت مهر نهایی، هر ۳ سفارش مشتری را تأیید یا حداقل ۶ منطقه را فعال کنید.</div>
+              <button type="button" class="btn btn--blue" id="download-cert-btn" onclick="exportSummaryReport()">
+                <i data-lucide="download"></i>
+                خروجی گزارش مهندسی (TXT)
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="block" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+      <div>
+        <strong>MARIONETTE: کارخانه اسرارآمیز رایانه</strong>
+        <p style="margin:var(--space-xs) 0 0; font-size:var(--label-size); color:var(--on-surface-variant);">
+          طراحی‌شده بر پایه مفاهیم پودمان اول سخت‌افزار و نرم‌افزار (معماری رایانه، دستگاه‌های ورودی و خروجی، مادربرد، پردازنده، حافظه و انواع رایانه‌ها).
+        </p>
+      </div>
+      <a href="#top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" class="btn btn--sm" style="text-decoration:none;">بازگشت به بالای کارخانه</a>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL PERSISTENT STATE
+    // =========================================================================
+    const ZONES_META = [
+      { id: 'zone-01', num: '۰۱', title: `معماری اصلی رایانه`, short: `ورودی، پردازش، حافظه، خروجی` },
+      { id: 'zone-02', num: '۰۲', title: `استودیوی ورودی‌ها`, short: `۱۰ دستگاه + قلم نوری` },
+      { id: 'zone-03', num: '۰۳', title: `تالار مادربرد و درگاه‌ها`, short: `۷ جزء اصلی + Onboard` },
+      { id: 'zone-04', num: '۰۴', title: `آشپزخانه پردازنده و AI`, short: `CU / ALU / GPU / NPU` },
+      { id: 'zone-05', num: '۰۵', title: `گنجینه حافظه RAM و ROM`, short: `بیت، بایت، DDR5، UEFI` },
+      { id: 'zone-06', num: '۰۶', title: `انبار ذخیره‌سازی دائمی`, short: `HDD، SSD M.2، NAS، ابر` },
+      { id: 'zone-07', num: '۰۷', title: `تماشاخانه خروجی و چاپگرها`, short: `۷ نوع چاپگر تخصصی` },
+      { id: 'zone-08', num: '۰۸', title: `تالار انواع رایانه‌ها`, short: `۱۳ گونه + رده‌بندی Core` },
+      { id: 'zone-09', num: '۰۹', title: `چالش نهایی مهندس ارشد`, short: `طراحی سیستم و گواهینامه` }
+    ];
+
+    let appState = {
+      completedMissions: [],
+      restoredZones: [],
+      z1Slots: {},
+      z1DataStep: 0,
+      z1TrapsAnswered: {},
+      z2MuseumAnswers: {},
+      z2ScenarioAnswers: {},
+      z2PenTasks: { draw: false, erase: false, rclick: false, logo: false, arch: false },
+      z2PenAppAnswers: {},
+      z2TrapAnswers: {},
+      z3MoboFound: [],
+      z3PortAnswers: {},
+      z4CpuAnswers: {},
+      z4AiAnswers: {},
+      z5UnitAnswers: {},
+      z5FirmwareAnswers: {},
+      z6StorageAnswers: {},
+      z7PrinterAnswers: {},
+      z8ComputerAnswers: {},
+      bossSolved: [],
+      studentName: ``
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent graceful degradation if host shim is absent
+      }
+    }
+
+    function markMissionDone(missionId, zoneId) {
+      if (!appState.completedMissions.includes(missionId)) {
+        appState.completedMissions.push(missionId);
+      }
+      if (zoneId && !appState.restoredZones.includes(zoneId)) {
+        appState.restoredZones.push(zoneId);
+      }
+      updateHudAndMap();
+      persistState();
+    }
+
+    function updateHudAndMap() {
+      const mCount = appState.completedMissions.length;
+      const zCount = appState.restoredZones.length;
+      const pct = Math.round((zCount / 9) * 100);
+
+      const mEl = document.getElementById('hud-missions-count');
+      const zEl = document.getElementById('hud-zones-count');
+      const rEl = document.getElementById('hud-rank-label');
+      const pEl = document.getElementById('map-progress-pct');
+
+      if (mEl) mEl.textContent = `${mCount} از ۱۸`;
+      if (zEl) zEl.textContent = `${zCount} از ۹`;
+      if (pEl) pEl.textContent = `پیشرفت کل: ${pct}٪`;
+
+      let rank = `کارآموز کارگاه`;
+      if (zCount >= 3) rank = `تکنسین سخت‌افزار`;
+      if (zCount >= 6) rank = `مهندس کارخانه`;
+      if (appState.bossSolved.length >= 2 || zCount === 9) rank = `MASTER OF HARDWARE`;
+      if (rEl) rEl.textContent = rank;
+
+      ZONES_META.forEach(z => {
+        const pill = document.getElementById(`status-${z.id}`);
+        const restored = appState.restoredZones.includes(z.id);
+        if (pill) {
+          pill.textContent = restored ? `منطقه ${z.num}: فعال و متصل شد` : `منطقه ${z.num}: نیازمند تکمیل مأموریت`;
+          pill.classList.toggle('is-restored', restored);
+        }
+      });
+
+      renderFactoryMap();
+      updateCertificateCard();
+    }
+
+    function renderFactoryMap() {
+      const grid = document.getElementById('factory-map-grid');
+      if (!grid) return;
+      grid.innerHTML = ZONES_META.map(z => {
+        const done = appState.restoredZones.includes(z.id);
+        return `
+          <a href="#${z.id}" class="map-node ${done ? 'is-done' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="map-node__num">ZONE ${z.num}</span>
+              <span class="kicker ${done ? 'kicker--green' : ''}">${done ? 'فعال' : 'قفل‌باز'}</span>
+            </div>
+            <strong>${z.title}</strong>
+            <span style="font-size:var(--label-size); color:var(--on-surface-variant);">${z.short}</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `برای تأیید بازنشانی دوباره کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw"></i> بازنشانی پیشرفت`;
+      appState = {
+        completedMissions: [],
+        restoredZones: [],
+        z1Slots: {},
+        z1DataStep: 0,
+        z1TrapsAnswered: {},
+        z2MuseumAnswers: {},
+        z2ScenarioAnswers: {},
+        z2PenTasks: { draw: false, erase: false, rclick: false, logo: false, arch: false },
+        z2PenAppAnswers: {},
+        z2TrapAnswers: {},
+        z3MoboFound: [],
+        z3PortAnswers: {},
+        z4CpuAnswers: {},
+        z4AiAnswers: {},
+        z5UnitAnswers: {},
+        z5FirmwareAnswers: {},
+        z6StorageAnswers: {},
+        z7PrinterAnswers: {},
+        z8ComputerAnswers: {},
+        bossSolved: [],
+        studentName: ``
+      };
+      persistState();
+      buildAllInteractiveZones();
+      updateHudAndMap();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 2. THREE.JS 3D MARIONETTE THEATER STAGE
+    // =========================================================================
+    const PUPPETS_DIALOGUE = [
+      {
+        name: `مستر مارو (مهندس سخت‌افزار و راهنمای کارخانه)`,
+        badge: `سرپرست مأموریت`,
+        text: `خوش آمدی مهندس! من مستر مارو هستم. تمام نخ‌های کارخانه قطع شده. هر وقت در یک منطقه گیر افتادی، به نکات مفهومی دقت کن؛ فرق بین «حافظه موقت و دائمی» یا «ورودی و خروجی» کلید حل معماست!`
+      },
+      {
+        name: `سرآشپز پردازنده (CPU Chef)`,
+        badge: `آشپز اصلی سیستم`,
+        text: `من دستورات نرم‌افزارها را مثل دستور پخت می‌گیرم! واحد کنترل (CU) دستور را می‌خواند و رمزگشایی می‌کند، و واحد ALU محاسبات ریاضی و منطقی را روی ثبات‌ها انجام می‌دهد.`
+      },
+      {
+        name: `پیک حافظه (Memory Courier)`,
+        badge: `کیف اطلاعات`,
+        text: `بدون من سرآشپز دست‌وپایش بسته است! من مستقیم به پردازنده وصلم. RAM میزکار موقت و سریع من است و SSD یا هارد، بایگانی دائمی کارخانه.`
+      },
+      {
+        name: `مدیر کارخانه مادربرد (Motherboard Director)`,
+        badge: `مرکز اتصالات`,
+        text: `همه قطعات روی میز من نصب می‌شوند یا با کابل به من وصلند! فرم فاکتور من شکل کیس را تعیین می‌کند و کارت صدا و شبکه امروزه اغلب روی خود من (Onboard) قرار دارند.`
+      },
+      {
+        name: `هنرمند گرافیک (GPU Artist)`,
+        badge: `پردازش موازی پیکسل`,
+        text: `من تصویر را تکه‌تکه می‌کنم و با هزاران هسته همزمان پیکسل‌ها را می‌سازم! حافظه اختصاصی من از RAM اصلی سریع‌تر است و برای هوش مصنوعی هم عالی کار می‌کنم.`
+      },
+      {
+        name: `تعمیرکار عیب‌یاب (Diagnostic Tech)`,
+        badge: `کارشناس تله‌های امتحانی`,
+        text: `ذره‌بین من آماده است! مواظب دام‌ها باش: هارد ۳/۵ اینچی بدون آداپتور ۱۲ ولت روشن نمی‌شود، نمایشگر پردازش نمی‌کند، و SSD محدودیت دفعات نوشتن دارد!`
+      }
+    ];
+
+    let threeScene, threeCamera, threeRenderer;
+    let puppetMeshes = [];
+    let factoryGears = [];
+    let selectedPuppetIdx = 0;
+    let stagePullBurst = 0;
+    let stageAnimFrame = null;
+
+    function initThreeMarionetteStage() {
+      const canvas = document.getElementById('marionette-stage-canvas');
+      if (!canvas || !window.THREE) return;
+
+      const THREE = window.THREE;
+      threeScene = new THREE.Scene();
+      threeScene.background = new THREE.Color(0x1f2421);
+
+      const w = canvas.clientWidth || 540;
+      const h = canvas.clientHeight || 420;
+      const initAspect = w / h;
+      threeCamera = new THREE.PerspectiveCamera(44, initAspect, 0.1, 100);
+      threeCamera.position.set(0, 2.3, initAspect < 1.25 ? 11.2 / Math.max(initAspect, 0.72) : 9.8);
+      threeCamera.lookAt(0, 1.35, 0);
+
+      threeRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+      threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      threeRenderer.setSize(w, h, false);
+
+      // Theater Lighting
+      const ambient = new THREE.AmbientLight(0xfff1d6, 0.75);
+      threeScene.add(ambient);
+      const keyLight = new THREE.DirectionalLight(0xffdd99, 1.2);
+      keyLight.position.set(4, 9, 6);
+      threeScene.add(keyLight);
+      const rimLight = new THREE.PointLight(0x4f8bff, 1.1, 20);
+      rimLight.position.set(-5, 4, 4);
+      threeScene.add(rimLight);
+
+      // Wooden Theater Stage Floor
+      const floorGeo = new THREE.BoxGeometry(11.5, 0.35, 5.2);
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0x7c5228, roughness: 0.75 });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.position.set(0, -0.2, 0);
+      threeScene.add(floor);
+
+      // Overhead Marionette Rig Beam
+      const beamGeo = new THREE.BoxGeometry(10.8, 0.25, 0.45);
+      const beamMat = new THREE.MeshStandardMaterial({ color: 0x4b3018, roughness: 0.7 });
+      const beam = new THREE.Mesh(beamGeo, beamMat);
+      beam.position.set(0, 4.35, 0);
+      threeScene.add(beam);
+
+      // Background Steampunk Gears
+      const gearMat = new THREE.MeshStandardMaterial({ color: 0xc98a1c, metalness: 0.65, roughness: 0.35 });
+      const gearSpecs = [
+        { x: -3.6, y: 2.8, z: -2.0, r: 0.9 },
+        { x: 0.0, y: 3.1, z: -2.1, r: 1.15 },
+        { x: 3.6, y: 2.8, z: -2.0, r: 0.85 }
+      ];
+      gearSpecs.forEach(gs => {
+        const gGroup = new THREE.Group();
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(gs.r, 0.14, 10, 24), gearMat);
+        gGroup.add(ring);
+        for (let t = 0; t < 8; t++) {
+          const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.18), gearMat);
+          const ang = (t / 8) * Math.PI * 2;
+          tooth.position.set(Math.cos(ang) * (gs.r + 0.14), Math.sin(ang) * (gs.r + 0.14), 0);
+          tooth.rotation.z = ang;
+          gGroup.add(tooth);
+        }
+        gGroup.position.set(gs.x, gs.y, gs.z);
+        threeScene.add(gGroup);
+        factoryGears.push(gGroup);
+      });
+
+      // Build 6 Articulated Wooden Marionettes
+      const puppetConfigs = [
+        { x: -3.75, bodyCol: 0x0055ff, hatCol: 0xffcc00, type: 'engineer' },
+        { x: -2.25, bodyCol: 0xffffff, hatCol: 0xfbf8f3, type: 'chef' },
+        { x: -0.75, bodyCol: 0x185c37, hatCol: 0xc98a1c, type: 'memory' },
+        { x:  0.75, bodyCol: 0x1a1a1a, hatCol: 0x0055ff, type: 'mobo' },
+        { x:  2.25, bodyCol: 0xe63b2e, hatCol: 0xffcc00, type: 'gpu' },
+        { x:  3.75, bodyCol: 0x9a7300, hatCol: 0x1a1a1a, type: 'tech' }
+      ];
+
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0xd9a76a, roughness: 0.65 });
+      const jointMat = new THREE.MeshStandardMaterial({ color: 0xc98a1c, metalness: 0.5, roughness: 0.4 });
+      const stringMat = new THREE.LineBasicMaterial({ color: 0xffdd77 });
+
+      puppetConfigs.forEach((cfg, idx) => {
+        const root = new THREE.Group();
+        root.position.set(cfg.x, 0, idx % 2 === 0 ? 0.25 : -0.2);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        // Legs
+        const legGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.72, 10);
+        const legL = new THREE.Mesh(legGeo, woodMat);
+        legL.position.set(-0.15, 0.4, 0);
+        const legR = new THREE.Mesh(legGeo, woodMat);
+        legR.position.set(0.15, 0.4, 0);
+        bodyGroup.add(legL, legR);
+
+        // Torso
+        const torsoMat = new THREE.MeshStandardMaterial({ color: cfg.bodyCol, roughness: 0.55 });
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.78, 0.36), torsoMat);
+        torso.position.set(0, 1.16, 0);
+        bodyGroup.add(torso);
+
+        // Brass chest emblem
+        const emblem = new THREE.Mesh(new THREE.OctahedronGeometry(0.12), jointMat);
+        emblem.position.set(0, 1.2, 0.22);
+        bodyGroup.add(emblem);
+
+        // Head
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 16), woodMat);
+        head.position.set(0, 1.84, 0);
+        bodyGroup.add(head);
+
+        // Character-specific prop / hat
+        const hatMat = new THREE.MeshStandardMaterial({ color: cfg.hatCol, roughness: 0.45 });
+        if (cfg.type === 'chef') {
+          const chefHat = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.36, 14), hatMat);
+          chefHat.position.set(0, 2.22, 0);
+          bodyGroup.add(chefHat);
+        } else if (cfg.type === 'engineer') {
+          const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), hatMat);
+          helmet.position.set(0, 1.89, 0);
+          bodyGroup.add(helmet);
+        } else if (cfg.type === 'gpu') {
+          const palette = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.28, 0.06), hatMat);
+          palette.position.set(0.42, 1.1, 0.25);
+          bodyGroup.add(palette);
+        } else if (cfg.type === 'memory') {
+          const satchel = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.16), hatMat);
+          satchel.position.set(-0.34, 0.95, 0.12);
+          bodyGroup.add(satchel);
+        } else if (cfg.type === 'tech') {
+          const lens = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.035, 8, 16), jointMat);
+          lens.position.set(0.36, 1.5, 0.28);
+          bodyGroup.add(lens);
+        } else {
+          const crown = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.16, 0.44), hatMat);
+          crown.position.set(0, 2.15, 0);
+          bodyGroup.add(crown);
+        }
+
+        // Articulated Arms
+        const armGeo = new THREE.CylinderGeometry(0.065, 0.065, 0.65, 10);
+        const armL = new THREE.Group();
+        armL.position.set(-0.38, 1.48, 0);
+        const armLMesh = new THREE.Mesh(armGeo, woodMat);
+        armLMesh.position.set(0, -0.28, 0);
+        armL.add(armLMesh);
+
+        const armR = new THREE.Group();
+        armR.position.set(0.38, 1.48, 0);
+        const armRMesh = new THREE.Mesh(armGeo, woodMat);
+        armRMesh.position.set(0, -0.28, 0);
+        armR.add(armRMesh);
+        bodyGroup.add(armL, armR);
+
+        // Overhead Control Crossbar & Marionette Strings
+        const crossBar = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.06, 0.06), beamMat);
+        crossBar.position.set(0, 3.85, 0);
+        root.add(crossBar);
+
+        const sPtsHead = [new THREE.Vector3(0, 3.85, 0), new THREE.Vector3(0, 2.12, 0)];
+        const sPtsL = [new THREE.Vector3(-0.38, 3.85, 0), new THREE.Vector3(-0.38, 1.25, 0)];
+        const sPtsR = [new THREE.Vector3(0.38, 3.85, 0), new THREE.Vector3(0.38, 1.25, 0)];
+        const strHead = new THREE.Line(new THREE.BufferGeometry().setFromPoints(sPtsHead), stringMat);
+        const strL = new THREE.Line(new THREE.BufferGeometry().setFromPoints(sPtsL), stringMat);
+        const strR = new THREE.Line(new THREE.BufferGeometry().setFromPoints(sPtsR), stringMat);
+        root.add(strHead, strL, strR);
+
+        // Selection Pedestal Ring
+        const ringMat = new THREE.MeshBasicMaterial({ color: idx === 0 ? 0xffcc00 : 0x555555 });
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.56, 24), ringMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.02;
+        root.add(ring);
+
+        root.userData = { puppetIndex: idx };
+        threeScene.add(root);
+        puppetMeshes.push({ root, bodyGroup, armL, armR, crossBar, ring, baseX: cfg.x });
+      });
+
+      // Raycaster click selection
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      canvas.addEventListener('click', function (ev) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, threeCamera);
+        const hits = raycaster.intersectObjects(threeScene.children, true);
+        for (let i = 0; i < hits.length; i++) {
+          let obj = hits[i].object;
+          while (obj && obj.userData.puppetIndex === undefined && obj.parent) {
+            obj = obj.parent;
+          }
+          if (obj && obj.userData.puppetIndex !== undefined) {
+            selectPuppet(obj.userData.puppetIndex);
+            break;
+          }
+        }
+      });
+
+      // Resize observer
+      const ro = new ResizeObserver(function () {
+        if (!canvas || !threeRenderer || !threeCamera) return;
+        const cw = canvas.clientWidth || 540;
+        const ch = canvas.clientHeight || 420;
+        const asp = cw / ch;
+        threeCamera.aspect = asp;
+        threeCamera.position.z = asp < 1.25 ? 11.2 / Math.max(asp, 0.72) : 9.8;
+        threeCamera.updateProjectionMatrix();
+        threeRenderer.setSize(cw, ch, false);
+      });
+      ro.observe(canvas);
+
+      // Single animation loop
+      if (stageAnimFrame) cancelAnimationFrame(stageAnimFrame);
+      const clock = new THREE.Clock();
+      function animateStage() {
+        const t = clock.getElapsedTime();
+        const speedBoost = 1 + appState.restoredZones.length * 0.25;
+        if (stagePullBurst > 0) stagePullBurst = Math.max(0, stagePullBurst - 0.02);
+
+        factoryGears.forEach((g, idx) => {
+          g.rotation.z = t * 0.22 * speedBoost * (idx % 2 === 0 ? 1 : -1);
+        });
+
+        puppetMeshes.forEach((p, idx) => {
+          const isSel = idx === selectedPuppetIdx;
+          const phase = t * 2.2 + idx * 1.1;
+          const burst = isSel ? Math.sin(t * 7) * 0.14 + stagePullBurst * 0.25 : stagePullBurst * 0.18;
+          p.bodyGroup.position.y = (isSel ? 0.16 : 0.04) + Math.abs(Math.sin(phase)) * 0.06 + burst;
+          p.bodyGroup.rotation.y = Math.sin(t * 0.9 + idx) * (isSel ? 0.35 : 0.12);
+          p.armL.rotation.z = 0.2 + Math.sin(phase) * (isSel ? 0.55 : 0.18);
+          p.armR.rotation.z = -0.2 - Math.cos(phase) * (isSel ? 0.55 : 0.18);
+          p.crossBar.rotation.z = Math.sin(phase) * 0.08;
+        });
+
+        threeRenderer.render(threeScene, threeCamera);
+        stageAnimFrame = requestAnimationFrame(animateStage);
+      }
+      animateStage();
+    }
+
+    function selectPuppet(idx) {
+      selectedPuppetIdx = idx;
+      stagePullBurst = 1;
+      for (let i = 0; i < 6; i++) {
+        const btn = document.getElementById(`puppet-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+        if (puppetMeshes[i]) {
+          puppetMeshes[i].ring.material.color.setHex(i === idx ? 0xffcc00 : 0x555555);
+        }
+      }
+      const d = PUPPETS_DIALOGUE[idx];
+      if (!d) return;
+      const nameEl = document.getElementById('puppet-speaker-name');
+      const badgeEl = document.getElementById('puppet-speaker-badge');
+      const textEl = document.getElementById('puppet-speaker-text');
+      const infoEl = document.getElementById('stage-active-info');
+      if (nameEl) nameEl.textContent = d.name;
+      if (badgeEl) badgeEl.textContent = d.badge;
+      if (textEl) textEl.textContent = d.text;
+      if (infoEl) infoEl.textContent = `شخصیت فعال: ${d.badge}`;
+    }
+
+    function pullAllFactoryStrings() {
+      stagePullBurst = 1.6;
+      const textEl = document.getElementById('puppet-speaker-text');
+      if (textEl) {
+        textEl.textContent = `نخ‌های تئاتر کشیده شد! ${appState.restoredZones.length} منطقه از ۹ منطقه کارخانه تا این لحظه دوباره فعال شده‌اند.`;
+      }
+    }
+
+    // =========================================================================
+    // 3. REALISTIC HARDWARE SVG RENDERINGS & MAGNIFIER LOUPE INSPECTOR
+    // =========================================================================
+    const HARDWARE_GALLERY = {
+      keyboard: {
+        title: `صفحه‌کلید (Keyboard)`,
+        desc: `شناخته‌شده‌ترین دستگاه ورودی متنی و فرمان که سال‌هاست در دو نوع سیمی و بی‌سیم استفاده می‌شود.`,
+        specs: [`نوع داده ورودی: متن و کلیدهای فرمان`, `اتصال استاندارد: USB سیمی یا بی‌سیم`, `کدگذاری کاراکترها: هر کاراکتر در قالب بایت (۸ بیت)`],
+        svg: `<svg viewBox="0 0 260 130" width="240" aria-hidden="true"><rect x="10" y="20" width="240" height="90" rx="4" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><rect x="20" y="32" width="18" height="16" fill="var(--surface-pure)"/><rect x="42" y="32" width="18" height="16" fill="var(--surface-pure)"/><rect x="64" y="32" width="18" height="16" fill="var(--surface-pure)"/><rect x="86" y="32" width="18" height="16" fill="var(--surface-pure)"/><rect x="108" y="32" width="18" height="16" fill="var(--surface-pure)"/><rect x="130" y="32" width="18" height="16" fill="var(--surface-pure)"/><rect x="152" y="32" width="18" height="16" fill="var(--surface-pure)"/><rect x="174" y="32" width="18" height="16" fill="var(--surface-pure)"/><rect x="196" y="32" width="44" height="16" fill="var(--primary-container)"/><rect x="20" y="54" width="28" height="16" fill="var(--surface-pure)"/><rect x="52" y="54" width="18" height="16" fill="var(--surface-pure)"/><rect x="74" y="54" width="18" height="16" fill="var(--surface-pure)"/><rect x="96" y="54" width="18" height="16" fill="var(--surface-pure)"/><rect x="118" y="54" width="18" height="16" fill="var(--surface-pure)"/><rect x="140" y="54" width="18" height="16" fill="var(--surface-pure)"/><rect x="162" y="54" width="18" height="16" fill="var(--surface-pure)"/><rect x="184" y="54" width="56" height="16" fill="var(--tertiary)"/><rect x="20" y="76" width="38" height="16" fill="var(--surface-pure)"/><rect x="62" y="76" width="110" height="16" fill="var(--surface-pure)"/><rect x="176" y="76" width="64" height="16" fill="var(--secondary)"/></svg>`
+      },
+      mouse: {
+        title: `ماوس (Mouse)`,
+        desc: `ابزار اشاره‌گر برای انتقال حرکت دست به نشانگر روی نمایشگر و ارسال کلیک‌ها.`,
+        specs: [`حسگر نوری دقیق در زیر بدنه`, `دو کلید اصلی چپ/راست و چرخ اسکرول`, `نوع سیمی و بی‌سیم`],
+        svg: `<svg viewBox="0 0 220 130" width="200" aria-hidden="true"><rect x="70" y="18" width="80" height="96" rx="34" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="3"/><line x1="110" y1="18" x2="110" y2="58" stroke="var(--outline)" stroke-width="3"/><line x1="70" y1="58" x2="150" y2="58" stroke="var(--outline)" stroke-width="2"/><rect x="103" y="28" width="14" height="22" rx="4" fill="var(--primary)"/><path d="M110 18 C110 5, 145 5, 155 15" fill="none" stroke="var(--outline)" stroke-width="3"/></svg>`
+      },
+      scanner: {
+        title: `اسکنر / پویشگر (Scanner)`,
+        desc: `برای وارد کردن تصاویر و اسناد کاغذی به رایانه به صورت فایل دیجیتال کاربرد دارد.`,
+        specs: [`تبدیل اسناد کاغذی به تصویر دیجیتال`, `صفحه شیشه‌ای تخت و لامپ پویشگر`, `خروجی فایل تصویری یا متنی`],
+        svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="25" y="45" width="190" height="65" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="3"/><polygon points="35,45 195,12 215,35 45,45" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><rect x="45" y="55" width="150" height="34" fill="var(--surface-pure)" stroke="var(--outline)" stroke-width="2"/><line x1="105" y1="55" x2="105" y2="89" stroke="var(--tertiary)" stroke-width="4"/></svg>`
+      },
+      scanner3d: {
+        title: `اسکنر سه‌بعدی (3D Scanner)`,
+        desc: `برای مدلسازی دقیق احجام واقعی مختلف در محیط سه‌بعدی رایانه استفاده می‌شود.`,
+        specs: [`اسکن عمق و هندسه احجام فیزیکی`, `کاربرد در طراحی صنعتی و مهندسی معکوس`, `تولید مش سه‌بعدی واقعی`],
+        svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="30" y="22" width="180" height="36" rx="6" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><circle cx="70" cy="40" r="10" fill="var(--tertiary)" stroke="var(--surface-pure)" stroke-width="2"/><circle cx="170" cy="40" r="10" fill="var(--tertiary)" stroke="var(--surface-pure)" stroke-width="2"/><circle cx="120" cy="40" r="7" fill="var(--secondary)"/><polygon points="70,50 120,108 170,50" fill="none" stroke="var(--primary-container)" stroke-width="2" stroke-dasharray="4 3"/><polygon points="105,82 120,70 135,82 135,108 105,108" fill="var(--copper-gold)" stroke="var(--outline)" stroke-width="2"/></svg>`
+      },
+      mic: {
+        title: `میکروفون (Microphone)`,
+        desc: `دستگاه ورودی صدا که در تولید محتوای الکترونیک، پادکست و فرمان‌های صوتی کاربرد فراوان دارد.`,
+        specs: [`دریافت امواج صوتی و تبدیل به سیگنال دیجیتال`, `اتصال با جک صدا یا USB`, `اساسی در تولید محتوای آموزشی و صوتی`],
+        svg: `<svg viewBox="0 0 220 130" width="200" aria-hidden="true"><rect x="92" y="18" width="36" height="58" rx="16" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="3"/><line x1="92" y1="36" x2="128" y2="36" stroke="var(--outline)" stroke-width="2"/><line x1="92" y1="48" x2="128" y2="48" stroke="var(--outline)" stroke-width="2"/><path d="M78 52 C78 86, 142 86, 142 52" fill="none" stroke="var(--outline)" stroke-width="4"/><line x1="110" y1="78" x2="110" y2="108" stroke="var(--outline)" stroke-width="4"/><rect x="82" y="106" width="56" height="10" fill="var(--primary)"/></svg>`
+      },
+      camera: {
+        title: `دوربین / وب‌کم (Camera)`,
+        desc: `برای ورود تصویر و فیلم به رایانه و تولید محتوای الکترونیک و تماس تصویری استفاده می‌شود.`,
+        specs: [`حسگر تصویر نوری و لنز چندلایه`, `ضبط ویدئو و تصویر زنده`, `اتصال مستقیم به پورت USB یا یکپارچه در لپ‌تاپ`],
+        svg: `<svg viewBox="0 0 220 130" width="200" aria-hidden="true"><rect x="45" y="30" width="130" height="72" rx="6" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><circle cx="110" cy="66" r="24" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="3"/><circle cx="110" cy="66" r="14" fill="var(--tertiary)"/><circle cx="105" cy="61" r="4" fill="var(--surface-pure)"/><rect x="148" y="38" width="16" height="8" fill="var(--secondary)"/></svg>`
+      },
+      gamepad: {
+        title: `گیم‌پد (Gamepad)`,
+        desc: `از ابزارهای ورودی صنعت بازی‌های رایانه‌ای برای ارسال سریع فرمان‌های کنترلی بازیکن.`,
+        specs: [`دکمه‌های جهت و اکشن با واکنش سریع`, `دسته آنالوگ دوگانه`, `اتصال سیمی یا بلوتوثی`],
+        svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="40" y="35" width="160" height="62" rx="26" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><rect x="64" y="54" width="24" height="8" fill="var(--surface-pure)"/><rect x="72" y="46" width="8" height="24" fill="var(--surface-pure)"/><circle cx="155" cy="54" r="6" fill="var(--primary-container)"/><circle cx="171" cy="64" r="6" fill="var(--secondary)"/><circle cx="155" cy="74" r="6" fill="var(--tertiary)"/></svg>`
+      },
+      simulator: {
+        title: `شبیه‌ساز رانندگی (Driving Simulator)`,
+        desc: `مجموعه فرمان، پدال گاز و ترمز در صنعت بازی برای ورود فرامین دقیق رانندگی.`,
+        specs: [`فرمان دارای بازخورد نیرو`, `پدال‌های حساس به فشار`, `ورودی تخصصی بازی‌های شبیه‌سازی`],
+        svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><circle cx="120" cy="58" r="40" fill="none" stroke="var(--pcb-dark)" stroke-width="11"/><circle cx="120" cy="58" r="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3"/><line x1="84" y1="58" x2="156" y2="58" stroke="var(--pcb-dark)" stroke-width="8"/><line x1="120" y1="58" x2="120" y2="96" stroke="var(--pcb-dark)" stroke-width="8"/><rect x="75" y="104" width="26" height="14" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="2"/><rect x="139" y="104" width="26" height="14" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="2"/></svg>`
+      },
+      motion: {
+        title: `اسکنر حرکات گیمر (Motion Scanner)`,
+        desc: `حرکات واقعی بدن بازیکن را در فضا ردیابی و به عنوان داده حرکتی وارد بازی می‌کند.`,
+        specs: [`ردیابی اسکلت و حرکات بدن بدون کنترلر دستی`, `حسگرهای مادون‌قرمز و عمق‌سنج`, `ثبت حرکت در لحظه`],
+        svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><circle cx="120" cy="30" r="11" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/><line x1="120" y1="41" x2="120" y2="80" stroke="var(--outline)" stroke-width="4"/><line x1="88" y1="54" x2="152" y2="48" stroke="var(--outline)" stroke-width="4"/><line x1="120" y1="80" x2="98" y2="112" stroke="var(--outline)" stroke-width="4"/><line x1="120" y1="80" x2="144" y2="112" stroke="var(--outline)" stroke-width="4"/><path d="M52 28 C38 50, 38 80, 52 102" fill="none" stroke="var(--tertiary)" stroke-width="3"/><path d="M188 28 C202 50, 202 80, 188 102" fill="none" stroke="var(--tertiary)" stroke-width="3"/></svg>`
+      },
+      pen: {
+        title: `قلم نوری (Digital Pen)`,
+        desc: `تقریباً هم‌اندازه و هم‌وزن یک قلم واقعی است؛ روی پد مخصوص طرح می‌کشد و می‌تواند نقش پاک‌کن و کلیک راست ماوس را هم ایفا کند.`,
+        specs: [`نوک حساس به فشار برای طراحی و کالیگرافی`, `دکمه‌های کناری برای عملکرد کلیک راست و پاک‌کن`, `۶ کاربرد: گرافیک، ویرایش تصویر، انیمیشن، کالیگرافی، معماری، مدلسازی سه‌بعدی`],
+        svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="28" y="34" width="142" height="78" rx="4" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><rect x="42" y="44" width="114" height="58" fill="var(--surface-pure)"/><g transform="rotate(-28 175 62)"><rect x="165" y="18" width="14" height="76" rx="4" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/><polygon points="165,94 179,94 172,110" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/><rect x="167" y="48" width="10" height="14" fill="var(--secondary)"/></g></svg>`
+      },
+      motherboard: {
+        title: `برد اصلی (MotherBoard) — نمای قطعات واقعی`,
+        desc: `مدار چاپی اصلی که سوکت پردازنده، اسلات‌های PCI-Express و M.2، چیپست، باتری پشتیبان، درگاه‌ها و سوکت برق ATX روی آن قرار دارند.`,
+        specs: [`فرم فاکتور: تعیین‌کننده ابعاد برد و استاندارد کیس`, `بخش‌های Onboard: صدا و شبکه یکپارچه روی برد`, `۷ بخش شماره‌گذاری‌شده مطابق شکل ۳ کتاب`],
+        svg: `<svg viewBox="0 0 320 220" width="300" aria-hidden="true"><rect x="15" y="10" width="290" height="200" fill="var(--pcb-green)" stroke="var(--outline)" stroke-width="3"/><rect x="22" y="25" width="44" height="90" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="2"/><rect x="95" y="32" width="72" height="72" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="3"/><rect x="111" y="48" width="40" height="40" fill="var(--copper-gold)"/><rect x="195" y="25" width="12" height="110" fill="var(--primary)"/><rect x="215" y="25" width="12" height="110" fill="var(--primary-container)"/><rect x="85" y="132" width="90" height="16" fill="var(--pcb-dark)" stroke="var(--surface-pure)" stroke-width="1"/><rect x="85" y="158" width="110" height="12" fill="var(--tertiary)"/><rect x="210" y="138" width="48" height="44" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="2"/><circle cx="150" cy="188" r="14" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="2"/><rect x="270" y="35" width="22" height="82" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/></svg>`
+      },
+      cpu: {
+        title: `پردازنده مرکزی (CPU) و خنک‌کننده`,
+        desc: `شامل واحد کنترل (CU)، واحد محاسبه و منطق (ALU)، ثبات‌ها (Registers)، حافظه پنهان (Cache) و گذرگاه‌ها (Bus).`,
+        specs: [`ثبات‌ها: پرسرعت‌ترین و گران‌قیمت‌ترین حافظه در تعداد بسیار کم`, `گذرگاه آدرس (Address Bus): ارسال آدرس خانه‌های حافظه`, `رده‌بندی اینتل: Celeron/Pentium اقتصادی، Core i3/i5 عمومی، Core i7/i9 حرفه‌ای و Core Ultra 5/7/9`],
+        svg: `<svg viewBox="0 0 260 150" width="240" aria-hidden="true"><rect x="30" y="20" width="110" height="110" fill="var(--pcb-green)" stroke="var(--outline)" stroke-width="3"/><rect x="50" y="40" width="70" height="70" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="3"/><rect x="65" y="55" width="40" height="40" fill="var(--copper-gold)"/><rect x="155" y="25" width="85" height="100" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="3"/><circle cx="197" cy="75" r="32" fill="var(--pcb-dark)"/><circle cx="197" cy="75" r="10" fill="var(--primary-container)"/></svg>`
+      },
+      gpu: {
+        title: `کارت گرافیک (Graphics Card)`,
+        desc: `دارای تعداد زیادی هسته پردازشی موازی برای ساخت هزاران پیکسل در ثانیه و حافظه اختصاصی پرسرعت (سریع‌تر از RAM مادربرد).`,
+        specs: [`نسل جدید حافظه اختصاصی کارت گرافیک: GDDR7`, `اتصال از طریق اسلات PCI-Express روی برد اصلی`, `کاربرد ویژه در بازی‌ها، رندرینگ و آموزش مدل‌های AI`],
+        svg: `<svg viewBox="0 0 280 140" width="260" aria-hidden="true"><rect x="20" y="30" width="240" height="84" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><circle cx="88" cy="72" r="28" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="2"/><circle cx="168" cy="72" r="28" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="2"/><circle cx="88" cy="72" r="8" fill="var(--secondary)"/><circle cx="168" cy="72" r="8" fill="var(--secondary)"/><rect x="45" y="114" width="120" height="10" fill="var(--copper-gold)" stroke="var(--outline)" stroke-width="2"/></svg>`
+      },
+      ram: {
+        title: `ماژول حافظه اصلی (RAM)`,
+        desc: `حافظه موقت و پرسرعت سیستم‌عامل برای نگهداری برنامه‌های درحال اجرا. در صورت نیاز به ذخیره دائم به هارد/SSD منتقل می‌شود.`,
+        specs: [`جدیدترین نسل برد اصلی رایانه و لپ‌تاپ: DDR5`, `ظرفیت‌ها: تا 8GB اقتصادی، 12 و 16GB عمومی، 20GB+ حرفه‌ای`, `اتصالات طلایی تماس روی برد ماژول`],
+        svg: `<svg viewBox="0 0 280 120" width="260" aria-hidden="true"><rect x="16" y="28" width="248" height="58" fill="var(--pcb-green)" stroke="var(--outline)" stroke-width="3"/><rect x="30" y="40" width="24" height="30" fill="var(--pcb-dark)"/><rect x="62" y="40" width="24" height="30" fill="var(--pcb-dark)"/><rect x="94" y="40" width="24" height="30" fill="var(--pcb-dark)"/><rect x="126" y="40" width="24" height="30" fill="var(--pcb-dark)"/><rect x="158" y="40" width="24" height="30" fill="var(--pcb-dark)"/><rect x="190" y="40" width="24" height="30" fill="var(--pcb-dark)"/><rect x="222" y="40" width="24" height="30" fill="var(--pcb-dark)"/><rect x="24" y="86" width="232" height="10" fill="var(--copper-gold)" stroke="var(--outline)" stroke-width="2"/></svg>`
+      },
+      hdd: {
+        title: `هارددیسک اکسترنال (2.5" و 3.5")`,
+        desc: `قرارگیری هارددیسک داخلی در قاب فلزی یا پلاستیکی با رابط USB.`,
+        specs: [`مدل ۲/۵ اینچی: تغذیه مستقیم با همان کابل USB`, `مدل ۳/۵ اینچی: نیازمند آداپتور ۱۲ ولتی جداگانه`, `دارای صفحات مغناطیسی چرخان و مقرون‌به‌صرفه‌ترین نسبت قیمت به حجم`],
+        svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="45" y="16" width="110" height="98" rx="4" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="3"/><circle cx="100" cy="58" r="30" fill="var(--steel-gray)" stroke="var(--outline)" stroke-width="2"/><circle cx="100" cy="58" r="9" fill="var(--surface-pure)"/><polygon points="105,65 138,95 128,102" fill="var(--copper-gold)" stroke="var(--outline)" stroke-width="2"/><rect x="165" y="42" width="48" height="44" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="2"/><text x="189" y="69" text-anchor="middle" fill="var(--primary-container)" font-size="11" font-weight="700">12V</text></svg>`
+      },
+      ssd: {
+        title: `حافظه SSD (مدل SATA 2.5" و M.2)`,
+        desc: `ذخیره اطلاعات در آی‌سی‌های حافظه فلش بدون هیچ قطعه متحرکی.`,
+        specs: [`مدل M.2: کوچک‌تر، سریع‌تر و نصب مستقیم روی برد اصلی بدون کابل`, `مزایا: راه‌اندازی سریع، مصرف برق کمتر، کاملاً بی‌صدا و مقاوم به ضربه`, `محدودیت: قیمت بالاتر هر بایت و تعداد عملیات نوشتن محدود`],
+        svg: `<svg viewBox="0 0 260 130" width="240" aria-hidden="true"><rect x="20" y="25" width="105" height="80" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><text x="72" y="70" text-anchor="middle" fill="var(--surface-pure)" font-weight="700" font-size="14">SATA SSD</text><rect x="145" y="44" width="98" height="36" fill="var(--pcb-green)" stroke="var(--outline)" stroke-width="3"/><rect x="155" y="52" width="20" height="20" fill="var(--pcb-dark)"/><rect x="182" y="52" width="20" height="20" fill="var(--pcb-dark)"/><rect x="234" y="48" width="9" height="28" fill="var(--copper-gold)"/><text x="194" y="98" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="12">M.2 NVMe</text></svg>`
+      },
+      flash: {
+        title: `فلش مموری، کارت حافظه، Blu-ray و NAS`,
+        desc: `مجموعه ابزارهای ذخیره‌سازی قابل حمل و شبکه‌ای.`,
+        specs: [`فلش USB: اتصال به دستگاه‌های متعدد و بسیار محبوب`, `Blu-ray: دیسک نوری با ظرفیت ۵۰ گیگابایت`, `NAS: ذخیره‌ساز تحت شبکه متصل به مودم بدون نیاز به صفحه نمایش و کیبورد`],
+        svg: `<svg viewBox="0 0 260 130" width="240" aria-hidden="true"><rect x="25" y="45" width="65" height="32" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/><rect x="90" y="51" width="22" height="20" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="2"/><circle cx="170" cy="64" r="36" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="3"/><circle cx="170" cy="64" r="10" fill="var(--surface-pure)" stroke="var(--outline)" stroke-width="2"/><rect x="215" y="28" width="32" height="74" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><circle cx="231" cy="44" r="4" fill="var(--positive)"/></svg>`
+      },
+      printer: {
+        title: `چاپگرها (Printers)`,
+        desc: `دستگاه خروجی تولید نسخه‌های کاغذی یا اجسام سه‌بعدی در ۷ فناوری مختلف.`,
+        specs: [`چاپگر لیزری: استفاده از تونر پودری برای چاپ سریع اسناد`, `چاپگر جوهرافشان: پاشش جوهر مایع با کیفیت بالا`, `چاپگر حرارتی و سه‌بعدی: کاغذ حساس به گرما / فیلامنت`],
+        svg: `<svg viewBox="0 0 250 130" width="230" aria-hidden="true"><rect x="45" y="44" width="160" height="58" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="3"/><rect x="75" y="18" width="100" height="26" fill="var(--surface-pure)" stroke="var(--outline)" stroke-width="2"/><rect x="75" y="88" width="100" height="28" fill="var(--surface-pure)" stroke="var(--outline)" stroke-width="2"/><line x1="88" y1="98" x2="155" y2="98" stroke="var(--outline)" stroke-width="2"/><circle cx="185" cy="58" r="6" fill="var(--positive)"/></svg>`
+      },
+      minipc: {
+        title: `انواع رایانه‌های مدرن (Mini PC، لپ‌تاپ و تبلت)`,
+        desc: `مقایسه اندازه، قابلیت ارتقای سخت‌افزار و سیستم خنک‌کننده بین رایانه‌های رومیزی و قابل حمل.`,
+        specs: [`Mini PC: قابلیت ارتقای RAM و حافظه دائمی (بدون ارتقای CPU/GPU)`, `لپ‌تاپ: محبوب با باتری، اما خنک‌کننده محدودتر از دسکتاپ`, `تبلت: پردازنده ARM بدون خنک‌کننده مجزا و دفع گرما از بدنه`],
+        svg: `<svg viewBox="0 0 260 130" width="240" aria-hidden="true"><rect x="20" y="65" width="65" height="44" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><text x="52" y="92" text-anchor="middle" fill="var(--primary-container)" font-size="11" font-weight="700">MiniPC</text><polygon points="105,30 175,30 185,88 95,88" fill="var(--steel-light)" stroke="var(--outline)" stroke-width="3"/><rect x="112" y="37" width="56" height="40" fill="var(--tertiary)"/><rect x="196" y="34" width="46" height="74" rx="4" fill="var(--pcb-dark)" stroke="var(--outline)" stroke-width="3"/><rect x="202" y="42" width="34" height="58" fill="var(--primary-container)"/></svg>`
+      }
+    };
+
+    let currentInspectorZoom = 1;
+    function openInspector(id) {
+      const item = HARDWARE_GALLERY[id];
+      const drawer = document.getElementById('hw-inspector-drawer');
+      if (!item || !drawer) return;
+      currentInspectorZoom = 1;
+      const tEl = document.getElementById('inspector-title');
+      const dEl = document.getElementById('inspector-desc');
+      const sEl = document.getElementById('inspector-specs');
+      const vEl = document.getElementById('inspector-visual');
+      if (tEl) tEl.textContent = item.title;
+      if (dEl) dEl.textContent = item.desc;
+      if (sEl) sEl.innerHTML = item.specs.map(sp => `<li>${sp}</li>`).join('');
+      if (vEl) vEl.innerHTML = item.svg;
+      drawer.classList.add('is-open');
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function setInspectorZoom(z) {
+      currentInspectorZoom = z;
+      const svg = document.querySelector('#inspector-visual svg');
+      if (svg) svg.style.transform = `scale(${z})`;
+    }
+
+    function closeInspector() {
+      const drawer = document.getElementById('hw-inspector-drawer');
+      if (drawer) drawer.classList.remove('is-open');
+    }
+
+    // =========================================================================
+    // 4. ZONE 01: BLUEPRINT, STORY OF DATA & CONCEPTUAL TRAPS
+    // =========================================================================
+    let selectedZ1Part = null;
+    const Z1_CORRECT = {
+      'slot-in': { part: 'input', label: `بخش ورودی (Input)` },
+      'slot-cpu': { part: 'processing', label: `واحد پردازش (CPU)` },
+      'slot-out': { part: 'output', label: `بخش خروجی (Output)` },
+      'slot-mem': { part: 'memory', label: `واحد حافظه (Memory)` }
+    };
+
+    function pickZ1Part(part) {
+      selectedZ1Part = part;
+      document.querySelectorAll('#z1-palette button').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.part === part);
+      });
+    }
+
+    function placeZ1Slot(slotId) {
+      const fb = document.getElementById('z1-m1-feedback');
+      if (!selectedZ1Part) {
+        if (fb) {
+          fb.textContent = `ابتدا یکی از ۴ قطعه (ورودی، پردازش، حافظه یا خروجی) را از ردیف بالا انتخاب کنید.`;
+          fb.className = `feedback-box is-visible is-err`;
+        }
+        return;
+      }
+      const target = Z1_CORRECT[slotId];
+      if (!target) return;
+
+      if (target.part === selectedZ1Part) {
+        appState.z1Slots[slotId] = selectedZ1Part;
+        const rect = document.getElementById(`rect-${slotId}`);
+        const lbl = document.getElementById(`lbl-${slotId}`);
+        if (rect) rect.setAttribute('fill', 'var(--positive-container)');
+        if (lbl) lbl.textContent = target.label;
+
+        // Light up wires
+        if (appState.z1Slots['slot-in'] && appState.z1Slots['slot-cpu']) {
+          const w1 = document.getElementById('z1-wire-in-cpu');
+          if (w1) { w1.setAttribute('stroke', 'var(--tertiary)'); w1.removeAttribute('stroke-dasharray'); }
+        }
+        if (appState.z1Slots['slot-cpu'] && appState.z1Slots['slot-out']) {
+          const w2 = document.getElementById('z1-wire-cpu-out');
+          if (w2) { w2.setAttribute('stroke', 'var(--secondary)'); w2.removeAttribute('stroke-dasharray'); }
+        }
+        if (appState.z1Slots['slot-cpu'] && appState.z1Slots['slot-mem']) {
+          const w3 = document.getElementById('z1-wire-cpu-mem');
+          if (w3) { w3.setAttribute('stroke', 'var(--positive)'); w3.removeAttribute('stroke-dasharray'); }
+        }
+
+        if (Object.keys(appState.z1Slots).length === 4) {
+          if (fb) {
+            fb.textContent = `عالی! نقشه معماری رایانه کامل شد: داده از ورودی به پردازش می‌رود، حافظه ارتباط مستقیم با پردازش دارد و نتیجه به خروجی می‌رسد.`;
+            fb.className = `feedback-box is-visible is-ok`;
+          }
+          markMissionDone('z1-m1', 'zone-01');
+        } else if (fb) {
+          fb.textContent = `درست قرار گرفت: ${target.label}. بقیه قطعات را هم نصب کنید!`;
+          fb.className = `feedback-box is-visible is-ok`;
+        }
+        persistState();
+      } else {
+        if (fb) {
+          fb.textContent = `این جایگاه متعلق به این قطعه نیست! دقت کنید ورودی در ابتدا، پردازش در مرکز، حافظه متصل به پردازش و خروجی در انتها قرار می‌گیرد.`;
+          fb.className = `feedback-box is-visible is-err`;
+        }
+      }
+    }
+
+    function resetZ1Blueprint() {
+      appState.z1Slots = {};
+      selectedZ1Part = null;
+      ['slot-in', 'slot-cpu', 'slot-out', 'slot-mem'].forEach((s, i) => {
+        const r = document.getElementById(`rect-${s}`);
+        const l = document.getElementById(`lbl-${s}`);
+        if (r) r.setAttribute('fill', 'var(--surface-pure)');
+        if (l) l.textContent = `جایگاه ${i + 1} (کلیک کنید)`;
+      });
+      ['z1-wire-in-cpu', 'z1-wire-cpu-out', 'z1-wire-cpu-mem'].forEach(w => {
+        const el = document.getElementById(w);
+        if (el) { el.setAttribute('stroke', 'var(--data-context)'); el.setAttribute('stroke-dasharray', '8 6'); }
+      });
+      persistState();
+    }
+
+    const Z1_DATA_STEPS = [
+      { prompt: `گام ۱: کاربر اعداد ۲۵ و ۱۵ و علامت جمع را روی صفحه‌کلید می‌زند. این اطلاعات از کدام بخش وارد سیستم می‌شوند؟`, ans: `input`, ok: `درست است! صفحه‌کلید به عنوان دستگاه ورودی اعداد ۲۵ و ۱۵ را وارد رایانه می‌کند.` },
+      { prompt: `گام ۲: پیش از جمع‌شدن، اعداد ۲۵ و ۱۵ و دستور جمع باید به‌صورت موقت نگهداری شوند تا واحد پردازش به آن‌ها دسترسی مستقیم داشته باشد. کدام بخش این کار را می‌کند؟`, ans: `memory`, ok: `دقیقاً! واحد حافظه ارتباط مستقیم با پردازش دارد و داده‌ها را موقتاً نگه می‌دارد.` },
+      { prompt: `گام ۳: حالا چه بخشی ۲۵ را با ۱۵ جمع کرده و عدد ۴۰ را تولید می‌کند؟`, ans: `processing`, ok: `آفرین! واحد پردازش (ALU در CPU) عملیات ریاضی جمع را انجام می‌دهد.` },
+      { prompt: `گام ۴: سرانجام عدد ۴۰ روی صفحه نمایش ظاهر می‌شود تا کاربر ببیند. این وظیفه کدام بخش است؟`, ans: `output`, ok: `کامل شد! نمایشگر به عنوان بخش خروجی نتیجه را به شکل قابل درک برای کاربر نمایش می‌دهد.` }
+    ];
+
+    function renderZ1DataStep() {
+      const idx = Math.min(appState.z1DataStep, Z1_DATA_STEPS.length - 1);
+      const badge = document.getElementById('z1-data-step-badge');
+      const promptEl = document.getElementById('z1-data-prompt');
+      if (appState.z1DataStep >= Z1_DATA_STEPS.length) {
+        if (badge) badge.textContent = `تکمیل‌شده (۴ از ۴)`;
+        if (promptEl) promptEl.textContent = `مسیر کامل ۲۵ + ۱۵ = ۴۰ با موفقیت شبیه‌سازی شد: ورودی ← حافظه ⇄ پردازش ← خروجی.`;
+      } else {
+        if (badge) badge.textContent = `گام ${idx + 1} از ۴`;
+        if (promptEl) promptEl.textContent = Z1_DATA_STEPS[idx].prompt;
+      }
+    }
+
+    function answerZ1Data(choice) {
+      const fb = document.getElementById('z1-m2-feedback');
+      if (appState.z1DataStep >= Z1_DATA_STEPS.length) return;
+      const cur = Z1_DATA_STEPS[appState.z1DataStep];
+      if (choice === cur.ans) {
+        if (fb) { fb.textContent = cur.ok; fb.className = `feedback-box is-visible is-ok`; }
+        appState.z1DataStep += 1;
+        if (appState.z1DataStep >= Z1_DATA_STEPS.length) {
+          markMissionDone('z1-m2', 'zone-01');
+        }
+        renderZ1DataStep();
+        persistState();
+      } else {
+        if (fb) {
+          fb.textContent = `دقت کن! در این گام جریان داده دقیقاً کجاست؟ دوباره نقش ورودی، حافظه، پردازش و خروجی را بررسی کن.`;
+          fb.className = `feedback-box is-visible is-err`;
+        }
+      }
+    }
+
+    const Z1_TRAPS = [
+      { id: 't1', q: `آیا حافظه یک بخش غیرضروری رایانه است؟`, ans: false, exp: `نادرست! حافظه جزء جداناپذیر هر سیستم رایانه‌ای است و ارتباط مستقیم با واحد پردازش دارد.` },
+      { id: 't2', q: `آیا نمایشگر وظیفه پردازش اطلاعات را دارد؟`, ans: false, exp: `نادرست! نمایشگر فقط یک دستگاه خروجی است که نتیجه پردازش‌شده را نمایش می‌دهد.` },
+      { id: 't3', q: `آیا صفحه‌کلید اطلاعات را از رایانه به کاربر منتقل می‌کند؟`, ans: false, exp: `نادرست! صفحه‌کلید دستگاه ورودی است؛ داده‌ها را از کاربر به رایانه وارد می‌کند، نه برعکس.` },
+      { id: 't4', q: `آیا واحد پردازش بدون دریافت داده و دستور می‌تواند عملیات موردنظر را انجام دهد؟`, ans: false, exp: `نادرست! پردازنده مانند آشپز اصلی بدون مواد اولیه (داده) و دستور پخت (دستورالعمل) نمی‌تواند خروجی تولید کند.` }
+    ];
+
+    function buildZ1Traps() {
+      const wrap = document.getElementById('z1-traps-list');
+      if (!wrap) return;
+      wrap.innerHTML = Z1_TRAPS.map((t, i) => {
+        const picked = appState.z1TrapsAnswered[t.id];
+        return `
+          <div style="border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-sm);">
+            <div style="font-weight:700; margin-bottom:var(--space-xs);">${i + 1}. ${t.q}</div>
+            <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+              <button type="button" class="btn btn--sm ${picked === 'true' ? 'is-active' : ''}" onclick="answerZ1Trap('${t.id}', true)">بله</button>
+              <button type="button" class="btn btn--sm ${picked === 'false' ? 'is-active' : ''}" onclick="answerZ1Trap('${t.id}', false)">خیر</button>
+            </div>
+            <div id="z1-trap-exp-${t.id}" style="font-size:var(--label-size); margin-top:var(--space-xs); color:var(--positive); font-weight:600;">
+              ${picked !== undefined ? t.exp : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerZ1Trap(id, val) {
+      const trap = Z1_TRAPS.find(t => t.id === id);
+      if (!trap) return;
+      appState.z1TrapsAnswered[id] = String(val);
+      const expEl = document.getElementById(`z1-trap-exp-${id}`);
+      if (expEl) {
+        if (val === trap.ans) {
+          expEl.style.color = `var(--positive)`;
+          expEl.textContent = `صحیح! ${trap.exp}`;
+        } else {
+          expEl.style.color = `var(--error)`;
+          expEl.textContent = `در تله افتادید! ${trap.exp}`;
+        }
+      }
+      if (Object.keys(appState.z1TrapsAnswered).length === Z1_TRAPS.length) {
+        const allOk = Z1_TRAPS.every(t => appState.z1TrapsAnswered[t.id] === String(t.ans));
+        const fb = document.getElementById('z1-m3-feedback');
+        if (allOk) {
+          if (fb) { fb.textContent = `تمام ۴ تله مفهومی منطقه ۱ با موفقیت خنثی شدند!`; fb.className = `feedback-box is-visible is-ok`; }
+          markMissionDone('z1-m3', 'zone-01');
+        }
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // 5. ZONE 02: INPUT STUDIO, SCENARIOS, DIGITAL PEN SIMULATOR & TRAPS
+    // =========================================================================
+    const Z2_DEVICES = [
+      { id: 'keyboard', name: `صفحه‌کلید (Keyboard)`, type: `text` },
+      { id: 'mouse', name: `ماوس (Mouse)`, type: `motion` },
+      { id: 'scanner', name: `اسکنر / پویشگر (Scanner)`, type: `image` },
+      { id: 'scanner3d', name: `اسکنر سه‌بعدی (3D Scanner)`, type: `image` },
+      { id: 'mic', name: `میکروفون (Microphone)`, type: `audio` },
+      { id: 'camera', name: `دوربین (Camera)`, type: `image` },
+      { id: 'gamepad', name: `گیم‌پد (Gamepad)`, type: `control` },
+      { id: 'simulator', name: `شبیه‌ساز رانندگی`, type: `control` },
+      { id: 'motion', name: `اسکنر حرکات گیمر`, type: `motion` },
+      { id: 'pen', name: `قلم نوری (Digital Pen)`, type: `motion` }
+    ];
+
+    function buildZ2Museum() {
+      const grid = document.getElementById('z2-museum-grid');
+      if (!grid) return;
+      grid.innerHTML = Z2_DEVICES.map(d => {
+        const hw = HARDWARE_GALLERY[d.id];
+        const saved = appState.z2MuseumAnswers[d.id] || '';
+        return `
+          <article class="hw-card">
+            <div class="hw-visual-box">${hw ? hw.svg : ''}</div>
+            <div class="hw-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                <strong style="font-size:var(--body-size);">${d.name}</strong>
+                <button type="button" class="btn btn--sm" onclick="openInspector('${d.id}')">بزرگ‌نمایی</button>
+              </div>
+              <div class="field-group">
+                <label for="z2-cat-${d.id}" class="field-label">نوع داده ورودی:</label>
+                <select id="z2-cat-${d.id}" class="bauhaus-select" onchange="checkZ2Museum('${d.id}', this.value)">
+                  <option value="">انتخاب کنید...</option>
+                  <option value="text" ${saved === 'text' ? 'selected' : ''}>متن</option>
+                  <option value="image" ${saved === 'image' ? 'selected' : ''}>تصویر / حجم</option>
+                  <option value="audio" ${saved === 'audio' ? 'selected' : ''}>صدا</option>
+                  <option value="motion" ${saved === 'motion' ? 'selected' : ''}>حرکت / ترسیم اشاره‌گر</option>
+                  <option value="control" ${saved === 'control' ? 'selected' : ''}>فرمان کنترلی بازی</option>
+                </select>
+              </div>
+              <span id="z2-cat-msg-${d.id}" style="font-size:var(--label-size); font-weight:700;"></span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function checkZ2Museum(id, val) {
+      const dev = Z2_DEVICES.find(d => d.id === id);
+      if (!dev) return;
+      appState.z2MuseumAnswers[id] = val;
+      const msg = document.getElementById(`z2-cat-msg-${id}`);
+      if (msg) {
+        if (val === dev.type) {
+          msg.style.color = `var(--positive)`;
+          msg.textContent = `صحیح دسته‌بندی شد!`;
+        } else if (val) {
+          msg.style.color = `var(--error)`;
+          msg.textContent = `نوع داده اصلی را دوباره بررسی کنید.`;
+        } else {
+          msg.textContent = ``;
+        }
+      }
+      const correctCount = Z2_DEVICES.filter(d => appState.z2MuseumAnswers[d.id] === d.type).length;
+      const fb = document.getElementById('z2-m1-feedback');
+      if (correctCount === Z2_DEVICES.length) {
+        if (fb) { fb.textContent = `موزه ورودی‌ها کامل شد! هر ۱۰ دستگاه به‌درستی دسته‌بندی شدند.`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z2-m1', 'zone-02');
+      }
+      persistState();
+    }
+
+    const Z2_SCENARIOS = [
+      { id: 's1', q: `۱. یک طراح می‌خواهد صدای خود را برای تولید محتوا ضبط کند.`, ans: `mic`, opts: [`میکروفون`, `دوربین`, `اسکنر`], keys: [`mic`, `camera`, `scanner`], why: `میکروفون امواج صوتی را دریافت و به فایل صوتی دیجیتال تبدیل می‌کند.` },
+      { id: 's2', q: `۲. یک گرافیست می‌خواهد طرح دیجیتال دقیق و حساس به فشار بکشد.`, ans: `pen`, opts: [`ماوس`, `قلم نوری`, `گیم‌پد`], keys: [`mouse`, `pen`, `gamepad`], why: `قلم نوری هم‌وزن قلم واقعی است و روی پد مخصوص دقیق‌ترین کنترل گرافیکی را می‌دهد.` },
+      { id: 's3', q: `۳. یک کاربر می‌خواهد یک سند کاغذی را وارد رایانه کند.`, ans: `scanner`, opts: [`اسکنر (پویشگر)`, `چاپگر لیزری`, `اسکنر سه‌بعدی`], keys: [`scanner`, `printer`, `scanner3d`], why: `اسکنر (پویشگر) سند کاغذی را به تصویر دیجیتال تبدیل می‌کند (چاپگر خروجی است!).` },
+      { id: 's4', q: `۴. یک طراح صنعتی می‌خواهد از یک جسم واقعی مدل سه‌بعدی بسازد.`, ans: `scanner3d`, opts: [`وب‌کم معمولی`, `اسکنر سه‌بعدی`, `صفحه‌کلید`], keys: [`camera`, `scanner3d`, `keyboard`], why: `اسکنر سه‌بعدی هندسه و عمق احجام را برای مدلسازی سه‌بعدی برداشت می‌کند.` },
+      { id: 's5', q: `۵. یک گیمر می‌خواهد حرکات واقعی بدن خود را در بازی ثبت کند.`, ans: `motion`, opts: [`شبیه‌ساز رانندگی`, `اسکنر حرکات گیمر`, `ماوس`], keys: [`simulator`, `motion`, `mouse`], why: `اسکنر حرکات گیمر وضعیت بدن بازیکن را مستقیم به رایانه منتقل می‌کند.` }
+    ];
+
+    function buildZ2Scenarios() {
+      const grid = document.getElementById('z2-scenarios-grid');
+      if (!grid) return;
+      grid.innerHTML = Z2_SCENARIOS.map(sc => {
+        const picked = appState.z2ScenarioAnswers[sc.id];
+        return `
+          <div class="block block--paper">
+            <p style="font-weight:700; margin-top:0;">${sc.q}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+              ${sc.keys.map((k, idx) => `<button type="button" class="btn btn--sm ${picked === k ? 'is-active' : ''}" onclick="answerZ2Scenario('${sc.id}', '${k}')">${sc.opts[idx]}</button>`).join('')}
+            </div>
+            <p id="z2-sc-msg-${sc.id}" style="font-size:var(--label-size); margin:var(--space-sm) 0 0; font-weight:600; color:${picked === sc.ans ? 'var(--positive)' : 'var(--error)'};">
+              ${picked ? (picked === sc.ans ? `درست! ${sc.why}` : `انتخاب مناسب این موقعیت نیست.`) : ''}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerZ2Scenario(id, key) {
+      const sc = Z2_SCENARIOS.find(s => s.id === id);
+      if (!sc) return;
+      appState.z2ScenarioAnswers[id] = key;
+      buildZ2Scenarios();
+      const allOk = Z2_SCENARIOS.every(s => appState.z2ScenarioAnswers[s.id] === s.ans);
+      const fb = document.getElementById('z2-m2-feedback');
+      if (allOk) {
+        if (fb) { fb.textContent = `هر ۵ سناریوی استودیوی تولید محتوا با موفقیت حل شدند!`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z2-m2', 'zone-02');
+      }
+      persistState();
+    }
+
+    // Digital Pen Canvas Simulator
+    let penMode = 'draw';
+    let penColor = '#1a1a1a';
+    let isPenDrawing = false;
+
+    function initPenSimulator() {
+      const canvas = document.getElementById('pen-pad-canvas');
+      if (!canvas) return;
+      canvas.width = canvas.offsetWidth || 500;
+      canvas.height = 320;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fbf8f3';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - r.left) / r.width) * canvas.width,
+          y: ((clientY - r.top) / r.height) * canvas.height
+        };
+      }
+
+      function startDraw(e) {
+        if (e.button === 2) return;
+        isPenDrawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+
+      function moveDraw(e) {
+        if (!isPenDrawing) return;
+        const p = getPos(e);
+        ctx.lineCap = 'round';
+        if (penMode === 'erase') {
+          ctx.strokeStyle = '#fbf8f3';
+          ctx.lineWidth = 18;
+          completePenTask('erase');
+        } else {
+          ctx.strokeStyle = penColor;
+          ctx.lineWidth = penMode === 'arch' ? 3 : 4;
+          completePenTask('draw');
+          if (penMode === 'logo') completePenTask('logo');
+          if (penMode === 'arch') completePenTask('arch');
+        }
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        isPenDrawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: true });
+      canvas.addEventListener('touchmove', moveDraw, { passive: true });
+      canvas.addEventListener('touchend', endDraw);
+      canvas.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        triggerPenRightClick();
+      });
+
+      updatePenChecklistUI();
+    }
+
+    function setPenMode(mode) {
+      penMode = mode;
+      ['draw', 'erase', 'logo', 'arch'].forEach(m => {
+        const b = document.getElementById(`pen-mode-${m}`);
+        if (b) b.classList.toggle('is-active', m === mode);
+      });
+      const canvas = document.getElementById('pen-pad-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      if (mode === 'logo') {
+        ctx.save();
+        ctx.strokeStyle = '#b5afa5';
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(canvas.width / 2 - 55, 70, 110, 110);
+        ctx.beginPath();
+        ctx.arc(canvas.width / 2, 125, 42, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        completePenTask('logo');
+      } else if (mode === 'arch') {
+        ctx.save();
+        ctx.strokeStyle = '#d0cbc3';
+        ctx.lineWidth = 1;
+        for (let x = 25; x < canvas.width; x += 25) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 25; y < canvas.height; y += 25) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+        ctx.restore();
+        completePenTask('arch');
+      }
+    }
+
+    function triggerPenRightClick() {
+      const m = document.getElementById('pen-radial-menu');
+      if (m) {
+        m.style.top = '18px';
+        m.style.left = '18px';
+        m.classList.add('is-open');
+      }
+      completePenTask('rclick');
+    }
+
+    function closePenRadial() {
+      const m = document.getElementById('pen-radial-menu');
+      if (m) m.classList.remove('is-open');
+    }
+
+    function applyPenColor(cssVarStr) {
+      if (cssVarStr.includes('tertiary')) penColor = '#0055ff';
+      else if (cssVarStr.includes('secondary')) penColor = '#e63b2e';
+      else penColor = '#1a1a1a';
+      closePenRadial();
+    }
+
+    function clearPenCanvas() {
+      const canvas = document.getElementById('pen-pad-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fbf8f3';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function completePenTask(key) {
+      if (!appState.z2PenTasks[key]) {
+        appState.z2PenTasks[key] = true;
+        updatePenChecklistUI();
+        checkZ2PenMission();
+        persistState();
+      }
+    }
+
+    function updatePenChecklistUI() {
+      const labels = {
+        draw: `۱. رسم یک شکل آزاد روی پد`,
+        erase: `۲. پاک‌کردن قسمتی از طرح با پاک‌کن`,
+        rclick: `۳. اجرای عملکرد کلیک راست قلم`,
+        logo: `۴. فعال‌سازی و ترسیم روی الگوی لوگو`,
+        arch: `۵. فعال‌سازی شبکه و ترسیم مسیر معماری`
+      };
+      Object.keys(labels).forEach(k => {
+        const el = document.getElementById(`pen-task-${k}`);
+        if (el) el.textContent = `${appState.z2PenTasks[k] ? '✅' : '⬜'} ${labels[k]}`;
+      });
+    }
+
+    const PEN_APPS = [
+      { id: 'pa1', desc: `ایجاد آثار هنری دیجیتال، طراحی لوگو و طراحی شخصیت`, ans: `طراحی گرافیکی` },
+      { id: 'pa2', desc: `دستکاری و اصلاح عکس‌ها و تصاویر`, ans: `ویرایش تصاویر` },
+      { id: 'pa3', desc: `ایجاد پویانمایی‌های دوبعدی و سه‌بعدی`, ans: `طراحی انیمیشن` },
+      { id: 'pa4', desc: `خوشنویسی و خطاطی دیجیتال`, ans: `کالیگرافی` },
+      { id: 'pa5', desc: `طراحی نقشه‌ها و پلان‌های ساختمان`, ans: `طراحی معماری` },
+      { id: 'pa6', desc: `ایجاد مدل‌ها و احجام سه‌بعدی`, ans: `مدلسازی سه‌بعدی` }
+    ];
+
+    function buildPenAppsQuiz() {
+      const wrap = document.getElementById('pen-apps-quiz');
+      if (!wrap) return;
+      const opts = PEN_APPS.map(p => p.ans);
+      wrap.innerHTML = PEN_APPS.map(p => {
+        const saved = appState.z2PenAppAnswers[p.id] || '';
+        return `
+          <div class="field-group">
+            <label for="pa-sel-${p.id}" class="field-label">${p.desc}</label>
+            <select id="pa-sel-${p.id}" class="bauhaus-select" onchange="checkPenApp('${p.id}', this.value)">
+              <option value="">کاربرد را انتخاب کنید...</option>
+              ${opts.map(o => `<option value="${o}" ${saved === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkPenApp(id, val) {
+      appState.z2PenAppAnswers[id] = val;
+      checkZ2PenMission();
+      persistState();
+    }
+
+    function checkZ2PenMission() {
+      const tasksOk = Object.values(appState.z2PenTasks).every(Boolean);
+      const appsOk = PEN_APPS.every(p => appState.z2PenAppAnswers[p.id] === p.ans);
+      const fb = document.getElementById('z2-m3-feedback');
+      if (tasksOk && appsOk) {
+        if (fb) { fb.textContent = `آفرین! تمام ۵ عملیات شبیه‌ساز قلم نوری و ۶ کاربرد آن تکمیل شد.`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z2-m3', 'zone-02');
+      } else if (fb && appsOk && !tasksOk) {
+        fb.textContent = `۶ کاربرد درست است؛ حالا عملیات باقی‌مانده روی پد قلم نوری را هم انجام دهید.`;
+        fb.className = `feedback-box is-visible is-err`;
+      }
+    }
+
+    const Z2_VISUAL_TRAPS = [
+      { id: 'vt1', vis: 'scanner3d', q: `این ابزار برای ورود سند کاغذی است یا مدلسازی احجام واقعی؟`, ans: `حجم`, opts: [`سند کاغذی`, `حجم واقعی (اسکنر سه‌بعدی)`], keys: [`سند`, `حجم`] },
+      { id: 'vt2', vis: 'pen', q: `آیا قلم نوری می‌تواند نقش کلیک راست ماوس را هم انجام دهد؟`, ans: `بله`, opts: [`بله (با دکمه کناری)`, `خیر، فقط خط می‌کشد`], keys: [`بله`, `خیر`] },
+      { id: 'vt3', vis: 'motion', q: `کدام دستگاه بازی حرکت کل بدن بازیکن را ثبت می‌کند؟`, ans: `motion`, opts: [`گیم‌پد دستی`, `اسکنر حرکات گیمر`], keys: [`gamepad`, `motion`] }
+    ];
+
+    function buildZ2VisualTraps() {
+      const grid = document.getElementById('z2-visual-trap-grid');
+      if (!grid) return;
+      grid.innerHTML = Z2_VISUAL_TRAPS.map(vt => {
+        const hw = HARDWARE_GALLERY[vt.vis];
+        const picked = appState.z2TrapAnswers[vt.id];
+        return `
+          <div class="hw-card">
+            <div class="hw-visual-box">${hw ? hw.svg : ''}</div>
+            <div class="hw-body">
+              <strong>${vt.q}</strong>
+              <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+                ${vt.keys.map((k, idx) => `<button type="button" class="btn btn--sm ${picked === k ? 'is-active' : ''}" onclick="answerZ2Trap('${vt.id}', '${k}')">${vt.opts[idx]}</button>`).join('')}
+              </div>
+              <span style="font-size:var(--label-size); font-weight:700; color:${picked === vt.ans ? 'var(--positive)' : 'var(--error)'};">
+                ${picked ? (picked === vt.ans ? `دقیقاً درست!` : `مراقب دام تصویری باشید!`) : ''}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerZ2Trap(id, key) {
+      appState.z2TrapAnswers[id] = key;
+      buildZ2VisualTraps();
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. ZONE 03: MOTHERBOARD (7 PARTS) & PORTS
+    // =========================================================================
+    const MOBO_PARTS = [
+      { num: 1, name: `سوکت پردازنده (CPU Socket)`, x: 112, y: 50, w: 74, h: 74 },
+      { num: 2, name: `اسلات PCI-Express`, x: 75, y: 175, w: 120, h: 16 },
+      { num: 3, name: `اسلات M.2`, x: 85, y: 142, w: 96, h: 16 },
+      { num: 4, name: `چیپست اصلی`, x: 225, y: 145, w: 50, h: 46 },
+      { num: 5, name: `باتری پشتیبان`, x: 155, y: 205, w: 32, h: 32 },
+      { num: 6, name: `درگاه‌های ورودی / خروجی`, x: 22, y: 30, w: 46, h: 98 },
+      { num: 7, name: `سوکت ورودی برق ATX`, x: 295, y: 40, w: 26, h: 86 }
+    ];
+
+    function buildMoboInteractive() {
+      const wrap = document.getElementById('mobo-interactive-svg');
+      if (!wrap) return;
+      const nextIdx = appState.z3MoboFound.length;
+      const promptEl = document.getElementById('mobo-target-prompt');
+      if (promptEl) {
+        if (nextIdx >= MOBO_PARTS.length) {
+          promptEl.textContent = `تمام ۷ جزء اصلی برد اصلی شناسایی و فعال شدند!`;
+        } else {
+          const target = MOBO_PARTS[nextIdx];
+          promptEl.textContent = `هدف فعلی: روی شماره «${target.num} — ${target.name}» روی برد اصلی کلیک کنید.`;
+        }
+      }
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 350 255" width="100%" aria-label="شکل ۳ اجزای برد اصلی">
+          <rect x="12" y="12" width="326" height="232" fill="var(--pcb-green)" stroke="var(--outline)" stroke-width="3"/>
+          <!-- RAM slots decoration -->
+          <rect x="215" y="28" width="12" height="100" fill="var(--primary)"/>
+          <rect x="235" y="28" width="12" height="100" fill="var(--primary-container)"/>
+          ${MOBO_PARTS.map(p => {
+            const found = appState.z3MoboFound.includes(p.num);
+            return `
+              <g onclick="clickMoboPart(${p.num})" style="cursor:pointer;">
+                <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${found ? 'var(--primary-container)' : 'var(--steel-light)'}" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle cx="${p.x + p.w / 2}" cy="${p.y + p.h / 2}" r="12" fill="${found ? 'var(--positive)' : 'var(--secondary)'}" stroke="var(--outline)" stroke-width="2"/>
+                <text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 + 5}" text-anchor="middle" fill="var(--on-primary)" font-weight="800" font-size="13">${p.num}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function clickMoboPart(num) {
+      const nextIdx = appState.z3MoboFound.length;
+      if (nextIdx >= MOBO_PARTS.length) return;
+      const target = MOBO_PARTS[nextIdx];
+      const fb = document.getElementById('z3-m1-feedback');
+      if (num === target.num) {
+        appState.z3MoboFound.push(num);
+        buildMoboInteractive();
+        if (appState.z3MoboFound.length === MOBO_PARTS.length) {
+          if (fb) { fb.textContent = `مأموریت برد اصلی کامل شد! شما تمام ۷ جزء شکل ۳ کتاب را شناختید.`; fb.className = `feedback-box is-visible is-ok`; }
+          markMissionDone('z3-m1', 'zone-03');
+        } else if (fb) {
+          fb.textContent = `درست! ${target.name} تأیید شد.`;
+          fb.className = `feedback-box is-visible is-ok`;
+        }
+        persistState();
+      } else if (fb) {
+        fb.textContent = `این شماره ${num} بود؛ در حال حاضر به دنبال شماره ${target.num} (${target.name}) هستیم.`;
+        fb.className = `feedback-box is-visible is-err`;
+      }
+    }
+
+    const Z3_PORTS = [
+      { id: 'p1', port: `درگاه HDMI`, ans: `نمایشگر و تلویزیون باکیفیت` },
+      { id: 'p2', port: `درگاه USB`, ans: `ماوس، صفحه‌کلید، فلش و هارد اکسترنال` },
+      { id: 'p3', port: `جک صدا (Audio)`, ans: `بلندگو، هدفون و میکروفون سیمی` },
+      { id: 'p4', port: `درگاه شبکه (LAN / RJ-45)`, ans: `اتصال کابلی به مودم و شبکه` }
+    ];
+
+    function buildZ3Ports() {
+      const wrap = document.getElementById('z3-ports-quiz');
+      if (!wrap) return;
+      const opts = Z3_PORTS.map(p => p.ans);
+      wrap.innerHTML = Z3_PORTS.map(p => {
+        const saved = appState.z3PortAnswers[p.id] || '';
+        return `
+          <div class="field-group">
+            <label for="z3-port-${p.id}" class="field-label">${p.port}</label>
+            <select id="z3-port-${p.id}" class="bauhaus-select" onchange="checkZ3Port('${p.id}', this.value)">
+              <option value="">تجهیز متصل‌شونده...</option>
+              ${opts.map(o => `<option value="${o}" ${saved === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkZ3Port(id, val) {
+      appState.z3PortAnswers[id] = val;
+      const ok = Z3_PORTS.every(p => appState.z3PortAnswers[p.id] === p.ans);
+      const fb = document.getElementById('z3-m2-feedback');
+      if (ok) {
+        if (fb) { fb.textContent = `درگاه‌های استاندارد جهانی با موفقیت متصل شدند!`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z3-m2', 'zone-03');
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // 7. ZONE 04: CPU KITCHEN, GPU PIXELS & AI PROCESSORS
+    // =========================================================================
+    const Z4_CPU_PARTS = [
+      { id: 'cu', label: `واکشی، رمزگشایی و تحلیل دستورالعمل‌ها و ارجاع به واحد مربوطه`, ans: `واحد کنترل (CU)` },
+      { id: 'alu', label: `انجام عملیات ریاضی (جمع دو عدد) و منطقی (مقایسه دو عدد)`, ans: `واحد محاسبه و منطق (ALU)` },
+      { id: 'reg', label: `پرسرعت‌ترین و گران‌قیمت‌ترین نوع حافظه در تعداد بسیار کم داخل CPU`, ans: `ثبات‌ها (Registers)` },
+      { id: 'cache', label: `ذخیره موقت مقادیر کم و پرتکرار برای کاهش زمان دسترسی`, ans: `حافظه پنهان (Cache)` },
+      { id: 'bus', label: `مسیر ارتباطی انتقال سیگنال داده، دستور و آدرس خانه‌های حافظه`, ans: `گذرگاه‌ها (Bus / Address Bus)` }
+    ];
+
+    function buildZ4Cpu() {
+      const wrap = document.getElementById('z4-cpu-quiz');
+      if (!wrap) return;
+      const opts = Z4_CPU_PARTS.map(c => c.ans);
+      wrap.innerHTML = Z4_CPU_PARTS.map(c => {
+        const saved = appState.z4CpuAnswers[c.id] || '';
+        return `
+          <div class="field-group">
+            <label for="z4-cpu-${c.id}" class="field-label">${c.label}</label>
+            <select id="z4-cpu-${c.id}" class="bauhaus-select" onchange="checkZ4Cpu('${c.id}', this.value)">
+              <option value="">بخش داخلی پردازنده...</option>
+              ${opts.map(o => `<option value="${o}" ${saved === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkZ4Cpu(id, val) {
+      appState.z4CpuAnswers[id] = val;
+      const ok = Z4_CPU_PARTS.every(c => appState.z4CpuAnswers[c.id] === c.ans);
+      const fb = document.getElementById('z4-m1-feedback');
+      if (ok) {
+        if (fb) { fb.textContent = `آشپزخانه پردازنده (CU، ALU، Registers، Cache و Bus) کاملاً فعال شد!`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z4-m1', 'zone-04');
+      }
+      persistState();
+    }
+
+    function initGpuGrid() {
+      const grid = document.getElementById('gpu-pixel-grid');
+      if (!grid) return;
+      let cells = '';
+      for (let i = 0; i < 32; i++) {
+        cells += `<div id="px-cell-${i}" style="height:18px; background:var(--surface-container-high);"></div>`;
+      }
+      grid.innerHTML = cells;
+    }
+
+    function simulateGpuRender() {
+      const palette = ['var(--primary-container)', 'var(--secondary)', 'var(--tertiary)', 'var(--positive)'];
+      const st = document.getElementById('gpu-sim-status');
+      if (st) st.textContent = `در حال پردازش موازی ۳۲ پیکسل...`;
+      for (let i = 0; i < 32; i++) {
+        setTimeout(function () {
+          const cell = document.getElementById(`px-cell-${i}`);
+          if (cell) cell.style.background = palette[(i + Math.floor(i / 8)) % palette.length];
+          if (i === 31 && st) st.textContent = `تصویر نهایی با حافظه اختصاصی کارت گرافیک رندر شد!`;
+        }, (i % 8) * 45);
+      }
+    }
+
+    const Z4_AI_PROCESSORS = [
+      { id: 'ai1', label: `آموزش مدل‌های هوش مصنوعی (AI Training)`, ans: `GPU` },
+      { id: 'ai2', label: `مخصوص یادگیری ماشین (Tensor Processing Unit)`, ans: `TPU` },
+      { id: 'ai3', label: `تشخیص چهره، صدا و عکس`, ans: `Neural Engine` },
+      { id: 'ai4', label: `پردازش هوش مصنوعی در گوشی‌های هوشمند (Neural Processing Unit)`, ans: `NPU` }
+    ];
+
+    function buildZ4Ai() {
+      const wrap = document.getElementById('z4-ai-quiz');
+      if (!wrap) return;
+      const opts = ['GPU', 'TPU', 'Neural Engine', 'NPU'];
+      wrap.innerHTML = Z4_AI_PROCESSORS.map(a => {
+        const saved = appState.z4AiAnswers[a.id] || '';
+        return `
+          <div class="field-group">
+            <label for="z4-ai-${a.id}" class="field-label">${a.label}</label>
+            <select id="z4-ai-${a.id}" class="bauhaus-select" onchange="checkZ4Ai('${a.id}', this.value)">
+              <option value="">نوع پردازنده هوش مصنوعی...</option>
+              ${opts.map(o => `<option value="${o}" ${saved === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkZ4Ai(id, val) {
+      appState.z4AiAnswers[id] = val;
+      const ok = Z4_AI_PROCESSORS.every(a => appState.z4AiAnswers[a.id] === a.ans);
+      const fb = document.getElementById('z4-m2-feedback');
+      if (ok) {
+        if (fb) { fb.textContent = `تمام شتاب‌دهنده‌های جدول ۱ هوش مصنوعی به‌درستی شناسایی شدند!`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z4-m2', 'zone-04');
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // 8. ZONE 05: BYTE LAB, UNIT LADDER, RAM DESK & FIRMWARE
+    // =========================================================================
+    let currentByteBits = [0, 1, 0, 0, 0, 0, 0, 1];
+
+    function renderByteLab() {
+      const wrap = document.getElementById('bit-toggles');
+      if (!wrap) return;
+      wrap.innerHTML = currentByteBits.map((b, i) => `
+        <button type="button" class="bit-btn ${b === 1 ? 'is-one' : ''}" onclick="toggleBit(${i})">${b}</button>
+      `).join('');
+      const binStr = currentByteBits.join('');
+      const dec = parseInt(binStr, 2);
+      let ch = String.fromCharCode(dec);
+      if (binStr === '00101000') ch = `C (طبق مثال کتاب؛ کد ASCII استاندارد: '(')`;
+      else if (dec < 32 || dec > 126) ch = `(کنترلی)`;
+
+      const bOut = document.getElementById('byte-binary-out');
+      const dOut = document.getElementById('byte-dec-out');
+      const cOut = document.getElementById('byte-char-out');
+      if (bOut) bOut.textContent = binStr;
+      if (dOut) dOut.textContent = String(dec);
+      if (cOut) cOut.textContent = ch;
+    }
+
+    function toggleBit(idx) {
+      currentByteBits[idx] = currentByteBits[idx] === 1 ? 0 : 1;
+      renderByteLab();
+    }
+
+    function loadBytePreset(str) {
+      currentByteBits = str.split('').map(Number);
+      renderByteLab();
+    }
+
+    const Z5_UNITS = [
+      { id: 'u1', q: `1 GB برابر با چند مگابایت (MB) است؟`, ans: `1024 MB` },
+      { id: 'u2', q: `1 TB برابر با چند بایت است؟ (مبنای ۲)`, ans: `2⁴⁰ Byte (1024 GB)` },
+      { id: 'u3', q: `1 PB (پتابایت) برابر با چه مقداری است؟`, ans: `1024 TB = 2⁵⁰ Byte` }
+    ];
+
+    function buildZ5Units() {
+      const wrap = document.getElementById('z5-units-quiz');
+      if (!wrap) return;
+      const opts = [`1024 MB`, `2⁴⁰ Byte (1024 GB)`, `1024 TB = 2⁵⁰ Byte`, `1000 KB`];
+      wrap.innerHTML = Z5_UNITS.map(u => {
+        const saved = appState.z5UnitAnswers[u.id] || '';
+        return `
+          <div class="field-group">
+            <label for="z5-u-${u.id}" class="field-label">${u.q}</label>
+            <select id="z5-u-${u.id}" class="bauhaus-select" onchange="checkZ5Unit('${u.id}', this.value)">
+              <option value="">انتخاب کنید...</option>
+              ${opts.map(o => `<option value="${o}" ${saved === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkZ5Unit(id, val) {
+      appState.z5UnitAnswers[id] = val;
+      const ok = Z5_UNITS.every(u => appState.z5UnitAnswers[u.id] === u.ans);
+      const fb = document.getElementById('z5-m1-feedback');
+      if (ok) {
+        if (fb) { fb.textContent = `پله‌های تبدیل واحد حافظه (مبنای ۱۰۲۴) به‌درستی تکمیل شد!`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z5-m1', 'zone-05');
+      }
+      persistState();
+    }
+
+    function updateRamDesk(gb) {
+      const box = document.getElementById('ram-desk-status');
+      if (!box) return;
+      const msgs = {
+        '4': `میزکار ۴ گیگابایتی (اقتصادی): تنها برای برنامه‌های بسیار ساده کافی است و هنگام بازکردن همزمان چند تب مرورگر کُند می‌شود.`,
+        '8': `میزکار ۸ گیگابایتی (اقتصادی): مناسب کاربری روزمره، وب‌گردی و ویرایش متن.`,
+        '16': `میزکار ۱۶ گیگابایتی (عمومی): فضای کافی برای اجرای همزمان مرورگر، آفیس و بازی‌های رایج.`,
+        '32': `میزکار ۳۲ گیگابایتی (حرفه‌ای — ۲۰GB+): ایده‌آل برای ویرایش ویدئو، طراحی گرافیک و بازی‌های سنگین.`
+      };
+      box.innerHTML = `<strong>تحلیل میزکار:</strong> ${msgs[gb] || ''} <br><span class="mono" style="font-size:var(--label-size);">نکته: اگر نیاز به ذخیره دائم باشد، سیستم‌عامل داده‌ها را از RAM به حافظه دائمی منتقل می‌کند.</span>`;
+    }
+
+    const Z5_FIRMWARE = [
+      { id: 'fw1', q: `راه‌اندازی اولیه سخت‌افزار رایانه و بارگذاری سیستم‌عامل (نسخه سنتی و پیشرفته)`, ans: `BIOS / UEFI` },
+      { id: 'fw2', q: `کنترل حسگرها و ردیابی فعالیت‌های ورزشی در ساعت هوشمند و گام‌شمار`, ans: `Firmware گجت‌های ورزشی` },
+      { id: 'fw3', q: `مدیریت اتصالات شبکه، امنیت و مدیریت ترافیک در شبکه خانگی`, ans: `Firmware مودم‌ها و روترها` },
+      { id: 'fw4', q: `حافظه فقط خواندنی قابل برنامه‌ریزی مجدد تحت شرایط خاص برای آپدیت مادربرد`, ans: `EPROM / EEPROM` }
+    ];
+
+    function buildZ5Firmware() {
+      const wrap = document.getElementById('z5-firmware-quiz');
+      if (!wrap) return;
+      const opts = Z5_FIRMWARE.map(f => f.ans);
+      wrap.innerHTML = Z5_FIRMWARE.map(f => {
+        const saved = appState.z5FirmwareAnswers[f.id] || '';
+        return `
+          <div class="field-group">
+            <label for="z5-fw-${f.id}" class="field-label">${f.q}</label>
+            <select id="z5-fw-${f.id}" class="bauhaus-select" onchange="checkZ5Firmware('${f.id}', this.value)">
+              <option value="">نوع حافظه یا ثابت‌افزار...</option>
+              ${opts.map(o => `<option value="${o}" ${saved === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkZ5Firmware(id, val) {
+      appState.z5FirmwareAnswers[id] = val;
+      const ok = Z5_FIRMWARE.every(f => appState.z5FirmwareAnswers[f.id] === f.ans);
+      const fb = document.getElementById('z5-m2-feedback');
+      if (ok) {
+        if (fb) { fb.textContent = `گنجینه حافظه موقت (RAM) و ثابت‌افزارها (ROM/BIOS/UEFI) بازگشایی شد!`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z5-m2', 'zone-05');
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // 9. ZONE 06: STORAGE DIAGNOSTIC MISSIONS
+    // =========================================================================
+    const Z6_CASES = [
+      { id: 'st1', q: `۱. کاربر یک هارد اکسترنال ۳/۵ اینچی را فقط با کابل USB وصل کرده اما کار نمی‌کند. علت چیست؟`, ans: `نیاز به آداپتور ۱۲ ولتی جداگانه دارد`, opts: [`خراب بودن هارد`, `نیاز به آداپتور ۱۲ ولتی جداگانه دارد`, `فقط با پورت HDMI کار می‌کند`], keys: [`bad`, `نیاز به آداپتور ۱۲ ولتی جداگانه دارد`, `hdmi`] },
+      { id: 'st2', q: `۲. کدام نوع SSD بدون هیچ کابلی مستقیم روی مادربرد نصب می‌شود و سرعت بالاتری دارد؟`, ans: `M.2 SSD`, opts: [`SATA 2.5"`, `M.2 SSD`, `دیسک Blu-ray`], keys: [`sata`, `M.2 SSD`, `bd`] },
+      { id: 'st3', q: `۳. دو نکته منفی یا محدودیت حافظه‌های SSD نسبت به هارددیسک کدامند؟`, ans: `قیمت بالاتر هر بایت و محدودیت تعداد نوشتن`, opts: [`صدای زیاد و وزن بالا`, `قیمت بالاتر هر بایت و محدودیت تعداد نوشتن`, `نیاز به برق ۱۲ ولت و گرمای شدید`], keys: [`noise`, `قیمت بالاتر هر بایت و محدودیت تعداد نوشتن`, `volt`] },
+      { id: 'st4', q: `۴. دستگاهی که به عنوان گره شبکه به مودم وصل می‌شود و بدون نمایشگر/کیبورد فایل‌ها را به اشتراک می‌گذارد:`, ans: `ذخیره‌ساز تحت شبکه (NAS)`, opts: [`کارت حافظه`, `ذخیره‌ساز تحت شبکه (NAS)`, `حافظه پنهان Cache`], keys: [`mc`, `ذخیره‌ساز تحت شبکه (NAS)`, `cache`] }
+    ];
+
+    function buildZ6Storage() {
+      const wrap = document.getElementById('z6-storage-quiz');
+      if (!wrap) return;
+      wrap.innerHTML = Z6_CASES.map(c => {
+        const picked = appState.z6StorageAnswers[c.id];
+        return `
+          <div class="block">
+            <p style="font-weight:700; margin-top:0;">${c.q}</p>
+            <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+              ${c.keys.map((k, i) => `<button type="button" class="btn btn--sm ${picked === k ? 'is-active' : ''}" onclick="answerZ6('${c.id}', '${k}')">${c.opts[i]}</button>`).join('')}
+            </div>
+            <span style="font-size:var(--label-size); font-weight:700; display:block; margin-top:var(--space-xs); color:${picked === c.ans ? 'var(--positive)' : 'var(--error)'};">
+              ${picked ? (picked === c.ans ? `تشخیص دقیق و مهندسی!` : `تله انبار! نکته کتاب را دوباره مرور کنید.`) : ''}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerZ6(id, key) {
+      appState.z6StorageAnswers[id] = key;
+      buildZ6Storage();
+      const ok = Z6_CASES.every(c => appState.z6StorageAnswers[c.id] === c.ans);
+      const fb = document.getElementById('z6-m1-feedback');
+      if (ok) {
+        if (fb) { fb.textContent = `پرونده‌های انبار ذخیره‌سازی دائمی با موفقیت مرتب‌سازی شدند!`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z6-m1', 'zone-06');
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // 10. ZONE 07: OUTPUT & 7 PRINTERS TABLE
+    // =========================================================================
+    const Z7_PRINTERS = [
+      { id: 'pr1', name: `Daisy Wheel (چرخ دنده‌ای)`, mat: `نوار جوهری (ریبون)`, use: `چاپ متون تایپ‌شونده قدیمی با حروف برجسته` },
+      { id: 'pr2', name: `Dot Matrix (سوزنی)`, mat: `نوار جوهری (ریبون)`, use: `چاپ قبوض و فاکتورهای چندنسخه‌ای کاربنی` },
+      { id: 'pr3', name: `Impact (ضربه‌ای)`, mat: `نوار جوهری (ریبون)`, use: `چاپ فرم‌های چندبرگی اداری با ضربه مکانیکی` },
+      { id: 'pr4', name: `Inkjet (جوهرافشان)`, mat: `کارتریج جوهر مایع`, use: `چاپ رنگی عکس و اسناد خانگی` },
+      { id: 'pr5', name: `Laser (لیزری)`, mat: `تونر پودری`, use: `چاپ سریع و پرتیراژ متون اداری و کتاب` },
+      { id: 'pr6', name: `Thermal (حرارتی)`, mat: `کاغذ حساس به گرما (بدون جوهر)`, use: `چاپ فیش فروشگاهی، دستگاه کارت‌خوان و بارکد` },
+      { id: 'pr7', name: `3D Printer (سه‌بعدی)`, mat: `فیلامنت پلاستیکی یا رزین`, use: `ساخت قطعات و ماکت‌های فیزیکی سه‌بعدی` }
+    ];
+
+    function buildZ7Printers() {
+      const tbody = document.getElementById('z7-printers-tbody');
+      if (!tbody) return;
+      const matOpts = [`نوار جوهری (ریبون)`, `کارتریج جوهر مایع`, `تونر پودری`, `کاغذ حساس به گرما (بدون جوهر)`, `فیلامنت پلاستیکی یا رزین`];
+      const useOpts = Z7_PRINTERS.map(p => p.use);
+
+      tbody.innerHTML = Z7_PRINTERS.map(p => {
+        const saved = appState.z7PrinterAnswers[p.id] || { mat: '', use: '' };
+        const isOk = saved.mat === p.mat && saved.use === p.use;
+        return `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>
+              <select class="bauhaus-select" aria-label="ماده مصرفی ${p.name}" onchange="checkZ7Printer('${p.id}', 'mat', this.value)">
+                <option value="">انتخاب ماده مصرفی...</option>
+                ${matOpts.map(m => `<option value="${m}" ${saved.mat === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <select class="bauhaus-select" aria-label="کاربرد ${p.name}" onchange="checkZ7Printer('${p.id}', 'use', this.value)">
+                <option value="">انتخاب کاربرد...</option>
+                ${useOpts.map(u => `<option value="${u}" ${saved.use === u ? 'selected' : ''}>${u}</option>`).join('')}
+              </select>
+            </td>
+            <td><span class="kicker ${isOk ? 'kicker--green' : ''}">${isOk ? 'تأیید' : 'انتظار'}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function checkZ7Printer(id, field, val) {
+      if (!appState.z7PrinterAnswers[id]) appState.z7PrinterAnswers[id] = { mat: '', use: '' };
+      appState.z7PrinterAnswers[id][field] = val;
+      buildZ7Printers();
+      const allOk = Z7_PRINTERS.every(p => {
+        const ans = appState.z7PrinterAnswers[p.id];
+        return ans && ans.mat === p.mat && ans.use === p.use;
+      });
+      const fb = document.getElementById('z7-m1-feedback');
+      if (allOk) {
+        if (fb) { fb.textContent = `جدول ۷ نوع چاپگر و مواد مصرفی آن‌ها به‌طور کامل تثبیت شد!`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z7-m1', 'zone-07');
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // 11. ZONE 08: COMPUTER TYPES GALLERY & QUIZ
+    // =========================================================================
+    const COMPUTER_PROFILES = [
+      { id: 'desktop', name: `۱. رایانه رومیزی (Desktop PC)`, info: `قدیمی‌ترین نوع رایانه شخصی در ۶ کاربری: اداری، آموزشی، مهندسی و برنامه‌نویسی، طراحی و مدلسازی، بازی، تولید چندرسانه‌ای. بهترین سیستم خنک‌کننده و بیشترین قابلیت ارتقا را دارد.` },
+      { id: 'minipc', name: `۲. رایانه کوچک (Mini PC)`, info: `اشغال فضای بسیار کم و مصرف انرژی بهینه. در برخی مدل‌ها حافظه اصلی (RAM) و حافظه دائمی قابل ارتقاست، اما امکان ارتقای پردازنده، کارت گرافیک و کارت توسعه وجود ندارد.` },
+      { id: 'stickpc', name: `۳. رایانه فلشی (Stick PC)`, info: `کوچک‌ترین و سبک‌ترین نوع رایانه شخصی با اتصال مستقیم به تلویزیون و نمایشگر؛ پردازنده معمولاً دوهسته‌ای اقتصادی، بدون قابلیت ارتقای سخت‌افزاری (فقط افزایش حافظه با مموری کارت).` },
+      { id: 'laptop', name: `۴. لپ‌تاپ (Laptop)`, info: `محبوب‌ترین رایانه قابل حمل با باتری و درگاه‌های متعدد؛ به علت محدودیت فضا امکان استفاده از خنک‌کننده‌های بسیار قوی ندارد و از نسخه‌های کم‌فرکانس‌تر CPU/GPU استفاده می‌کند.` },
+      { id: 'tablet', name: `۵. تبلت (Tablet)`, info: `تمام اجزا در صفحه نمایش لمسی مجتمع شده‌اند و صفحه‌کلید و پد لمسی ندارد. معمولاً با پردازنده ARM بدون فن مجزا کار می‌کند و گرما از طریق بدنه دفع می‌شود.` },
+      { id: 'aio', name: `۶. رایانه یکپارچه (All-in-One)`, info: `سخت‌افزار پشت صفحه نمایش جاگذاری شده و کیس مجزا ندارد. با برق خانگی کار می‌کند، خنک‌کننده کارآمدتر و اسپیکر و پورت‌های کامل‌تری نسبت به لپ‌تاپ دارد.` },
+      { id: 'phone', name: `۷. گوشی هوشمند (Smartphone)`, info: `رایج‌ترین رایانه جیبی با دستیار صوتی، ترجمه همزمان، حذف نویز، دوربین هوشمند تشخیص چهره/لبخند و پرداخت از طریق فناوری NFC.` },
+      { id: 'console', name: `۸. کنسول بازی (Game Console)`, info: `مختص اجرای روان بازی‌های سنگین، دارای پردازنده گرافیکی قوی، سیستم خنک‌کننده کارا، درایو نوری DVD/Blu-Ray و خروجی تصویر باکیفیت HDMI.` },
+      { id: 'devboard', name: `۹. برد توسعه (Development Board)`, info: `ساده‌ترین و ارزان‌ترین نوع رایانه شامل میکروکنترلر، حافظه اختصاصی و ورودی-خروجی روی یک PCB. برای ساخت پروژه‌های اینترنت اشیا (IoT) کدنویسی و پروگرام می‌شود.` },
+      { id: 'wearable', name: `۱۰. رایانه پوشیدنی (Wearable)`, info: `ساعت هوشمند، عینک واقعیت مجازی، هولولنز و گجت سلامتی؛ نیازمند پردازشگر و سنسورهای بسیار کم‌مصرف به دلیل باتری‌های کوچک.` },
+      { id: 'embedded', name: `۱۱. رایانه تعبیه‌شده (Embedded)`, info: `جاسازی‌شده در لباسشویی، خودرو خودران، خودپرداز و GPS؛ فقط برای یک هدف خاص ساخته شده و قابلیت برنامه‌ریزی برای کارهای دیگر را ندارد.` },
+      { id: 'cloud', name: `۱۲. رایانه ابری (Cloud Computer)`, info: `اجاره اینترنتی سرورهای قدرتمند (مثلاً ۲۴ هسته و ۱۲۸GB RAM) از طریق مجازی‌سازی و موازی‌سازی برای پروژه‌های محاسباتی سنگین کوتاه‌مدت.` },
+      { id: 'quantum', name: `۱۳. رایانه کوانتومی (Quantum)`, info: `به‌جای بیت کلاسیک (۰ یا ۱ در ترانزیستورها)، از کیوبیت (Qubit) استفاده می‌کند که حالت بینابینی دارد و سرعت محاسباتی بسیار بالاتر از ابررایانه‌های کلاسیک دارد.` }
+    ];
+
+    function buildZ8Explorer() {
+      const sel = document.getElementById('computer-type-select');
+      if (!sel) return;
+      sel.innerHTML = COMPUTER_PROFILES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      showComputerProfile(COMPUTER_PROFILES[0].id);
+    }
+
+    function showComputerProfile(id) {
+      const c = COMPUTER_PROFILES.find(x => x.id === id);
+      const card = document.getElementById('computer-profile-card');
+      if (c && card) {
+        card.innerHTML = `<strong>${c.name}</strong><p style="margin:var(--space-xs) 0 0;">${c.info}</p>`;
+      }
+    }
+
+    const Z8_QUIZ = [
+      { id: 'q1', q: `۱. کدام رایانه فقط برای یک هدف خاص (مثل ماشین لباسشویی یا خودپرداز) طراحی شده و کاربر نمی‌تواند برای کار دیگری برنامه‌ریزی کند؟`, ans: `رایانه تعبیه‌شده (Embedded)`, opts: [`برد توسعه (PCB)`, `رایانه تعبیه‌شده (Embedded)`, `رایانه ابری`] },
+      { id: 'q2', q: `۲. طبق رده‌بندی جدید پردازنده‌های اینتل (جدول ۴)، Core Ultra 9 در کدام دسته کاربری قرار می‌گیرد؟`, ans: `سطح بالا و ویژه`, opts: [`اقتصادی`, `عمومی`, `سطح بالا و ویژه`] },
+      { id: 'q3', q: `۳. تفاوت اصلی محاسبات در رایانه کوانتومی با رایانه کلاسیک چیست؟`, ans: `استفاده از کیوبیت با حالت بینابینی به جای بیت`, opts: [`نداشتن مادربرد`, `استفاده از کیوبیت با حالت بینابینی به جای بیت`, `فقط داشتن حافظه ROM`] },
+      { id: 'q4', q: `۴. در Mini PC کدام قطعات معمولاً قابل ارتقا نیستند؟`, ans: `پردازنده و کارت گرافیک`, opts: [`حافظه اصلی (RAM)`, `پردازنده و کارت گرافیک`, `حافظه دائمی`] }
+    ];
+
+    function buildZ8Quiz() {
+      const wrap = document.getElementById('z8-computers-quiz');
+      if (!wrap) return;
+      wrap.innerHTML = Z8_QUIZ.map(q => {
+        const saved = appState.z8ComputerAnswers[q.id] || '';
+        return `
+          <div class="field-group">
+            <label for="z8-q-${q.id}" class="field-label">${q.q}</label>
+            <select id="z8-q-${q.id}" class="bauhaus-select" onchange="checkZ8Quiz('${q.id}', this.value)">
+              <option value="">پاسخ را انتخاب کنید...</option>
+              ${q.opts.map(o => `<option value="${o}" ${saved === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkZ8Quiz(id, val) {
+      appState.z8ComputerAnswers[id] = val;
+      const ok = Z8_QUIZ.every(q => appState.z8ComputerAnswers[q.id] === q.ans);
+      const fb = document.getElementById('z8-m1-feedback');
+      if (ok) {
+        if (fb) { fb.textContent = `آفرین! تمام ۱۳ گونه رایانه و جداول رده‌بندی را با دقت تشخیص دادید.`; fb.className = `feedback-box is-visible is-ok`; }
+        markMissionDone('z8-m1', 'zone-08');
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // 12. ZONE 09: MASTER SYSTEM ARCHITECT BOSS CHALLENGE & CERTIFICATE
+    // =========================================================================
+    const BOSS_BRIEFS = {
+      design: {
+        title: `سفارش ۱: استودیوی طراحی، مدل‌سازی سه‌بعدی و رندرینگ`,
+        desc: `مشتری به دنبال سیستمی برای ساعت کاری بسیار بالا، طراحی سه‌بعدی، مدل‌سازی احجام و رندرینگ سنگین است. (جدول ۲ تا ۶ کتاب)`,
+        expected: { form: 'desktop', cpu: 'pro', ram: 'high', gpu: 'dedicated', storage: 'ssd_m2', input: 'pen_3d' },
+        hint: `برای طراحی و مدلسازی طبق جدول ۲: پردازنده قوی (حرفه‌ای)، RAM زیاد (۲۰GB+)، کارت گرافیک اختصاصی مخصوص رندرینگ + خنک‌کننده قوی، SSD M.2 و ابزار ورودی قلم نوری و اسکنر سه‌بعدی نیاز است.`
+      },
+      office: {
+        title: `سفارش ۲: دفتر اداری کم‌مصرف با اشغال فضای اندک`,
+        desc: `شرکت اداری می‌خواهد میزهای کار شلوغ نشوند، مصرف انرژی و گرما پایین باشد و فقط کارهای اداری/تایپ انجام شود.`,
+        expected: { form: 'minipc', cpu: 'eco', ram: 'low', gpu: 'integrated', storage: 'ssd_sata', input: 'kb_mouse' },
+        hint: `برای کاربری اداری کم‌فضا: Mini PC یا کیس اقتصادی با پردازنده اقتصادی، رم تا ۸ گیگابایت، گرافیک مجتمع (Integrated Graphics) و کیبورد/ماوس کافی است.`
+      },
+      iot: {
+        title: `سفارش ۳: آزمایشگاه دانش‌آموزی پروژه‌های اینترنت اشیا (IoT)`,
+        desc: `یک هنرجو می‌خواهد با کمترین هزینه ممکن، حسگرها و ماژول‌ها را کدنویسی و به یک برد قابل برنامه‌ریزی متصل کند.`,
+        expected: { form: 'devboard', cpu: 'mcu', ram: 'embedded', gpu: 'none', storage: 'flash_onboard', input: 'sensor_io' },
+        hint: `برای ساخت پروژه‌های IoT با بودجه دانش‌آموزی: برد توسعه (Development Board) با میکروکنترلر ساده روی PCB و ماژول‌های ورودی-خروجی بهترین و ارزان‌ترین انتخاب است.`
+      }
+    };
+
+    function loadBossBrief(key) {
+      const b = BOSS_BRIEFS[key];
+      const desc = document.getElementById('boss-brief-desc');
+      if (b && desc) {
+        desc.innerHTML = `<strong>${b.title}</strong><p style="margin:var(--space-xs) 0 0;">${b.desc}</p>`;
+      }
+    }
+
+    function evaluateBossBuild() {
+      const briefKey = document.getElementById('boss-brief-select')?.value || 'design';
+      const brief = BOSS_BRIEFS[briefKey];
+      const fb = document.getElementById('z9-boss-feedback');
+      if (!brief || !fb) return;
+
+      const userCfg = {
+        form: document.getElementById('cfg-form')?.value,
+        cpu: document.getElementById('cfg-cpu')?.value,
+        ram: document.getElementById('cfg-ram')?.value,
+        gpu: document.getElementById('cfg-gpu')?.value,
+        storage: document.getElementById('cfg-storage')?.value,
+        input: document.getElementById('cfg-input')?.value
+      };
+
+      const mismatches = [];
+      Object.keys(brief.expected).forEach(k => {
+        if (userCfg[k] !== brief.expected[k]) mismatches.push(k);
+      });
+
+      if (mismatches.length === 0) {
+        if (!appState.bossSolved.includes(briefKey)) appState.bossSolved.push(briefKey);
+        markMissionDone(`z9-${briefKey}`, 'zone-09');
+        pullAllFactoryStrings();
+        fb.textContent = `تبریک! پیکربندی شما برای «${brief.title}» دقیقاً مطابق استاندارد سخت‌افزار است!`;
+        fb.className = `feedback-box is-visible is-ok`;
+      } else {
+        fb.textContent = `در طراحی شما ${mismatches.length} ناهماهنگی یا گلوگاه وجود دارد! راهنما: ${brief.hint}`;
+        fb.className = `feedback-box is-visible is-err`;
+      }
+      persistState();
+    }
+
+    function updateStudentName(val) {
+      appState.studentName = val;
+      updateCertificateCard();
+      persistState();
+    }
+
+    function updateCertificateCard() {
+      const nameEl = document.getElementById('cert-student-name');
+      const sumEl = document.getElementById('cert-progress-summary');
+      const badgeEl = document.getElementById('cert-status-badge');
+      if (nameEl) nameEl.textContent = appState.studentName.trim() || `مهندس کارآموز`;
+      if (sumEl) sumEl.textContent = `سفارش‌های تأییدشده: ${appState.bossSolved.length} از ۳ | مناطق فعال: ${appState.restoredZones.length} از ۹`;
+
+      const unlocked = appState.bossSolved.length >= 1 || appState.restoredZones.length >= 6;
+      if (badgeEl) {
+        badgeEl.textContent = unlocked
+          ? `عنوان MASTER OF COMPUTER HARDWARE با موفقیت اعطا شد!`
+          : `برای دریافت مهر نهایی، حداقل یک سفارش مشتری را تأیید یا ۶ منطقه را فعال کنید.`;
+        badgeEl.classList.toggle('is-restored', unlocked);
+      }
+    }
+
+    function exportSummaryReport() {
+      const name = appState.studentName.trim() || `مهندس کارآموز`;
+      const content = [
+        `MARIONETTE: THE COMPUTER FACTORY`,
+        `CERTIFICATE OF COMPLETION — MASTER OF COMPUTER HARDWARE`,
+        `--------------------------------------------------------`,
+        `Student / Engineer: ${name}`,
+        `Restored Zones: ${appState.restoredZones.length} / 9`,
+        `Completed Missions: ${appState.completedMissions.length} / 18`,
+        `Verified System Builds: ${appState.bossSolved.join(', ') || 'None yet'}`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'marionette-hardware-certificate.txt'
+        });
+      }
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION & STATE RESTORE
+    // =========================================================================
+    function buildAllInteractiveZones() {
+      // Render small previews inside Zone 06 storage cards
+      ['hdd', 'ssd', 'flash'].forEach(k => {
+        const box = document.getElementById(`card-vis-${k}`);
+        if (box && HARDWARE_GALLERY[k]) box.innerHTML = HARDWARE_GALLERY[k].svg;
+      });
+
+      renderFactoryMap();
+      renderZ1DataStep();
+      buildZ1Traps();
+      buildZ2Museum();
+      buildZ2Scenarios();
+      buildPenAppsQuiz();
+      buildZ2VisualTraps();
+      buildMoboInteractive();
+      buildZ3Ports();
+      buildZ4Cpu();
+      initGpuGrid();
+      buildZ4Ai();
+      renderByteLab();
+      buildZ5Units();
+      updateRamDesk(document.getElementById('ram-desk-select')?.value || '16');
+      buildZ5Firmware();
+      buildZ6Storage();
+      buildZ7Printers();
+      buildZ8Explorer();
+      buildZ8Quiz();
+      loadBossBrief(document.getElementById('boss-brief-select')?.value || 'design');
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback silently on standalone run
+      }
+
+      const nameInput = document.getElementById('architect-name-input');
+      if (nameInput && appState.studentName) nameInput.value = appState.studentName;
+
+      buildAllInteractiveZones();
+
+      // Re-apply Zone 01 slots & wires visuals if restored
+      Object.keys(appState.z1Slots || {}).forEach(slotId => {
+        const target = Z1_CORRECT[slotId];
+        if (!target) return;
+        const rect = document.getElementById(`rect-${slotId}`);
+        const lbl = document.getElementById(`lbl-${slotId}`);
+        if (rect) rect.setAttribute('fill', 'var(--positive-container)');
+        if (lbl) lbl.textContent = target.label;
+      });
+      if (appState.z1Slots && appState.z1Slots['slot-in'] && appState.z1Slots['slot-cpu']) {
+        const w1 = document.getElementById('z1-wire-in-cpu');
+        if (w1) { w1.setAttribute('stroke', 'var(--tertiary)'); w1.removeAttribute('stroke-dasharray'); }
+      }
+      if (appState.z1Slots && appState.z1Slots['slot-cpu'] && appState.z1Slots['slot-out']) {
+        const w2 = document.getElementById('z1-wire-cpu-out');
+        if (w2) { w2.setAttribute('stroke', 'var(--secondary)'); w2.removeAttribute('stroke-dasharray'); }
+      }
+      if (appState.z1Slots && appState.z1Slots['slot-cpu'] && appState.z1Slots['slot-mem']) {
+        const w3 = document.getElementById('z1-wire-cpu-mem');
+        if (w3) { w3.setAttribute('stroke', 'var(--positive)'); w3.removeAttribute('stroke-dasharray'); }
+      }
+
+      updateHudAndMap();
+      initPenSimulator();
+      initThreeMarionetteStage();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

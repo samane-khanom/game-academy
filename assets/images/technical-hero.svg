@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <defs>
+    <radialGradient id="tBgGlow" cx="0.5" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#a855f7" stop-opacity=".3"/>
+      <stop offset=".55" stop-color="#ec4899" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#160b2e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tDots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#e9d5ff" opacity=".18"/>
+    </pattern>
+    <linearGradient id="tTop" x1="180" y1="190" x2="380" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0abfc"/>
+      <stop offset=".45" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="tSideL" x1="180" y1="270" x2="280" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7e22ce"/>
+      <stop offset="1" stop-color="#3b0764"/>
+    </linearGradient>
+    <linearGradient id="tSideR" x1="280" y1="300" x2="380" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="tBulb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset=".5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="tTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312e81" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#0f172a" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="tCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="tPink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9a8d4"/>
+      <stop offset="1" stop-color="#e879f9"/>
+    </linearGradient>
+    <linearGradient id="tAmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <filter id="tSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020617" flood-opacity=".55"/>
+    </filter>
+    <filter id="tNeon" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#e879f9" flood-opacity=".65"/>
+    </filter>
+  </defs>
+
+  <!-- ambient -->
+  <rect width="560" height="400" fill="url(#tBgGlow)"/>
+  <rect x="22" y="22" width="516" height="356" rx="30" fill="url(#tDots)"/>
+  <ellipse cx="280" cy="244" rx="238" ry="102" stroke="#c084fc" stroke-opacity=".24" stroke-width="1.6" stroke-dasharray="5 10"/>
+  <ellipse cx="280" cy="244" rx="196" ry="80" stroke="#f0abfc" stroke-opacity=".2" stroke-width="1.2"/>
+  <ellipse cx="280" cy="366" rx="194" ry="22" fill="#020617" opacity=".55"/>
+
+  <!-- connections -->
+  <g stroke="#e9d5ff" stroke-opacity=".38" stroke-width="1.8" stroke-dasharray="4 7" stroke-linecap="round">
+    <path d="M208 218 128 150"/>
+    <path d="M348 205 424 138"/>
+    <path d="M194 286 122 320"/>
+    <path d="M360 288 434 326"/>
+    <path d="M280 190V102"/>
+  </g>
+
+  <!-- core pedestal -->
+  <g filter="url(#tSoft)">
+    <path d="M280 180 382 232v18L280 302 178 250v-18L280 180Z" fill="#2e1065"/>
+    <path d="M280 170 388 226l-108 56-108-56 108-56Z" fill="url(#tTop)" stroke="#f5d0fe" stroke-opacity=".65" stroke-width="1.5"/>
+    <path d="M280 186 371 233l-91 47-91-47 91-47Z" fill="#0b1226" opacity=".8"/>
+    <path d="M280 186 371 233l-91 47-91-47 91-47Z" stroke="#f0abfc" stroke-opacity=".5" stroke-width="1.2"/>
+    <!-- isometric core chip -->
+    <g filter="url(#tNeon)">
+      <path d="M280 192 331 218v25l-51 26-51-26v-25l51-26Z" fill="#312e81"/>
+      <path d="M280 192 331 218l-51 26-51-26 51-26Z" fill="url(#tTop)" stroke="#fdf4ff" stroke-opacity=".8" stroke-width="1.4"/>
+      <path d="M280 204 312 220.5 280 237 248 220.5 280 204Z" fill="#1e1b4b"/>
+      <path d="M280 211 296 219.5 280 228 264 219.5 280 211Z" fill="url(#tBulb)"/>
+      <g fill="#fde68a">
+        <circle cx="218" cy="225" r="2.4"/><circle cx="227" cy="216" r="2.4"/>
+        <circle cx="342" cy="225" r="2.4"/><circle cx="333" cy="216" r="2.4"/>
+      </g>
+    </g>
+    <!-- glowing circuit lines on pedestal -->
+    <g stroke="#f0abfc" stroke-width="2" stroke-linecap="round" opacity=".75">
+      <path d="m196 239 32-16 16 8M364 239l-32-16-16 8M233 273l22-11 22 11"/>
+    </g>
+    <g fill="#fde68a"><circle cx="244" cy="223" r="2.6"/><circle cx="332" cy="231" r="2.6"/><circle cx="280" cy="262" r="2.6"/></g>
+  </g>
+
+  <!-- floating tile: lightbulb (top-left) -->
+  <g transform="translate(104 112) rotate(-8)" filter="url(#tSoft)">
+    <rect x="5" y="9" width="100" height="92" rx="25" fill="#020617" opacity=".5"/>
+    <rect width="100" height="92" rx="25" fill="url(#tTile)" stroke="#f0abfc" stroke-opacity=".6" stroke-width="1.5"/>
+    <circle cx="50" cy="38" r="22" fill="url(#tBulb)" opacity=".18"/>
+    <g stroke="url(#tBulb)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M39 45a13.5 13.5 0 1 1 22 0c-2.3 2.8-3.5 5.2-3.5 8.5h-15c0-3.3-1.2-5.7-3.5-8.5Z"/>
+      <path d="M42.5 59h15M44 64.5h12M47 70h6"/>
+      <path d="M50 24v13M45 31l5 6 5-6"/>
+    </g>
+  </g>
+
+  <!-- floating tile: code (top-right) -->
+  <g transform="translate(406 96) rotate(7)" filter="url(#tSoft)">
+    <rect x="5" y="9" width="98" height="90" rx="25" fill="#020617" opacity=".5"/>
+    <rect width="98" height="90" rx="25" fill="url(#tTile)" stroke="#67e8f9" stroke-opacity=".6" stroke-width="1.5"/>
+    <g stroke="url(#tCyan)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m32 31-16 14 16 14M66 31l16 14-16 14M55 25 43 65"/>
+    </g>
+  </g>
+
+  <!-- floating tile: book (bottom-left) -->
+  <g transform="translate(76 282) rotate(5)" filter="url(#tSoft)">
+    <rect x="5" y="9" width="106" height="86" rx="24" fill="#020617" opacity=".5"/>
+    <rect width="106" height="86" rx="24" fill="url(#tTile)" stroke="#f9a8d4" stroke-opacity=".6" stroke-width="1.5"/>
+    <g stroke="url(#tPink)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M53 27c-8-5-17-6-25-4v35c8-2 17-1 25 4 8-5 17-6 25-4V23c-8-2-17-1-25 4Z"/>
+      <path d="M53 27v35M35 33h8M35 41h8M63 33h8M63 41h8"/>
+    </g>
+  </g>
+
+  <!-- floating tile: network nodes (bottom-right) -->
+  <g transform="translate(396 286) rotate(-6)" filter="url(#tSoft)">
+    <rect x="5" y="9" width="102" height="88" rx="24" fill="#020617" opacity=".5"/>
+    <rect width="102" height="88" rx="24" fill="url(#tTile)" stroke="#fbbf24" stroke-opacity=".6" stroke-width="1.5"/>
+    <g stroke="url(#tAmber)" stroke-width="3.2" stroke-linecap="round">
+      <path d="M51 27v14M28 53l14-8M74 53l-14-8M51 61v10"/>
+      <circle cx="51" cy="24" r="6" fill="#1e1b4b"/>
+      <circle cx="24" cy="57" r="6" fill="#1e1b4b"/>
+      <circle cx="78" cy="57" r="6" fill="#1e1b4b"/>
+      <circle cx="51" cy="67" r="4" fill="#fde68a" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- graduation cap floating above core -->
+  <g transform="translate(280 92)" filter="url(#tSoft)">
+    <ellipse cx="0" cy="31" rx="54" ry="13" fill="#020617" opacity=".35"/>
+    <path d="M-56 0 0-28 56 0 0 28-56 0Z" fill="url(#tTop)" stroke="#fdf4ff" stroke-opacity=".8" stroke-width="1.6"/>
+    <path d="M-28 13v22c17 13 39 13 56 0V13L0 26-28 13Z" fill="#4c1d95" stroke="#f0abfc" stroke-opacity=".5" stroke-width="1.4"/>
+    <path d="M50 4v29" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="50" cy="36" r="5" fill="#fbbf24"/>
+    <path d="M0-15 -17-7 0 1 17-7 0-15Z" fill="#fde68a" opacity=".9"/>
+  </g>
+
+  <!-- accents -->
+  <g fill="#fde68a">
+    <path d="M462 222c.3 7.5 1.5 8.7 9 9-7.5.3-8.7 1.5-9 9-.3-7.5-1.5-8.7-9-9 7.5-.3 8.7-1.5 9-9Z"/>
+    <circle cx="58" cy="218" r="3" opacity=".8"/>
+    <circle cx="486" cy="66" r="3" opacity=".6"/>
+    <path d="M44 62v14M37 69h14" stroke="#f0abfc" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M514 244v10M509 249h10" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  </g>
+</svg>
